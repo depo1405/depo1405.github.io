@@ -245,6 +245,11 @@ ART_ALT = {"en": "A chat on a phone with a menu, order buttons and a confirmed o
            "tr": "Menü, sipariş düğmeleri ve onaylanmış bir sipariş gösteren telefon sohbeti"}
 
 MIN_PRICES = [150, 150, 150, 50, 80]  # USD, same order as TEXT[lang]["services"]
+# Display order: SEO service (index 4) shown first
+ORDER = [4, 0, 1, 2, 3]
+for _l in TEXT:
+    TEXT[_l]["services"] = [TEXT[_l]["services"][i] for i in ORDER]
+MIN_PRICES = [MIN_PRICES[i] for i in ORDER]
 GSC_META = '<meta name="google-site-verification" content="8HnQ6W1b-_-y1pui9LZIx9csQwz-UHopMsz5c2kLaI8" />'
 
 IDS = ["services", "how", "work", "faq", "blog", "contact"]
