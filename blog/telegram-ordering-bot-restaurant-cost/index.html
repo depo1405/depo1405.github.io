@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram Ordering Bot for a Restaurant: What It Does and What It Costs | Mojtaba Maniya</title>
+<meta name="description" content="What a Telegram ordering bot does for a restaurant, three ways to build one, real 2026 prices from $39/month plans to $4,600 builds, and what to ask first.">
+<meta name="keywords" content="telegram ordering bot for restaurant, telegram bot restaurant cost, telegram food ordering bot price, restaurant telegram bot">
+<link rel="canonical" href="https://depo1405.github.io/blog/telegram-ordering-bot-restaurant-cost/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Telegram Ordering Bot for a Restaurant: What It Does and What It Costs">
+<meta property="og:description" content="What a Telegram ordering bot does for a restaurant, three ways to build one, real 2026 prices from $39/month plans to $4,600 builds, and what to ask first.">
+<meta property="og:url" content="https://depo1405.github.io/blog/telegram-ordering-bot-restaurant-cost/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Telegram Ordering Bot for a Restaurant: What It Does and What It Costs","description":"What a Telegram ordering bot does for a restaurant, three ways to build one, real 2026 prices from $39/month plans to $4,600 builds, and what to ask first.","inLanguage":"en","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/telegram-ordering-bot-restaurant-cost/"},"url":"https://depo1405.github.io/blog/telegram-ordering-bot-restaurant-cost/","image":"https://depo1405.github.io/assets/og.png","keywords":"telegram ordering bot for restaurant, telegram bot restaurant cost, telegram food ordering bot price, restaurant telegram bot","wordCount":1219,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Telegram Ordering Bot for a Restaurant: What It Does and What It Costs</h1>
+<p class="meta"><time datetime="2026-12-05">5 December 2026</time> · 5 min read · Mojtaba Maniya</p>
+<p>A Telegram ordering bot lets customers browse your menu, fill a cart and place an order inside Telegram, with no app to install and no account to create. The order lands in your phone or your staff group, someone taps <strong>Accept</strong>, and the customer gets a message saying so.</p>
+<p>That is the whole idea. The details (and the price) depend on how much of the rest you want: payments, delivery zones, a visual menu, loyalty. This guide explains what a bot does, how it is built, what restaurants are paying in 2026, and what to check before you sign anything.</p>
+<h2 id="what-a-restaurant-ordering-bot-does">What a restaurant ordering bot does</h2>
+<p>From the customer's side:</p>
+<ol><li>They open your bot from a QR code on the table, the bag or your Instagram bio.</li><li>They browse categories (Starters, Mains, Drinks) and tap items to add them.</li><li>They review the cart, change quantities, and press <strong>Checkout</strong>.</li><li>They type or share their name and phone number, then an address for delivery or a time for pick-up or a table.</li><li>They confirm, and get a message when you accept the order.</li></ol>
+<p>From your side:</p>
+<ul><li>Every new order appears in one Telegram chat (yours or a staff group) with the full details and <strong>Accept / Reject</strong> buttons.</li><li>Only one person can decide each order, so two staff members never confirm the same one twice.</li><li>Orders are saved with the prices at the moment of ordering, so you have a history even when the menu changes.</li><li>Optionally each order is also added as a row in Google Sheets for your accountant.</li></ul>
+<p>Telegram itself charges nothing for bots or messages. That is the main financial difference from WhatsApp, where Meta bills businesses for some message types.</p>
+<h2 id="three-ways-to-build-it">Three ways to build it</h2>
+<p><strong>1. A chat bot with buttons (inline keyboards).</strong> The menu is a set of buttons inside one message that updates as the customer taps. It is the fastest and cheapest to build and works well for short, simple menus. Long menus with many options (sizes, extras, sauces) start to feel cramped.</p>
+<p><strong>2. A Mini App.</strong> A small web page that opens inside Telegram with photos, a proper cart and a checkout screen. It looks like an app but needs no install. It costs more because it is a front-end project as well as a bot.</p>
+<p><strong>3. A deep link from your website.</strong> The customer builds the order on your existing website and a button sends a pre-written message to your Telegram. No bot logic at all; the cheapest option, but you still type everything into your system by hand.</p>
+<p>Most small restaurants start with option 1 and add a Mini App later only if customers ask for photos.</p>
+<h2 id="a-taste-of-the-code">A taste of the code</h2>
+<p>A minimal menu with <code>python-telegram-bot</code> (version 21) looks like this. It shows categories as buttons and forwards an order to the admin chat:</p>
+<pre><code class="language-python">from telegram import InlineKeyboardButton as B, InlineKeyboardMarkup as M, Update
+from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
+
+MENU = {&quot;Pizza&quot;: {&quot;Margherita&quot;: 9.5, &quot;Pepperoni&quot;: 11}, &quot;Drinks&quot;: {&quot;Lemonade&quot;: 3}}
+ADMIN_CHAT_ID = -1001234567890  # your staff group
+
+async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    kb = [[B(cat, callback_data=f&quot;cat:{cat}&quot;)] for cat in MENU]
+    await update.message.reply_text(&quot;What would you like?&quot;, reply_markup=M(kb))
+
+async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    q = update.callback_query
+    await q.answer()
+    kind, value = q.data.split(&quot;:&quot;, 1)
+    if kind == &quot;cat&quot;:
+        kb = [[B(f&quot;{name} – {price}&quot;, callback_data=f&quot;add:{name}&quot;)] for name, price in MENU[value].items()]
+        await q.edit_message_text(value, reply_markup=M(kb))
+    elif kind == &quot;add&quot;:
+        user = q.from_user
+        await ctx.bot.send_message(ADMIN_CHAT_ID, f&quot;New order: {value} from {user.full_name} (@{user.username})&quot;)
+        await q.edit_message_text(f&quot;Thanks! Your {value} order was sent to the kitchen.&quot;)
+
+app = Application.builder().token(&quot;YOUR_BOT_TOKEN&quot;).build()
+app.add_handler(CommandHandler(&quot;start&quot;, start))
+app.add_handler(CallbackQueryHandler(on_button))
+app.run_polling()</code></pre>
+<p>A real bot adds a cart, a checkout form with validation, storage, Accept/Reject buttons and customer notifications, but the shape is the same. You get the token in two minutes from @BotFather with the <code>/newbot</code> command.</p>
+<p>In production the menu should not live in code. Keep it in a file your staff can edit:</p>
+<pre><code class="language-yaml">categories:
+  - name: Pizza
+    items:
+      - { name: Margherita, price: 9.5 }
+      - { name: Pepperoni, price: 11, available: false }  # hidden today</code></pre>
+<h2 id="what-it-costs-in-2026">What it costs in 2026</h2>
+<p>Here is what public price pages showed when this article was written (December 2026). Use them as ranges, not quotes:</p>
+<table><thead><tr><th>Option</th><th>Example</th><th>Price seen</th></tr></thead><tbody><tr><td>Restaurant platform, bot included</td><td>Delever</td><td>from $150/month for up to 1,000 orders, no % of turnover</td></tr><tr><td>Template bot, hosted for you</td><td>Quote a Bot "Orders &amp; catalog"</td><td>$600 setup + $39/month; online payment +$350 setup</td></tr><tr><td>Agency, fixed-price custom build</td><td>Telegraft restaurant bot</td><td>$4,600, 21 days</td></tr><tr><td>Freelancer, focused build</td><td>Menu + cart + orders to an admin chat</td><td>varies widely; mine start at $150</td></tr></tbody></table>
+<p>Sources: <a href="https://delever.io/en/guides/telegram-bot-for-restaurant" rel="noopener">Delever guide</a>, <a href="https://quoteabot.com/templates/orders/" rel="noopener">Quote a Bot pricing</a>, <a href="https://www.telegraft.dev/services/restaurant-ordering-bot/" rel="noopener">Telegraft</a>.</p>
+<p>The big jumps in price come from:</p>
+<ul><li><strong>Online payment.</strong> Telegram Payments passes the payment to a provider you hold a merchant account with (Stripe, or a local gateway). Telegram Stars are for digital goods only, so they cannot be used to sell food.</li><li><strong>Mini App storefront</strong> with photos instead of buttons.</li><li><strong>Delivery zones</strong> and fees per area.</li><li><strong>Integrations</strong> with your POS, Shopify or a delivery system.</li></ul>
+<p>Running costs for a self-hosted bot are small: a basic cloud server for a few dollars a month is enough for a single restaurant, and Telegram charges nothing for messages.</p>
+<h2 id="is-it-worth-it">Is it worth it?</h2>
+<p>A bot will not bring you new customers by itself. What it does well is take repeat orders off the phone and off delivery apps that charge 20–30% commission. The usual playbook: print the bot's QR code on every bag, including those from aggregator orders. Customers who already like your food can reorder directly next time.</p>
+<p>It is probably not worth it yet if you have very few repeat customers, no way to deliver yourself, or a menu that changes daily and nobody to keep it updated.</p>
+<h2 id="questions-to-ask-before-you-pay">Questions to ask before you pay</h2>
+<ol><li><strong>Can I edit the menu myself</strong>, without calling the developer? (A file, a Google Sheet, or commands in Telegram.)</li><li><strong>Where do orders go</strong>, and can more than one staff member handle them safely?</li><li><strong>Who owns the bot token and the data?</strong> The bot should be created on your Telegram account.</li><li><strong>What happens if the server restarts</strong> in the middle of someone's checkout?</li><li><strong>Which languages</strong> does it speak? Restaurants serving diaspora communities often need two.</li><li><strong>Is it tested?</strong> Ask whether there are automated tests for the checkout flow.</li><li><strong>Can I see it working on my own menu before paying?</strong></li></ol>
+<p>The last one matters most. A working demo with your own dishes tells you more in five minutes than any feature list.</p>
+<p>If you want that, I build a free demo of a Telegram ordering bot on your real menu. You pay 50% only after you approve it and the rest on delivery. You can see the <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">open-source bot it is based on</a> first: English and Persian, 72 automated tests.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>

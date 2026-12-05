@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Your Salon Website Losing Bookings? 5 Broken Things to Check in 10 Minutes | Mojtaba Maniya</title>
+<meta name="description" content="A 10-minute self-check for salon and spa websites: SSL &#x27;Not secure&#x27; warnings, the Book button on mobile, broken links, tap-to-call and forms that never arrive.">
+<meta name="keywords" content="salon website not getting bookings, salon website checklist, booking button not working, website not secure warning fix, broken links check small business">
+<link rel="canonical" href="https://depo1405.github.io/blog/salon-website-losing-bookings-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Is Your Salon Website Losing Bookings? 5 Broken Things to Check in 10 Minutes">
+<meta property="og:description" content="A 10-minute self-check for salon and spa websites: SSL &#x27;Not secure&#x27; warnings, the Book button on mobile, broken links, tap-to-call and forms that never arrive.">
+<meta property="og:url" content="https://depo1405.github.io/blog/salon-website-losing-bookings-checklist/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Is Your Salon Website Losing Bookings? 5 Broken Things to Check in 10 Minutes","description":"A 10-minute self-check for salon and spa websites: SSL 'Not secure' warnings, the Book button on mobile, broken links, tap-to-call and forms that never arrive.","inLanguage":"en","datePublished":"2026-12-05","dateModified":"2026-12-05","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/salon-website-losing-bookings-checklist/"},"url":"https://depo1405.github.io/blog/salon-website-losing-bookings-checklist/","image":"https://depo1405.github.io/assets/og.png","keywords":"salon website not getting bookings, salon website checklist, booking button not working, website not secure warning fix, broken links check small business","wordCount":1237,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Is Your Salon Website Losing Bookings? 5 Broken Things to Check in 10 Minutes</h1>
+<p class="meta"><time datetime="2026-12-05">5 December 2026</time> · 5 min read · Mojtaba Maniya</p>
+<p>Online bookings dropped, but walk-ins and phone calls did not. Clients message you on Instagram asking "how do I book?" or "your link doesn't work". New clients, the ones most likely to find you through Google, have slowed down more than regulars.</p>
+<p>Each of those is a sign that something on your website broke quietly. Websites rarely fail with a big error; they fail with a padlock warning, a button that opens the wrong page, or a contact form that sends to an old email address. Here are five checks you can do yourself in about ten minutes. You need a phone, a laptop and a cup of coffee.</p>
+<h2 id="before-you-start-test-like-a-new-client">Before you start: test like a new client</h2>
+<p>Your own browser remembers your logins and cached pages, so it hides problems. For every check below:</p>
+<ul><li>On the <strong>phone</strong>, switch off Wi-Fi and use mobile data.</li><li>On the <strong>laptop</strong>, open a private/incognito window.</li><li>Arrive the way clients do: search your salon's name on Google and tap the result, rather than typing the address.</li></ul>
+<h2 id="check-1-the-padlock-ssl-2-minutes">Check 1: The padlock (SSL) – 2 minutes</h2>
+<p>Type your address with <strong>http://</strong> (not https) in the private window, e.g. <code>http://yoursalon.com</code>. Three things should happen:</p>
+<ol><li>You are sent automatically to <code>https://yoursalon.com</code>.</li><li>The browser shows a padlock or a "secure" icon, not "Not secure".</li><li>There is no full-page warning such as "Your connection is not private".</li></ol>
+<p>If you see a warning, many clients will simply leave, and nobody pays a booking deposit on a page marked insecure.</p>
+<p>If you are comfortable with a terminal, two commands tell you exactly what is happening:</p>
+<pre><code class="language-bash"># Does http redirect to https? Look for &quot;301&quot; and a Location: https://... line
+curl -sI http://yoursalon.com | grep -iE &quot;^HTTP|^location&quot;
+
+# When does the certificate expire?
+echo | openssl s_client -servername yoursalon.com -connect yoursalon.com:443 2&gt;/dev/null \
+  | openssl x509 -noout -enddate</code></pre>
+<p><strong>Fix:</strong> most hosts and site builders (Wix, Squarespace, WordPress hosts) include a free certificate. Turn on "SSL" or "Force HTTPS" in the hosting panel. If the certificate expired, renewal is usually set to automatic and failed, often because the domain's DNS moved. Check that <code>www.</code> and the bare domain both point to the same host.</p>
+<h2 id="check-2-the-book-button-on-a-phone-2-minutes">Check 2: The Book button on a phone – 2 minutes</h2>
+<p>Open the homepage on your phone and count to three without scrolling. Can you see a button that says <strong>Book</strong>, <strong>Book now</strong> or similar? A large hero photo that fills the whole first screen with no button is one of the most common reasons salon sites get visits but no bookings.</p>
+<p>Now tap it, and go all the way through:</p>
+<ul><li>Does it open your booking page (Fresha, Booksy, Vagaro, Square, Timely, your own system), or the booking platform's generic homepage?</li><li>Does it open the right location and the right list of services?</li><li>Can you reach a real time slot in three taps or fewer?</li><li>Does it work after you accept the cookie banner? Cookie banners and "speed" plugins sometimes block booking widgets from loading, leaving a blank calendar.</li></ul>
+<p><strong>Fix:</strong> put one clear button in the first screen of the homepage and in the header of every page. Use the direct booking link your booking system gives you for your business or for a specific service, not the platform's main page. If the widget is blank, exclude the booking page from your caching/speed plugin's script optimisation.</p>
+<h2 id="check-3-broken-links-3-minutes">Check 3: Broken links – 3 minutes</h2>
+<p>Old service pages, a deleted price list, a booking link from a platform you left last year: broken links are where visitors land on "404 Page not found" and give up.</p>
+<p>The quickest free option is an online broken-link checker; paste your homepage address and read the list. If you prefer a command, <code>wget</code> can crawl your site and report anything that fails:</p>
+<pre><code class="language-bash">wget --spider -r -l 2 -nd -nv -o crawl.log https://yoursalon.com
+grep -A20 &quot;broken link&quot; crawl.log   # wget lists them at the end</code></pre>
+<p>Or, with Python, check a list of the links that matter most (homepage, booking, prices, contact, Google Maps):</p>
+<pre><code class="language-python">import urllib.request
+
+links = [
+    &quot;https://yoursalon.com/&quot;,
+    &quot;https://yoursalon.com/prices&quot;,
+    &quot;https://www.fresha.com/your-booking-link&quot;,
+]
+for url in links:
+    try:
+        req = urllib.request.Request(url, headers={&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;})
+        code = urllib.request.urlopen(req, timeout=15).status
+    except Exception as e:
+        code = getattr(e, &quot;code&quot;, e)
+    print(code, url)</code></pre>
+<p>Anything that is not <code>200</code> needs a look. Do not forget the <strong>booking link on your Google Business Profile</strong>: copy it from your profile and open it in a private window. If it points to an old system or your homepage, replace it with the direct booking page.</p>
+<p><strong>Fix:</strong> update or remove the link, and when you delete a page, redirect its address to the closest live page (most site builders have a "301 redirect" setting).</p>
+<h2 id="check-4-phone-and-whatsapp-are-one-tap-1-minute">Check 4: Phone and WhatsApp are one tap – 1 minute</h2>
+<p>On your phone, tap your phone number on the site. It should open the dialler with the number filled in. Then tap your WhatsApp button, if you have one; it should open a chat with your salon.</p>
+<p>If the number is just text, or a picture of text, people have to copy it by hand, and many will not. The fix is two lines of HTML (or the "phone link" option in your site builder):</p>
+<pre><code class="language-html">&lt;a href=&quot;tel:+971501234567&quot;&gt;Call 050 123 4567&lt;/a&gt;
+&lt;a href=&quot;https://wa.me/971501234567?text=Hi%2C%20I%27d%20like%20to%20book&quot;&gt;WhatsApp us&lt;/a&gt;</code></pre>
+<p>Use the international format with country code in both links. Pre-filling the WhatsApp message ("Hi, I'd like to book") means the client only has to press send.</p>
+<h2 id="check-5-forms-actually-arrive-2-minutes">Check 5: Forms actually arrive – 2 minutes</h2>
+<p>This is the silent one. A contact or booking-request form can look perfect and send every message to an email address nobody reads, or straight to spam.</p>
+<ol><li>Fill in your own form with a recognisable name, like "Test Tuesday 10am".</li><li>Wait five minutes and check the inbox the salon really uses, including <strong>Spam</strong> and <strong>Promotions</strong>.</li><li>If it arrived, reply to it, and check the reply goes to the client's address, not back to the website.</li></ol>
+<p>If nothing arrives, open the form settings and confirm the notification email. Messages landing in spam usually mean the website sends email "from" your domain without permission. Ask your host to set up SPF/DKIM for the domain or switch the form to send via an SMTP plugin. Also consider sending each form entry to a Google Sheet as a backup, so a lead is never lost even if email fails.</p>
+<h2 id="bonus-speed">Bonus: speed</h2>
+<p>If you have two more minutes, run your homepage through Google's free <strong>PageSpeed Insights</strong> and look at the mobile score. Huge uncompressed photos are the usual culprit on salon sites; resizing them to the size they are shown at often fixes most of it.</p>
+<h2 id="what-to-do-with-the-results">What to do with the results</h2>
+<p>Write down what failed. Most of these fixes take minutes once you know where the setting is: a forced-HTTPS toggle, a corrected link, a phone number turned into a <code>tel:</code> link. If you would rather not touch it, I fix exactly these problems (SSL warnings, broken links and buttons, forms that never arrive) starting at $50, and re-test everything on a phone afterwards.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
