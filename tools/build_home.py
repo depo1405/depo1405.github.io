@@ -38,6 +38,7 @@ TEXT = {
     ["Booking bots & appointment reminders", "Customers pick a service and a time slot. They get a reminder before the visit, so fewer people forget to come.", "from $150"],
     ["Lead capture to Google Sheets or your CRM", "Enquiries from your website form, chat or ads land in one sheet or CRM with an instant alert, instead of in five inboxes.", "from $150"],
     ["Website fixes", "“Not secure” SSL warnings, broken links and buttons, booking or contact forms that never arrive. Found, fixed and re-tested.", "from $50"],
+    ["Technical SEO & Google setup", "SEO audit (speed, mobile, broken links, SSL), titles and meta descriptions, structured data (JSON-LD), sitemap and robots.txt, Google Search Console and Google Business Profile setup. Optional monthly blog posts.", "from $80"],
   ],
   "how_h": "How it works",
   "how_intro": "No risk on your side: you only pay once you have seen it working.",
@@ -59,6 +60,7 @@ TEXT = {
     ["Which apps can you connect?", "Telegram, WhatsApp, Google Sheets, email, your existing website, and CRMs that offer an API or a ready-made integration."],
     ["Can the bot speak my customers' language?", "Yes. The portfolio bot ships in English and Persian with a one-tap language switch, and other languages are added the same way."],
     ["What do I need to send you?", "Your menu, price list or service list, and your opening hours or booking slots. A photo or a PDF is enough to start."],
+    ["Can you guarantee first place on Google?", "No one can honestly promise that. I fix what blocks your site from ranking and publish useful content for the specific searches your customers type. Results usually take weeks to months."],
   ],
   "contact_h": "Want to see it on your own menu?",
   "contact_text": "Email me your business name and a link or photo of your menu or services. I will reply with a free demo plan and a fixed price.",
@@ -85,6 +87,7 @@ TEXT = {
     ["ربات نوبت‌دهی و یادآوری نوبت", "مشتری خدمت و ساعت را انتخاب می‌کند و قبل از نوبت یادآوری می‌گیرد؛ نوبت‌های فراموش‌شده کمتر می‌شود.", "از ۱۵۰ دلار"],
     ["ثبت مشتری در گوگل شیت یا CRM", "درخواست‌های فرم سایت، چت یا تبلیغات در یک شیت یا CRM جمع می‌شود و فوراً به شما خبر داده می‌شود.", "از ۱۵۰ دلار"],
     ["رفع مشکلات سایت", "هشدار «ناامن» و مشکل SSL، لینک و دکمه‌های خراب، فرم تماس یا رزروی که هیچ‌وقت نمی‌رسد؛ پیدا، رفع و دوباره تست می‌شود.", "از ۵۰ دلار"],
+    ["سئوی فنی و راه‌اندازی گوگل", "بررسی سئوی سایت (سرعت، موبایل، لینک‌های خراب، SSL)، عنوان‌ها و توضیحات متا، داده ساختاریافته (JSON-LD)، نقشه سایت و robots.txt، راه‌اندازی سرچ کنسول گوگل و پروفایل کسب‌وکار گوگل؛ به‌علاوه نوشتن ماهانه مطلب وبلاگ (اختیاری).", "از ۸۰ دلار"],
   ],
   "how_h": "روند کار",
   "how_intro": "بدون ریسک برای شما: فقط وقتی پول می‌دهید که کارکردش را دیده‌اید.",
@@ -106,6 +109,7 @@ TEXT = {
     ["به چه برنامه‌هایی وصل می‌شود؟", "تلگرام، واتس‌اپ، گوگل شیت، ایمیل، سایت فعلی شما و CRMهایی که API یا اتصال آماده دارند."],
     ["ربات به زبان مشتری‌های من حرف می‌زند؟", "بله. ربات نمونه به دو زبان انگلیسی و فارسی است و با یک دکمه زبان عوض می‌شود؛ زبان‌های دیگر هم به همین شکل اضافه می‌شوند."],
     ["چه چیزی باید بفرستم؟", "منو، لیست قیمت یا خدمات و ساعت کاری یا ساعت‌های نوبت. یک عکس یا PDF برای شروع کافی است."],
+    ["می‌توانید رتبه اول گوگل را تضمین کنید؟", "هیچ‌کس نمی‌تواند صادقانه چنین قولی بدهد. من مشکلاتی را که جلوی دیده‌شدن سایت را می‌گیرند رفع می‌کنم و برای همان جست‌وجوهایی که مشتری‌هایتان تایپ می‌کنند محتوای مفید منتشر می‌کنم. نتیجه معمولاً چند هفته تا چند ماه طول می‌کشد."],
   ],
   "contact_h": "می‌خواهید روی منوی خودتان ببینید؟",
   "contact_text": "اسم کسب‌وکار و لینک یا عکس منو یا خدماتتان را ایمیل کنید. با برنامه دموی رایگان و قیمت قطعی جواب می‌دهم.",
@@ -132,6 +136,7 @@ TEXT = {
     ["بوتات حجز وتذكير بالمواعيد", "يختار العميل الخدمة والموعد، ويصله تذكير قبل الزيارة، فيقلّ عدد من ينسون الحضور.", "من 150 دولارًا"],
     ["تسجيل العملاء المحتملين في Google Sheets أو CRM", "استفسارات نموذج موقعك أو المحادثات أو الإعلانات تُجمع في جدول واحد أو CRM مع تنبيه فوري.", "من 150 دولارًا"],
     ["إصلاح المواقع", "تحذير «غير آمن» ومشاكل SSL، الروابط والأزرار المعطّلة، نماذج الحجز أو التواصل التي لا تصل. أكتشفها وأصلحها وأختبرها من جديد.", "من 50 دولارًا"],
+    ["تحسين SEO التقني وإعداد خدمات Google", "تدقيق SEO للموقع (السرعة، التوافق مع الجوال، الروابط المعطّلة، SSL)، العناوين وأوصاف الميتا، البيانات المنظّمة (JSON-LD)، خريطة الموقع وملف robots.txt، إعداد Google Search Console وملف النشاط التجاري على Google، مع مقالات مدونة شهرية اختيارية.", "من 80 دولارًا"],
   ],
   "how_h": "طريقة العمل",
   "how_intro": "بلا مخاطرة عليك: تدفع فقط بعد أن ترى النظام يعمل.",
@@ -153,6 +158,7 @@ TEXT = {
     ["ما التطبيقات التي يمكن ربطها؟", "تيليجرام وواتساب وGoogle Sheets والبريد الإلكتروني وموقعك الحالي وأنظمة CRM التي توفّر API أو تكاملًا جاهزًا."],
     ["هل يتحدث البوت بلغة عملائي؟", "نعم. بوت المعرض يعمل بالإنجليزية والفارسية مع زر لتبديل اللغة، وتُضاف العربية ولغات أخرى بالطريقة نفسها."],
     ["ماذا أحتاج أن أرسل؟", "القائمة أو قائمة الأسعار أو الخدمات، وساعات العمل أو مواعيد الحجز. صورة أو ملف PDF يكفي للبدء."],
+    ["هل تضمن المركز الأول في Google؟", "لا أحد يستطيع أن يعد بذلك بصدق. أصلح ما يمنع موقعك من الظهور في نتائج البحث، وأنشر محتوى مفيدًا لعمليات البحث المحددة التي يكتبها عملاؤك. تظهر النتائج عادةً خلال أسابيع إلى أشهر."],
   ],
   "contact_h": "تريد أن تراه على قائمتك؟",
   "contact_text": "أرسل لي اسم نشاطك ورابطًا أو صورة لقائمتك أو خدماتك. سأرد بخطة عرض تجريبي مجاني وسعر ثابت.",
@@ -179,6 +185,7 @@ TEXT = {
     ["Randevu botları ve hatırlatmalar", "Müşteri hizmeti ve saati seçer, ziyaretten önce hatırlatma alır; unutulan randevular azalır.", "150$'dan başlayan"],
     ["Google Sheets veya CRM'e müşteri adayı kaydı", "Web formu, sohbet veya reklamlardan gelen talepler tek bir tabloda ya da CRM'de toplanır ve anında bildirim gelir.", "150$'dan başlayan"],
     ["Web sitesi onarımı", "“Güvenli değil” SSL uyarıları, bozuk bağlantı ve düğmeler, hiç ulaşmayan randevu veya iletişim formları. Bulunur, düzeltilir, yeniden test edilir.", "50$'dan başlayan"],
+    ["Teknik SEO ve Google kurulumu", "SEO denetimi (hız, mobil uyum, bozuk bağlantılar, SSL), başlıklar ve meta açıklamalar, yapılandırılmış veri (JSON-LD), site haritası ve robots.txt, Google Search Console ve Google İşletme Profili kurulumu. İsteğe bağlı aylık blog yazıları.", "80$'dan başlayan"],
   ],
   "how_h": "Nasıl çalışır",
   "how_intro": "Sizin için risk yok: ancak çalıştığını gördükten sonra ödersiniz.",
@@ -200,6 +207,7 @@ TEXT = {
     ["Hangi uygulamalara bağlanabilir?", "Telegram, WhatsApp, Google Sheets, e-posta, mevcut web siteniz ve API ya da hazır entegrasyon sunan CRM'ler."],
     ["Bot müşterilerimin dilini konuşabilir mi?", "Evet. Örnek bot tek dokunuşla dil değiştirerek İngilizce ve Farsça çalışır; Türkçe ve diğer diller aynı şekilde eklenir."],
     ["Size ne göndermem gerekiyor?", "Menünüz, fiyat listeniz veya hizmet listeniz ve çalışma saatleriniz ya da randevu saatleriniz. Başlamak için bir fotoğraf veya PDF yeterli."],
+    ["Google'da birinciliği garanti edebilir misiniz?", "Bunu dürüstçe kimse vaat edemez. Sitenizin sıralanmasını engelleyen sorunları düzeltir, müşterilerinizin yazdığı belirli aramalar için faydalı içerik yayınlarım. Sonuçlar genellikle birkaç hafta ile birkaç ay arasında görülür."],
   ],
   "contact_h": "Kendi menünüzde görmek ister misiniz?",
   "contact_text": "İşletmenizin adını ve menünüzün ya da hizmetlerinizin bağlantısını veya fotoğrafını e-postayla gönderin. Ücretsiz demo planı ve sabit fiyatla dönüş yaparım.",
@@ -235,6 +243,9 @@ ART_ALT = {"en": "A chat on a phone with a menu, order buttons and a confirmed o
            "fa": "چت روی گوشی با منو، دکمه‌های سفارش و سفارش تأییدشده",
            "ar": "محادثة على الهاتف فيها قائمة وأزرار طلب وطلب مؤكد",
            "tr": "Menü, sipariş düğmeleri ve onaylanmış bir sipariş gösteren telefon sohbeti"}
+
+MIN_PRICES = [150, 150, 150, 50, 80]  # USD, same order as TEXT[lang]["services"]
+GSC_META = '<meta name="google-site-verification" content="8HnQ6W1b-_-y1pui9LZIx9csQwz-UHopMsz5c2kLaI8" />'
 
 IDS = ["services", "how", "work", "faq", "blog", "contact"]
 
@@ -279,7 +290,7 @@ def page(lang):
             "itemListElement": [
                 {"@type": "Offer",
                  "itemOffered": {"@type": "Service", "name": s[0], "description": s[1]},
-                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": 50 if i == 3 else 150, "priceCurrency": "USD"}}
+                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": MIN_PRICES[i], "priceCurrency": "USD"}}
                 for i, s in enumerate(t["services"])
             ],
         },
@@ -315,7 +326,7 @@ def page(lang):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(t['title'])}</title>
+{GSC_META + chr(10) if lang == "en" else ""}<title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{url}">
 {alternates}

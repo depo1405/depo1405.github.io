@@ -4,6 +4,7 @@
 Usage:  python3 tools/check_links.py        (exit code 1 if anything is broken)
 External links (http/https to other hosts, mailto:, tel:) are listed but not fetched.
 """
+import re
 import html.parser
 import json
 import pathlib
@@ -83,7 +84,7 @@ def main():
     pages, bad, external, warn = {}, [], set(), []
     for f in sorted(ROOT.rglob("*.html")):
         rel = f.relative_to(ROOT).as_posix()
-        if rel in SKIP_FILES or rel.startswith(".git/"):
+        if rel in SKIP_FILES or rel.startswith(".git/") or re.fullmatch(r"google[0-9a-f]+\.html", rel):  # GSC verification file, must stay as issued
             continue
         p = Page()
         p.feed(f.read_text(encoding="utf-8"))

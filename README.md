@@ -67,7 +67,7 @@ Other commands:
 ## Facts used on the site (keep them true)
 
 - Contact: mojtabamaniya2@gmail.com (mailto links, no form backend)
-- Prices: website fixes from $50, automation from $150
+- Prices: website fixes from $50, technical SEO & Google setup from $80, automation from $150
 - Process: free demo on the client's own menu/services → approve → 50% → delivery → 50%; payment in USDT
 - Portfolio: https://github.com/depo1405/telegram-order-bot (EN/FA order & booking bot, 72 tests, CI)
 - No testimonials, client counts or invented stats. Developer's country is not mentioned.
@@ -78,4 +78,4 @@ Repo `depo1405/depo1405.github.io`, branch `main`, Pages source "Deploy from a b
 After the first deploy, submit `https://depo1405.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ## Google Search Console
-Verified via google8068acb3ade2c76c.html (keep this file) and a meta tag in index.html (build_home.py may drop the tag; the file is enough).
+Verified via google8068acb3ade2c76c.html (keep this file) and a meta tag in index.html (build_home.py writes the tag via GSC_META; keep both).
