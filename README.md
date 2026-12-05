@@ -76,3 +76,6 @@ Other commands:
 
 Repo `depo1405/depo1405.github.io`, branch `main`, Pages source "Deploy from a branch → main / (root)". `.nojekyll` makes Pages serve files as-is (including `_template.html`, which carries `noindex`).
 After the first deploy, submit `https://depo1405.github.io/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+
+## Google Search Console
+Verified via google8068acb3ade2c76c.html (keep this file) and a meta tag in index.html (build_home.py may drop the tag; the file is enough).
