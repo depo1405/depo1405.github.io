@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Form Orders to Telegram: Free Alerts for Bakeries and Caterers | Mojtaba Maniya</title>
+<meta name="description" content="Get every Google Form order as a Telegram message in seconds, plus an evening list of tomorrow&#x27;s pickups. Free Apps Script, copy-paste code, 20-minute setup.">
+<meta name="keywords" content="google form order notification telegram, google form to telegram bot, bakery order form alert, catering order form notification, google sheets telegram reminder tomorrow orders">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-form-orders-telegram-alert/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Google Form Orders to Telegram: Free Alerts for Bakeries and Caterers">
+<meta property="og:description" content="Get every Google Form order as a Telegram message in seconds, plus an evening list of tomorrow&#x27;s pickups. Free Apps Script, copy-paste code, 20-minute setup.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-form-orders-telegram-alert/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Form Orders to Telegram: Free Alerts for Bakeries and Caterers","description":"Get every Google Form order as a Telegram message in seconds, plus an evening list of tomorrow's pickups. Free Apps Script, copy-paste code, 20-minute setup.","inLanguage":"en","datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-form-orders-telegram-alert/"},"url":"https://depo1405.github.io/blog/google-form-orders-telegram-alert/","image":"https://depo1405.github.io/assets/og.png","keywords":"google form order notification telegram, google form to telegram bot, bakery order form alert, catering order form notification, google sheets telegram reminder tomorrow orders","wordCount":1466,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Google Form Orders to Telegram: Free Alerts for Bakeries and Caterers</h1>
+<p class="meta"><time datetime="2026-12-06">6 December 2026</time> · 5 min read · Mojtaba Maniya</p>
+<p>A Google Form is one of the easiest ways for a small bakery, home kitchen or caterer to take orders: it's free, customers can fill it in on their phone, and every answer lands in a Google Sheet. The weak spot is the alert. Google's built-in notification is an email, and if you check orders from your phone between batches of dough, an email is easy to miss.</p>
+<p>This guide connects your order form to Telegram, with no paid add-on or middleman service. You'll get two things:</p>
+<ol><li><strong>An instant message</strong> in Telegram for every new order, with the customer's answers laid out clearly.</li><li><strong>An evening list</strong> of everything due for pickup or delivery tomorrow, so nothing gets forgotten in the fridge.</li></ol>
+<p>It runs on Google Apps Script, which is free and already part of your Google account. Setup takes about 20 minutes, and you don't need to know how to code; you only paste and edit three values.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>A Google Form for orders, with its responses linked to a Google Sheet (in the form, open <strong>Responses → Link to Sheets</strong>).</li><li>A question in the form called <strong>Pickup date</strong> using the <em>Date</em> question type. If yours has a different name, you'll change one line.</li><li>The Telegram app on your phone.</li></ul>
+<h2 id="step-1-create-your-telegram-bot-3-minutes">Step 1: Create your Telegram bot (3 minutes)</h2>
+<ol><li>In Telegram, search for <strong>@BotFather</strong> (it has the blue verified tick) and press Start.</li><li>Send <code>/newbot</code>, choose a display name (e.g. "Sweet Crumb Orders") and a username ending in <code>bot</code>.</li><li>BotFather replies with a <strong>token</strong> that looks like <code>123456789:AAH...</code>. Treat it like a password: anyone with it can control the bot.</li><li>Open your new bot and press <strong>Start</strong>, then send it any message, such as "hi". A bot can't message you until you've written to it first.</li></ol>
+<h2 id="step-2-find-your-chat-id-2-minutes">Step 2: Find your chat ID (2 minutes)</h2>
+<p>On a computer, open this address in the browser, replacing <code>YOUR_TOKEN</code> with the token from BotFather:</p>
+<pre><code class="language-text">https://api.telegram.org/botYOUR_TOKEN/getUpdates</code></pre>
+<p>You'll see some text. Find the part that says <code>&quot;chat&quot;:{&quot;id&quot;:</code> followed by a number. That number is your <strong>chat ID</strong>. If the page shows an empty list, send the bot another message and refresh.</p>
+<p>Want alerts in a staff group instead? Add the bot to the group, send a message there, and refresh the page; a group's chat ID starts with a minus sign, e.g. <code>-1001234567890</code>. Keep the minus sign.</p>
+<h2 id="step-3-paste-the-script-5-minutes">Step 3: Paste the script (5 minutes)</h2>
+<p>Open the <strong>Google Sheet</strong> that collects your form responses (not the form itself), then go to <strong>Extensions → Apps Script</strong>. Delete whatever is in the editor and paste this:</p>
+<pre><code class="language-javascript">// ===== Edit these three lines =====
+const TOKEN = &#x27;PASTE_YOUR_BOT_TOKEN&#x27;;
+const CHAT_ID = &#x27;PASTE_YOUR_CHAT_ID&#x27;;
+const DATE_QUESTION = &#x27;Pickup date&#x27;; // exact title of your date question
+// ==================================
+
+// Runs on every new form response
+function onOrder(e) {
+  const answers = e.namedValues; // { &quot;Question&quot;: [&quot;answer&quot;] }
+  let text = &#x27;&lt;b&gt;New order&lt;/b&gt;\n&#x27;;
+  for (const question in answers) {
+    const value = answers[question].join(&#x27;, &#x27;).trim();
+    if (value &amp;&amp; question !== &#x27;Timestamp&#x27;) {
+      text += &#x27;&lt;b&gt;&#x27; + esc(question) + &#x27;:&lt;/b&gt; &#x27; + esc(value) + &#x27;\n&#x27;;
+    }
+  }
+  send(text);
+}
+
+// Runs every evening: lists orders due tomorrow
+function tomorrowList() {
+  const sheet = SpreadsheetApp.getActive().getSheets()[0];
+  const rows = sheet.getDataRange().getValues();
+  const head = rows.shift();
+  const col = head.indexOf(DATE_QUESTION);
+  if (col &lt; 0) { send(&#x27;Column &quot;&#x27; + DATE_QUESTION + &#x27;&quot; not found.&#x27;); return; }
+
+  const tz = Session.getScriptTimeZone();
+  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  const target = Utilities.formatDate(tomorrow, tz, &#x27;yyyy-MM-dd&#x27;);
+
+  const due = rows.filter(r =&gt; r[col] instanceof Date &amp;&amp;
+    Utilities.formatDate(r[col], tz, &#x27;yyyy-MM-dd&#x27;) === target);
+
+  if (!due.length) { send(&#x27;No orders due tomorrow (&#x27; + target + &#x27;).&#x27;); return; }
+
+  let text = &#x27;&lt;b&gt;Tomorrow, &#x27; + target + &#x27;: &#x27; + due.length + &#x27; order(s)&lt;/b&gt;\n\n&#x27;;
+  due.forEach((r, i) =&gt; {
+    const parts = [];
+    head.forEach((h, j) =&gt; {
+      if (j !== 0 &amp;&amp; j !== col &amp;&amp; r[j] !== &#x27;&#x27;) parts.push(esc(String(r[j])));
+    });
+    text += (i + 1) + &#x27;. &#x27; + parts.join(&#x27; | &#x27;) + &#x27;\n&#x27;;
+  });
+  send(text);
+}
+
+function send(text) {
+  UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + TOKEN + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify({ chat_id: CHAT_ID, text: text.slice(0, 4000), parse_mode: &#x27;HTML&#x27; })
+  });
+}
+
+function esc(s) {
+  return s.replace(/&amp;/g, &#x27;&amp;amp;&#x27;).replace(/&lt;/g, &#x27;&amp;lt;&#x27;).replace(/&gt;/g, &#x27;&amp;gt;&#x27;);
+}
+
+// Run once by hand to check the connection
+function test() { send(&#x27;Order alerts are connected ✅&#x27;); }</code></pre>
+<p>Fill in the three lines at the top, then press <strong>Save</strong> (the disk icon).</p>
+<p>A few notes on the code, so you know what it does:</p>
+<ul><li><code>esc()</code> makes sure a customer typing <code>&lt;3</code> or <code>&amp;</code> in "Message on the cake" doesn't break the message.</li><li>Telegram limits a message to 4,096 characters, so the script trims at 4,000. For a busy day with very long orders, that's the one thing to watch.</li><li>The evening list skips the timestamp column and shows every other answer on one line per order.</li></ul>
+<h2 id="step-4-test-and-allow-access-2-minutes">Step 4: Test and allow access (2 minutes)</h2>
+<p>In the toolbar, pick the function <strong>test</strong> from the drop-down and press <strong>Run</strong>. Google will ask you to authorize the script. Because you wrote it yourself, Google shows a warning screen: click <strong>Advanced → Go to (project name)</strong> and allow it. The script only needs permission to read this sheet and to connect to Telegram.</p>
+<p>You should get "Order alerts are connected ✅" in Telegram. If nothing arrives, check that the token has no spaces and that you pressed Start in the bot.</p>
+<h2 id="step-5-turn-on-the-two-triggers-3-minutes">Step 5: Turn on the two triggers (3 minutes)</h2>
+<p>In the Apps Script editor, click the <strong>clock icon (Triggers)</strong> on the left, then <strong>Add Trigger</strong> twice:</p>
+<table><thead><tr><th>Function</th><th>Event source</th><th>Type</th><th>Setting</th></tr></thead><tbody><tr><td><code>onOrder</code></td><td>From spreadsheet</td><td>On form submit</td><td>—</td></tr><tr><td><code>tomorrowList</code></td><td>Time-driven</td><td>Day timer</td><td>6pm to 7pm</td></tr></tbody></table>
+<p>Pick the evening hour that suits your kitchen. Google runs day timers at some point inside the hour you choose, not at an exact minute.</p>
+<p><strong>Check the time zone:</strong> go to <strong>Project Settings</strong> (the gear icon) and make sure the time zone is yours, e.g. Dubai or Istanbul. "Tomorrow" is worked out in that zone, so a wrong setting can shift the list by a day.</p>
+<p>Now submit a test order through your form. The Telegram message should arrive within a few seconds.</p>
+<h2 id="make-it-fit-your-business">Make it fit your business</h2>
+<ul><li><strong>Bakery / cakes:</strong> add questions for <em>Flavour</em>, <em>Size</em>, <em>Message on the cake</em> and <em>Allergies</em>. They'll show up in the alert automatically, in the order of the form.</li><li><strong>Catering:</strong> add <em>Number of guests</em> and <em>Delivery address</em>. Change the trigger to run at 9am if your team plans the day in the morning, and change <code>24 * 60 * 60 * 1000</code> to <code>2 * 24 * 60 * 60 * 1000</code> to see orders two days ahead.</li><li><strong>Restaurant pre-orders or tables:</strong> rename the date question to <em>Reservation date</em> and update <code>DATE_QUESTION</code>.</li><li><strong>Several staff:</strong> use a group chat ID so the whole team sees each order, and pin the evening list in the group.</li></ul>
+<p>If you take orders on WhatsApp as well, the same sheet can hold both; see <a href="/blog/whatsapp-cake-orders-bakery/">how to take cake orders on WhatsApp without missing messages</a>.</p>
+<h2 id="when-to-go-beyond-a-form">When to go beyond a form</h2>
+<p>This setup is great for up to a few dozen orders a day. It starts to creak when customers want to see the menu with photos, change an order themselves, or get a confirmation and a reminder in their own chat. That's when a proper ordering bot makes sense: customers order inside Telegram, the bot asks each question in turn, and you confirm with one tap. There's a full breakdown of <a href="/blog/telegram-ordering-bot-restaurant-cost/">what a Telegram ordering bot for a restaurant costs</a>, and you can see a working example in the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram order bot</a> on GitHub.</p>
+<h2 id="quick-troubleshooting">Quick troubleshooting</h2>
+<ul><li><strong>The alert doesn't arrive, but <code>test</code> works:</strong> the trigger is probably on the wrong function or set to "On edit" instead of "On form submit". Delete it and add it again.</li><li><strong>The evening list says the column wasn't found:</strong> the date question was renamed in the form. Copy its exact title from row 1 of the sheet into <code>DATE_QUESTION</code>.</li><li><strong>The list is empty but there are orders:</strong> make sure the question type is <em>Date</em>, not <em>Short answer</em>, so the sheet stores a real date.</li><li><strong>You shared the token by mistake:</strong> send <code>/revoke</code> to BotFather, then paste the new token into the script.</li></ul>
+<h2 id="want-it-set-up-for-you">Want it set up for you?</h2>
+<p>If you'd rather not touch code, I can set this up on your own form, or build a full Telegram or WhatsApp ordering bot with your menu, as a free demo first. You pay 50% only after you've approved the demo and 50% on delivery. Automations start from $150 and website fixes from $50. Email <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a> with your business name and how you take orders today.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
