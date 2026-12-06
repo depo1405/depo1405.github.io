@@ -156,7 +156,3 @@ This setup is great for up to a few dozen orders a day. It starts to creak when 
 - **The evening list says the column wasn't found:** the date question was renamed in the form. Copy its exact title from row 1 of the sheet into `DATE_QUESTION`.
 - **The list is empty but there are orders:** make sure the question type is *Date*, not *Short answer*, so the sheet stores a real date.
 - **You shared the token by mistake:** send `/revoke` to BotFather, then paste the new token into the script.
-
-## Want it set up for you?
-
-If you'd rather not touch code, I can set this up on your own form, or build a full Telegram or WhatsApp ordering bot with your menu, as a free demo first. You pay 50% only after you've approved the demo and 50% on delivery. Automations start from $150 and website fixes from $50. Email [mojtabamaniya2@gmail.com](mailto:mojtabamaniya2@gmail.com) with your business name and how you take orders today.
