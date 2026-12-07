@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Appointment Reminders From Google Sheets to Telegram (Salons, Clinics, Tutors) | Mojtaba Maniya</title>
+<meta name="description" content="Cut no-shows with a free Google Sheet that messages clients on Telegram 24 hours before their appointment. Copy-paste Apps Script, sheet layout and a 30-minute setup.">
+<meta name="keywords" content="appointment reminder google sheets telegram, reduce no-shows salon, clinic appointment reminder free, apps script telegram reminder, language school class reminder bot">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-sheets-appointment-reminders-telegram/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Free Appointment Reminders From Google Sheets to Telegram (Salons, Clinics, Tutors)">
+<meta property="og:description" content="Cut no-shows with a free Google Sheet that messages clients on Telegram 24 hours before their appointment. Copy-paste Apps Script, sheet layout and a 30-minute setup.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-sheets-appointment-reminders-telegram/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free Appointment Reminders From Google Sheets to Telegram (Salons, Clinics, Tutors)","description":"Cut no-shows with a free Google Sheet that messages clients on Telegram 24 hours before their appointment. Copy-paste Apps Script, sheet layout and a 30-minute setup.","inLanguage":"en","datePublished":"2026-12-07","dateModified":"2026-12-07","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-sheets-appointment-reminders-telegram/"},"url":"https://depo1405.github.io/blog/google-sheets-appointment-reminders-telegram/","image":"https://depo1405.github.io/assets/og.png","keywords":"appointment reminder google sheets telegram, reduce no-shows salon, clinic appointment reminder free, apps script telegram reminder, language school class reminder bot","wordCount":1125,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Free Appointment Reminders From Google Sheets to Telegram (Salons, Clinics, Tutors)</h1>
+<p class="meta"><time datetime="2026-12-07">7 December 2026</time> · 3 min read · Mojtaba Maniya</p>
+<p>A missed appointment is an empty chair you still pay for. Salons, small clinics, language tutors and nail studios all know the pattern: the client booked a week ago, forgot, and the slot can't be resold at the last minute. A reminder the day before fixes a lot of that, and you don't need a paid SMS platform to send one.</p>
+<p>This guide builds a reminder system out of three free pieces: a Google Sheet that holds your appointments, a Telegram bot that sends the message, and a short Google Apps Script that runs by itself every hour on Google's servers. Setup takes about 30 minutes.</p>
+<h2 id="who-this-fits-and-who-it-doesn-t">Who this fits (and who it doesn't)</h2>
+<p>It fits you if your clients already use Telegram, which is common for diaspora communities, Turkey, and many Gulf and Central Asian customer bases. Telegram bots can only message a person who has pressed Start on your bot first, so you need that one-time step from each client. If most of your clients live on WhatsApp only, read <a href="/blog/whatsapp-cake-orders-bakery/">how a small bakery can take orders over WhatsApp</a> first, since WhatsApp's business messaging has its own rules and costs.</p>
+<h2 id="step-1-create-the-bot">Step 1: Create the bot</h2>
+<ol><li>In Telegram, open @BotFather and send <code>/newbot</code>. Choose a name and a username ending in <code>bot</code>.</li><li>Copy the token it gives you. Treat it like a password.</li><li>Put your bot link, <code>https://t.me/YOUR_BOT_USERNAME</code>, on your Instagram bio, booking page or business card.</li></ol>
+<h2 id="step-2-let-clients-register-their-chat">Step 2: Let clients register their chat</h2>
+<p>The bot needs each client's numeric chat ID. The simplest honest method: when someone presses Start, the bot replies asking for the phone number they used to book, and your script stores the match. Below, the script writes every new chat to a second sheet tab named <code>Chats</code> (columns: <code>chat_id</code>, <code>name</code>, <code>phone</code>), and you match the phone number to the appointment row.</p>
+<h2 id="step-3-the-sheet-layout">Step 3: The sheet layout</h2>
+<p>Make a Google Sheet with a tab called <code>Appointments</code> and these columns in row 1:</p>
+<table><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody><tr><td>name</td><td>phone</td><td>service</td><td>start</td><td>chat_id</td><td>reminded</td></tr></tbody></table>
+<p>Put <code>start</code> in a real date-time format, for example <code>2026-12-10 15:30</code>. Leave <code>reminded</code> empty; the script fills it in so nobody gets two reminders.</p>
+<p>Add a second tab called <code>Chats</code> with the headers <code>chat_id</code>, <code>name</code>, <code>phone</code>.</p>
+<h2 id="step-4-the-script">Step 4: The script</h2>
+<p>In the sheet choose Extensions, then Apps Script, delete the sample code and paste this. Replace the token and set your own time zone in the project settings (the gear icon) so "tomorrow" means your tomorrow.</p>
+<pre><code class="language-javascript">const TOKEN = &#x27;PASTE_BOT_TOKEN_HERE&#x27;;
+const HOURS_BEFORE = 24;      // send the reminder about this long before
+
+function tg(method, payload) {
+  const res = UrlFetchApp.fetch(
+    &#x27;https://api.telegram.org/bot&#x27; + TOKEN + &#x27;/&#x27; + method,
+    { method: &#x27;post&#x27;, contentType: &#x27;application/json&#x27;,
+      payload: JSON.stringify(payload), muteHttpExceptions: true });
+  return JSON.parse(res.getContentText());
+}
+
+// 1) Collect chats: run on a trigger every 5 minutes
+function collectChats() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(&#x27;Chats&#x27;);
+  const props = PropertiesService.getScriptProperties();
+  const offset = Number(props.getProperty(&#x27;offset&#x27;) || 0);
+  const r = tg(&#x27;getUpdates&#x27;, { offset: offset, timeout: 0 });
+  if (!r.ok) return;
+  const known = sh.getDataRange().getValues().map(x =&gt; String(x[0]));
+  r.result.forEach(u =&gt; {
+    props.setProperty(&#x27;offset&#x27;, String(u.update_id + 1));
+    const m = u.message;
+    if (!m) return;
+    const id = String(m.chat.id);
+    const text = (m.text || &#x27;&#x27;).trim();
+    if (text === &#x27;/start&#x27;) {
+      tg(&#x27;sendMessage&#x27;, { chat_id: id,
+        text: &#x27;Hello! Please reply with the phone number you booked with, so we can send your reminders.&#x27; });
+    } else if (/^[+\d][\d\s-]{6,}$/.test(text)) {
+      if (!known.includes(id)) sh.appendRow([id, m.from.first_name || &#x27;&#x27;, &quot;&#x27;&quot; + text]);
+      tg(&#x27;sendMessage&#x27;, { chat_id: id, text: &#x27;Thank you, you are registered for reminders.&#x27; });
+    }
+  });
+  linkChats();
+}
+
+// 2) Fill chat_id on appointment rows by matching phone digits
+function linkChats() {
+  const ss = SpreadsheetApp.getActive();
+  const ap = ss.getSheetByName(&#x27;Appointments&#x27;);
+  const chats = ss.getSheetByName(&#x27;Chats&#x27;).getDataRange().getValues().slice(1);
+  const digits = s =&gt; String(s).replace(/\D/g, &#x27;&#x27;);
+  const rows = ap.getDataRange().getValues();
+  for (let i = 1; i &lt; rows.length; i++) {
+    if (rows[i][4]) continue;
+    const hit = chats.find(c =&gt; digits(c[2]) &amp;&amp; digits(c[2]) === digits(rows[i][1]));
+    if (hit) ap.getRange(i + 1, 5).setValue(hit[0]);
+  }
+}
+
+// 3) Send reminders: run on an hourly trigger
+function sendReminders() {
+  const ap = SpreadsheetApp.getActive().getSheetByName(&#x27;Appointments&#x27;);
+  const rows = ap.getDataRange().getValues();
+  const now = new Date().getTime();
+  for (let i = 1; i &lt; rows.length; i++) {
+    const [name, phone, service, start, chatId, reminded] = rows[i];
+    if (!chatId || reminded || !(start instanceof Date)) continue;
+    const hoursLeft = (start.getTime() - now) / 3600000;
+    if (hoursLeft &lt;= HOURS_BEFORE &amp;&amp; hoursLeft &gt; 2) {
+      const when = Utilities.formatDate(start, Session.getScriptTimeZone(), &#x27;EEE d MMM, HH:mm&#x27;);
+      const r = tg(&#x27;sendMessage&#x27;, { chat_id: String(chatId),
+        text: &#x27;Hi &#x27; + name + &#x27;, a reminder of your &#x27; + service + &#x27; appointment on &#x27; + when +
+              &#x27;. Reply here if you need to change it.&#x27; });
+      if (r.ok) ap.getRange(i + 1, 6).setValue(new Date());
+    }
+  }
+}</code></pre>
+<p>The <code>reminded</code> column is the safety net: if the script runs late, a client still gets one message as long as the appointment is more than two hours away, and never two.</p>
+<h2 id="step-5-turn-on-the-triggers">Step 5: Turn on the triggers</h2>
+<ol><li>In Apps Script click the clock icon (Triggers), then Add Trigger.</li><li>Choose <code>sendReminders</code>, time-driven, hour timer, every hour.</li><li>Add another for <code>collectChats</code>, time-driven, minutes timer, every 5 minutes.</li><li>Run each function once by hand and accept the permission prompts.</li></ol>
+<p>Test with a row for yourself: put your own phone number, set <code>start</code> a few hours ahead, press Start on the bot, send your number, and run <code>sendReminders</code>. You should get the message within seconds.</p>
+<h2 id="things-that-go-wrong">Things that go wrong</h2>
+<ul><li><strong>Nothing arrives:</strong> the client never pressed Start. Telegram refuses to message them. Check that <code>chat_id</code> is filled in column E.</li><li><strong>Wrong hour:</strong> the script time zone is not your local one. Fix it under Project Settings.</li><li><strong>Phone numbers don't match:</strong> one row has <code>+90 555...</code> and the other <code>0555...</code>. Keep one format, with the country code, everywhere.</li><li><strong>Duplicate reminders:</strong> don't clear the <code>reminded</code> column when you copy rows.</li></ul>
+<h2 id="make-it-better">Make it better</h2>
+<p>Once reminders work, the natural next steps are adding a "Confirm / Cancel" button so cancellations free the slot, and a morning message to you listing the day's bookings. The same Sheet approach powers the order alerts in <a href="/blog/google-form-orders-telegram-alert/">Google Form orders to Telegram</a>, and if you'd rather your clients book directly inside Telegram, the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> shows one way to do it. For restaurants weighing the options, see <a href="/blog/telegram-ordering-bot-restaurant-cost/">what a Telegram ordering bot costs</a>.</p>
+<p>If you'd like this set up for your own business, I can do it and send you a free demo first; details are below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
