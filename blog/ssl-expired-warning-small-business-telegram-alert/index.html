@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Says &#x27;Not Secure&#x27;? Fix Expired SSL and Get Telegram Alerts | Mojtaba Maniya</title>
+<meta name="description" content="Customers see a scary warning when your SSL certificate expires. Fix it in minutes, then add a free script that warns you on Telegram 14 days before the next expiry.">
+<meta name="keywords" content="website not secure warning fix, ssl certificate expired small business, your connection is not private fix, ssl expiry alert telegram, certificate renewal check script">
+<link rel="canonical" href="https://depo1405.github.io/blog/ssl-expired-warning-small-business-telegram-alert/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Website Says &#x27;Not Secure&#x27;? Fix Expired SSL and Get Telegram Alerts">
+<meta property="og:description" content="Customers see a scary warning when your SSL certificate expires. Fix it in minutes, then add a free script that warns you on Telegram 14 days before the next expiry.">
+<meta property="og:url" content="https://depo1405.github.io/blog/ssl-expired-warning-small-business-telegram-alert/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:modified_time" content="2026-12-08">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Website Says 'Not Secure'? Fix Expired SSL and Get Telegram Alerts","description":"Customers see a scary warning when your SSL certificate expires. Fix it in minutes, then add a free script that warns you on Telegram 14 days before the next expiry.","inLanguage":"en","datePublished":"2026-12-08","dateModified":"2026-12-08","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/ssl-expired-warning-small-business-telegram-alert/"},"url":"https://depo1405.github.io/blog/ssl-expired-warning-small-business-telegram-alert/","image":"https://depo1405.github.io/assets/og.png","keywords":"website not secure warning fix, ssl certificate expired small business, your connection is not private fix, ssl expiry alert telegram, certificate renewal check script","wordCount":923,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Website Says &#x27;Not Secure&#x27;? Fix Expired SSL and Get Telegram Alerts</h1>
+<p class="meta"><time datetime="2026-12-08">8 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>Imagine a customer taps your bakery's link from Instagram and sees a full-screen red warning: "Your connection is not private." Most of them will not tap "Advanced". They will close the tab and order from someone else. An expired SSL certificate is one of the cheapest problems to prevent and one of the most expensive to ignore, and it usually happens on a weekend when nobody is watching.</p>
+<p>This guide shows how to confirm what is wrong, fix the common causes, and then set up a small free check that messages you on Telegram two weeks before any certificate runs out.</p>
+<h2 id="step-1-find-out-what-the-warning-really-means">Step 1: Find out what the warning really means</h2>
+<p>Open your site in a private window and click the warning for details. You will typically see one of these:</p>
+<ul><li><strong>Certificate expired.</strong> The certificate's end date has passed. Renewal did not happen.</li><li><strong>Name mismatch.</strong> The certificate was issued for <code>example.com</code> but visitors arrive at <code>www.example.com</code> (or the other way round).</li><li><strong>Mixed content.</strong> The padlock is missing or crossed out although the certificate is fine, because the page loads some images or scripts over <code>http://</code>.</li></ul>
+<p>You can read the exact dates from any computer with OpenSSL:</p>
+<pre><code class="language-bash">echo | openssl s_client -servername example.com -connect example.com:443 2&gt;/dev/null \
+  | openssl x509 -noout -dates -subject</code></pre>
+<p>The <code>notAfter=</code> line is the last day the certificate is valid. Test both <code>example.com</code> and <code>www.example.com</code>.</p>
+<h2 id="step-2-fix-the-usual-causes">Step 2: Fix the usual causes</h2>
+<p><strong>Hosting panel (cPanel, Plesk, Wix, Shopify, WordPress hosts).</strong> Look for "SSL/TLS", "Security" or "Let's Encrypt" in the panel and click renew or re-issue. Many hosts renew automatically, and it fails when the domain's DNS points somewhere else, for example to an old server after you moved hosting.</p>
+<p><strong>Certificates that renew themselves.</strong> Let's Encrypt certificates are free and, according to the <a href="https://letsencrypt.org/docs/faq/" rel="noopener">Let's Encrypt FAQ</a>, valid for 90 days, with renewal recommended every 60 days. That short lifetime is why automatic renewal matters: if the renewal job breaks silently, your site is fine for weeks and then suddenly is not.</p>
+<p><strong>If you manage your own server</strong> with Certbot, run a dry run to see whether renewal would work:</p>
+<pre><code class="language-bash">sudo certbot renew --dry-run</code></pre>
+<p>If it fails, the error usually names the reason: port 80 blocked by a firewall, a web server config that no longer serves the challenge folder, or a domain whose DNS changed.</p>
+<p><strong>Name mismatch.</strong> Re-issue the certificate with both names (the www and non-www versions), then add a redirect so visitors always land on one of them.</p>
+<p><strong>Mixed content.</strong> Search your site's HTML or theme for <code>http://</code> and change those addresses to <code>https://</code>. Browser developer tools (Console tab) list every blocked resource.</p>
+<h2 id="step-3-add-an-early-warning-check">Step 3: Add an early-warning check</h2>
+<p>Fixing it once is good. Knowing 14 days ahead next time is better. This script checks a list of domains and sends you a Telegram message if any certificate ends within 14 days. If you do not have a Telegram bot yet, message @BotFather, create one, and note the token; then message your bot once and get your chat id from <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code>.</p>
+<pre><code class="language-bash">#!/usr/bin/env bash
+# ssl-check.sh - warn on Telegram when a certificate expires soon
+TOKEN=&quot;PUT_BOT_TOKEN_HERE&quot;
+CHAT_ID=&quot;PUT_CHAT_ID_HERE&quot;
+WARN_DAYS=14
+DOMAINS=&quot;example.com www.example.com shop.example.com&quot;
+
+for d in $DOMAINS; do
+  end=$(echo | openssl s_client -servername &quot;$d&quot; -connect &quot;$d:443&quot; 2&gt;/dev/null \
+        | openssl x509 -noout -enddate 2&gt;/dev/null | cut -d= -f2)
+  if [ -z &quot;$end&quot; ]; then
+    msg=&quot;SSL check FAILED for $d (no certificate returned)&quot;
+  else
+    left=$(( ( $(date -d &quot;$end&quot; +%s) - $(date +%s) ) / 86400 ))
+    if [ &quot;$left&quot; -le &quot;$WARN_DAYS&quot; ]; then
+      msg=&quot;SSL for $d expires in $left days ($end)&quot;
+    else
+      continue
+    fi
+  fi
+  curl -s &quot;https://api.telegram.org/bot${TOKEN}/sendMessage&quot; \
+       --data-urlencode &quot;chat_id=${CHAT_ID}&quot; \
+       --data-urlencode &quot;text=${msg}&quot; &gt; /dev/null
+done</code></pre>
+<p>Save it as <code>ssl-check.sh</code>, make it executable with <code>chmod +x ssl-check.sh</code>, and test it by temporarily setting <code>WARN_DAYS=400</code>: you should get one message per domain. Then schedule it daily on any always-on Linux machine, such as a small VPS or a home server:</p>
+<pre><code class="language-bash">0 9 * * * /home/youruser/ssl-check.sh</code></pre>
+<p>The <code>date -d</code> option works on standard Linux; on macOS the script needs a small change. If you have no always-on machine, a free scheduled GitHub Actions workflow can run the same script on a timer.</p>
+<h2 id="a-short-monthly-habit">A short monthly habit</h2>
+<ul><li>Test your site on mobile data, not only on your office Wi-Fi.</li><li>Click every link in your Instagram bio, Google Business profile and email signature. Old links that point to <code>http://</code> or a retired domain are a common source of warnings.</li><li>After changing hosting or DNS, re-check the certificate the same day.</li><li>Keep the domain registration renewal date in your calendar too. An expired domain is worse than an expired certificate.</li></ul>
+<p>If you want a broader look at why a site loses customers, the <a href="/blog/salon-website-losing-bookings-checklist/">salon website booking checklist</a> covers broken links, slow pages and missing contact buttons, and the same Telegram alert idea powers <a href="/blog/google-form-orders-telegram-alert/">Google Form order notifications</a>. The open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> shows what a full ordering bot looks like.</p>
+<p>If you would rather not deal with certificates and scripts yourself, I can fix the warning and set up the alert for you; details are below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
