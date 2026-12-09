@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Click-to-Chat Link for Small Businesses: Free Setup With Pre-Filled Messages | Mojtaba Maniya</title>
+<meta name="description" content="Add a free WhatsApp click-to-chat button with a pre-filled message to your website, Instagram bio and Google profile. Copy-paste HTML, a link builder script and a checklist.">
+<meta name="keywords" content="whatsapp click to chat link, wa.me link with message, whatsapp button for website, whatsapp booking link language school, whatsapp link generator small business">
+<link rel="canonical" href="https://depo1405.github.io/blog/whatsapp-click-to-chat-link-small-business/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="WhatsApp Click-to-Chat Link for Small Businesses: Free Setup With Pre-Filled Messages">
+<meta property="og:description" content="Add a free WhatsApp click-to-chat button with a pre-filled message to your website, Instagram bio and Google profile. Copy-paste HTML, a link builder script and a checklist.">
+<meta property="og:url" content="https://depo1405.github.io/blog/whatsapp-click-to-chat-link-small-business/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:modified_time" content="2026-12-09">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"WhatsApp Click-to-Chat Link for Small Businesses: Free Setup With Pre-Filled Messages","description":"Add a free WhatsApp click-to-chat button with a pre-filled message to your website, Instagram bio and Google profile. Copy-paste HTML, a link builder script and a checklist.","inLanguage":"en","datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/whatsapp-click-to-chat-link-small-business/"},"url":"https://depo1405.github.io/blog/whatsapp-click-to-chat-link-small-business/","image":"https://depo1405.github.io/assets/og.png","keywords":"whatsapp click to chat link, wa.me link with message, whatsapp button for website, whatsapp booking link language school, whatsapp link generator small business","wordCount":950,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>WhatsApp Click-to-Chat Link for Small Businesses: Free Setup With Pre-Filled Messages</h1>
+<p class="meta"><time datetime="2026-12-09">9 December 2026</time> · 3 min read · Mojtaba Maniya</p>
+<p>Many small businesses already take bookings on WhatsApp: a language school gets trial-class requests, a clinic gets appointment questions, a caterer gets quote requests. The problem is the first message. Customers write "hi" or "price?", and you spend five messages finding out what they actually want. A click-to-chat link with a pre-filled message fixes that, costs nothing, and takes about ten minutes to set up.</p>
+<h2 id="what-a-click-to-chat-link-is">What a click-to-chat link is</h2>
+<p>WhatsApp documents this feature in its <a href="https://faq.whatsapp.com/5913398998672934" rel="noopener">Help Center</a>. The basic link is <code>https://wa.me/&lt;number&gt;</code>, where the number is in full international format, with no plus sign, zeros, brackets or dashes. To pre-fill the text box, add <code>?text=</code> followed by the URL-encoded message. WhatsApp's own example looks like <code>https://wa.me/1XXXXXXXXXX?text=I&#x27;m%20interested%20in%20your%20car%20for%20sale</code>.</p>
+<p>When someone taps the link, a chat with your number opens with the message already typed. They only press send. The person does not need your number saved.</p>
+<h2 id="step-1-write-a-message-that-gives-you-what-you-need">Step 1: write a message that gives you what you need</h2>
+<p>A good pre-filled message asks the customer to complete the details, so your first reply is already useful. Examples:</p>
+<ul><li>Language school: <code>Hello, I would like a trial class. Language: ___ Level: ___ Preferred days: ___</code></li><li>Clinic or salon: <code>Hello, I would like to book an appointment. Service: ___ Preferred day and time: ___</code></li><li>Bakery or caterer: <code>Hello, I would like a quote. Date needed: ___ Number of people: ___ Delivery or pickup: ___</code></li></ul>
+<p>Keep it short and in the language your customers use. Do not put anything private in it.</p>
+<h2 id="step-2-build-the-link-with-a-tiny-script">Step 2: build the link with a tiny script</h2>
+<p>Hand-encoding spaces is error-prone. This Python script builds the link for you. Save it as <code>walink.py</code>:</p>
+<pre><code class="language-python">from urllib.parse import quote
+import re, sys
+
+def wa_link(phone: str, message: str = &quot;&quot;) -&gt; str:
+    digits = re.sub(r&quot;\D&quot;, &quot;&quot;, phone)      # keep digits only
+    digits = digits.lstrip(&quot;0&quot;)            # international format has no leading zeros
+    if not 8 &lt;= len(digits) &lt;= 15:
+        raise ValueError(&quot;Phone number should include the country code, e.g. 9715XXXXXXXX&quot;)
+    url = f&quot;https://wa.me/{digits}&quot;
+    if message:
+        url += &quot;?text=&quot; + quote(message, safe=&quot;&quot;)
+    return url
+
+if __name__ == &quot;__main__&quot;:
+    phone = sys.argv[1]
+    msg = sys.argv[2] if len(sys.argv) &gt; 2 else &quot;&quot;
+    print(wa_link(phone, msg))</code></pre>
+<p>Run it like this:</p>
+<pre><code class="language-bash">python3 walink.py &quot;+971 5X XXX XXXX&quot; &quot;Hello, I would like a trial class. Language: ___ Level: ___&quot;</code></pre>
+<p>It prints a link you can paste anywhere. Always tap the finished link on your own phone before publishing it. If the wrong chat opens, the country code is usually missing.</p>
+<h2 id="step-3-add-a-button-to-your-website">Step 3: add a button to your website</h2>
+<p>Paste this where visitors look for contact options, for example the header, the contact page and below your price list:</p>
+<pre><code class="language-html">&lt;a class=&quot;wa-btn&quot; href=&quot;https://wa.me/PHONE?text=ENCODED_MESSAGE&quot;
+   target=&quot;_blank&quot; rel=&quot;noopener&quot; aria-label=&quot;Chat on WhatsApp&quot;&gt;
+  Chat on WhatsApp
+&lt;/a&gt;
+
+&lt;style&gt;
+  .wa-btn { display:inline-block; padding:12px 20px; border-radius:8px;
+            background:#25D366; color:#fff; font-weight:600; text-decoration:none; }
+  .wa-btn:hover { opacity:.9; }
+&lt;/style&gt;</code></pre>
+<p>Replace <code>PHONE</code> and <code>ENCODED_MESSAGE</code> with the output of the script. WhatsApp also offers an official branded button and asks that it is used unmodified; if you prefer that one, follow the guidelines on the same Help Center page. A plain text button like the one above is fine for most small sites.</p>
+<h2 id="step-4-use-one-link-per-page">Step 4: use one link per page</h2>
+<p>If a visitor is reading your "Kids English course" page, the pre-filled message should mention it. A few lines of JavaScript can add the page title automatically:</p>
+<pre><code class="language-html">&lt;a id=&quot;wa&quot; href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Ask about this on WhatsApp&lt;/a&gt;
+&lt;script&gt;
+  const phone = &quot;9715XXXXXXXX&quot;; // your number, international format, digits only
+  const text = &quot;Hello, I am interested in: &quot; + document.title;
+  document.getElementById(&quot;wa&quot;).href =
+    &quot;https://wa.me/&quot; + phone + &quot;?text=&quot; + encodeURIComponent(text);
+&lt;/script&gt;</code></pre>
+<p>Now you know which page the enquiry came from without installing any tracking tool.</p>
+<h2 id="step-5-put-the-link-everywhere-customers-are">Step 5: put the link everywhere customers are</h2>
+<ul><li>Instagram bio and link-in-bio page</li><li>Google Business Profile (website and messaging fields, where available for your business)</li><li>Email signature</li><li>Printed flyers: turn the link into a QR code with any free generator</li><li>Facebook page button</li></ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li><strong>Plus sign or leading zero in the number.</strong> Use <code>9715XXXXXXXX</code>, not <code>+00971 05X</code>.</li><li><strong>Unencoded message.</strong> Spaces and non-Latin letters must be encoded; the script and <code>encodeURIComponent</code> do this for you.</li><li><strong>A personal number that you share with family.</strong> Consider a separate WhatsApp Business number so work chats stay apart.</li><li><strong>No reply routine.</strong> Set a greeting and an away message in the WhatsApp Business app, and decide who answers during opening hours.</li><li><strong>Dead link after a number change.</strong> Add the link to your monthly website check so you notice quickly.</li></ul>
+<h2 id="when-a-link-is-not-enough">When a link is not enough</h2>
+<p>A link starts the conversation, but you still reply by hand and copy details into a calendar or sheet yourself. If you get dozens of bookings a week, it is worth moving the repetitive part to a bot: for example a <a href="/blog/telegram-ordering-bot-restaurant-cost/">Telegram ordering bot</a> that collects the order and a <a href="/blog/google-sheets-appointment-reminders-telegram/">Google Sheet with automatic reminders</a> so nobody forgets an appointment. The <a href="/blog/whatsapp-cake-orders-bakery/">WhatsApp cake order guide</a> shows how to structure orders that arrive in chat. The open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> is a working example.</p>
+<p>If you would like the link, button and reply routine set up for your site, or want the booking flow automated, details are below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
