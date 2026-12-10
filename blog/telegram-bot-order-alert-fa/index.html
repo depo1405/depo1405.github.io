@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اولین ربات تلگرام برای کسب‌وکار کوچک: اعلان سفارش در ۱۰ دقیقه | Mojtaba Maniya</title>
+<meta name="description" content="بدون برنامه‌نویسی سنگین: ساخت توکن با BotFather، پیدا کردن chat_id و ارسال اعلان سفارش به تلگرام با یک اسکریپت کوتاه پایتون.">
+<meta name="keywords" content="ساخت ربات تلگرام برای فروشگاه, اعلان سفارش تلگرام, BotFather, chat_id, ربات سفارش گیری">
+<link rel="canonical" href="https://depo1405.github.io/blog/telegram-bot-order-alert-fa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="اولین ربات تلگرام برای کسب‌وکار کوچک: اعلان سفارش در ۱۰ دقیقه">
+<meta property="og:description" content="بدون برنامه‌نویسی سنگین: ساخت توکن با BotFather، پیدا کردن chat_id و ارسال اعلان سفارش به تلگرام با یک اسکریپت کوتاه پایتون.">
+<meta property="og:url" content="https://depo1405.github.io/blog/telegram-bot-order-alert-fa/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:modified_time" content="2026-12-10">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"اولین ربات تلگرام برای کسب‌وکار کوچک: اعلان سفارش در ۱۰ دقیقه","description":"بدون برنامه‌نویسی سنگین: ساخت توکن با BotFather، پیدا کردن chat_id و ارسال اعلان سفارش به تلگرام با یک اسکریپت کوتاه پایتون.","inLanguage":"fa","datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/telegram-bot-order-alert-fa/"},"url":"https://depo1405.github.io/blog/telegram-bot-order-alert-fa/","image":"https://depo1405.github.io/assets/og.png","keywords":"ساخت ربات تلگرام برای فروشگاه, اعلان سفارش تلگرام, BotFather, chat_id, ربات سفارش گیری","wordCount":726,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/fa/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/fa/#services">خدمات</a><a href="/fa/#how">روند کار</a><a href="/fa/#work">نمونه کار</a><a href="/blog/">وبلاگ</a><a href="/fa/#contact">تماس</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/fa/">خانه</a> / <a href="/blog/">وبلاگ</a></p>
+<h1>اولین ربات تلگرام برای کسب‌وکار کوچک: اعلان سفارش در ۱۰ دقیقه</h1>
+<p class="meta"><time datetime="2026-12-10">2026-12-10</time> · 3 دقیقه مطالعه · Mojtaba Maniya</p>
+<p>اگر سفارش‌های مشتری‌ها از دایرکت، واتس‌اپ و تلفن می‌رسد و بعضی‌هایشان گم می‌شود، ساده‌ترین قدم این است: هر سفارش جدید یک پیام در تلگرام خودتان بسازد. در این مطلب یک ربات اعلان‌دهنده می‌سازیم. هنوز ربات کامل سفارش‌گیری نیست، اما پایه همان است و در ۱۰ دقیقه کار می‌کند.</p>
+<h2 id="قدم-۱-ساخت-ربات-و-گرفتن-توکن">قدم ۱: ساخت ربات و گرفتن توکن</h2>
+<p>مطابق <a href="https://core.telegram.org/bots/tutorial" rel="noopener">راهنمای رسمی تلگرام</a>، توکن با ارسال دستور <code>/newbot</code> به <a href="https://t.me/botfather" rel="noopener">@BotFather</a> و دنبال کردن مراحل ساخته می‌شود. نام و یوزرنیم ربات را انتخاب کنید و توکنی شبیه <code>1234567890:AAxxxxxxxx</code> می‌گیرید.</p>
+<p>توکن را مثل رمز عبور نگه دارید و با کسی به اشتراک نگذارید؛ راهنمای تلگرام هم همین را می‌گوید. اگر لو رفت، از طریق BotFather می‌توانید آن را باطل کنید.</p>
+<p>برای اطمینان از درست بودن توکن، این آدرس را در مرورگر باز کنید (به جای TOKEN توکن خودتان):</p>
+<pre><code>https://api.telegram.org/botTOKEN/getMe</code></pre>
+<p>اگر اطلاعات ربات را دیدید، توکن درست است.</p>
+<h2 id="قدم-۲-پیدا-کردن-chat_id-خودتان">قدم ۲: پیدا کردن chat_id خودتان</h2>
+<p>ربات فقط به کسی می‌تواند پیام بدهد که اول به آن پیام داده باشد. پس در تلگرام ربات خودتان را باز کنید و <code>/start</code> بزنید. بعد این آدرس را باز کنید:</p>
+<pre><code>https://api.telegram.org/botTOKEN/getUpdates</code></pre>
+<p>در پاسخ، بخش <code>message</code> و داخل آن <code>chat</code> و <code>id</code> را پیدا کنید. این عدد همان <code>chat_id</code> شماست. اگر پاسخ خالی بود، دوباره به ربات پیام بدهید.</p>
+<h2 id="قدم-۳-اسکریپت-ارسال-اعلان">قدم ۳: اسکریپت ارسال اعلان</h2>
+<p>این کد فقط از کتابخانه‌های استاندارد پایتون استفاده می‌کند و نیازی به نصب چیزی ندارد. توکن را داخل کد ننویسید و از متغیر محیطی بخوانید:</p>
+<pre><code class="language-python">import json
+import os
+import urllib.request
+
+TOKEN = os.environ[&quot;BOT_TOKEN&quot;]
+CHAT_ID = os.environ[&quot;CHAT_ID&quot;]
+
+
+def notify(text: str) -&gt; None:
+    url = f&quot;https://api.telegram.org/bot{TOKEN}/sendMessage&quot;
+    data = json.dumps({&quot;chat_id&quot;: CHAT_ID, &quot;text&quot;: text}).encode(&quot;utf-8&quot;)
+    req = urllib.request.Request(
+        url, data=data, headers={&quot;Content-Type&quot;: &quot;application/json&quot;}
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        resp.read()
+
+
+order = {&quot;name&quot;: &quot;Sara&quot;, &quot;items&quot;: &quot;2x cake, 1x cookies&quot;, &quot;phone&quot;: &quot;+000000000&quot;}
+notify(
+    f&quot;New order\nName: {order[&#x27;name&#x27;]}\nItems: {order[&#x27;items&#x27;]}\nPhone: {order[&#x27;phone&#x27;]}&quot;
+)</code></pre>
+<p>اجرا:</p>
+<pre><code class="language-bash">export BOT_TOKEN=&quot;توکن شما&quot;
+export CHAT_ID=&quot;عدد chat_id&quot;
+python3 notify.py</code></pre>
+<p>طبق مستندات تلگرام متن هر پیام بین ۱ تا ۴۰۹۶ نویسه است؛ برای اعلان سفارش کاملاً کافی است.</p>
+<h2 id="قدم-۴-وصل-کردن-به-فرم-یا-google-sheet">قدم ۴: وصل کردن به فرم یا Google Sheet</h2>
+<p>اسکریپت بالا فقط یک تابع است. هر جایی که سفارش ثبت می‌شود می‌تواند آن را صدا بزند:</p>
+<ul><li><strong>فرم گوگل:</strong> با Google Apps Script، تابع trigger برای ثبت پاسخ جدید بسازید و همان درخواست <code>sendMessage</code> را با <code>UrlFetchApp.fetch</code> بفرستید. (مطلب انگلیسی همین وبلاگ درباره Google Form و Telegram همین کار را قدم‌به‌قدم توضیح داده است: <a href="/blog/google-form-orders-telegram-alert/">Google Form orders to Telegram alerts</a>.)</li><li><strong>سایت شخصی:</strong> فرم سایت پس از ثبت، تابع <code>notify</code> را روی سرور اجرا کند.</li><li><strong>واتس‌اپ و دایرکت:</strong> این‌ها خودکار وصل نمی‌شوند؛ باید سفارش را یا خودتان در فرم وارد کنید یا مشتری را به لینک فرم هدایت کنید.</li></ul>
+<h2 id="اشتباهات-رایج">اشتباهات رایج</h2>
+<ol><li><strong>توکن داخل کد عمومی:</strong> اگر کد را در GitHub عمومی بگذارید، توکن لو می‌رود. از متغیر محیطی استفاده کنید.</li><li><strong>پیام ندادن به ربات:</strong> ارسال پیام به شما فقط بعد از <code>/start</code> شما ممکن است.</li><li><strong>کامپیوتر خاموش:</strong> اگر اسکریپت روی لپ‌تاپ شما اجرا شود، با خاموش شدن آن اعلان‌ها هم قطع می‌شود. برای استفاده واقعی به یک سرور همیشه روشن نیاز دارید؛ راهنمای تلگرام هم برای محیط واقعی میزبانی روی VPS یا سرویس مشابه را پیشنهاد می‌کند.</li><li><strong>نگه‌داری سفارش‌ها:</strong> تلگرام پایگاه داده‌ی شما نیست. سفارش‌ها را حتماً در Google Sheet یا دیتابیس هم ذخیره کنید.</li></ol>
+<h2 id="قدم-بعد-ربات-کامل-سفارش-گیری">قدم بعد: ربات کامل سفارش‌گیری</h2>
+<p>اعلان فقط نیمی از کار است. در نسخه کامل، خود مشتری با دکمه‌های داخل ربات منو را می‌بیند، سفارش می‌دهد و تأیید می‌گیرد، و شما فقط پیام آماده می‌گیرید. نمونه کد باز چنین رباتی در <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">GitHub</a> هست.</p>
+<h2 id="دمو-رایگان">دمو رایگان</h2>
+<p>اگر نمی‌خواهید خودتان این‌ها را راه بیندازید، یک دمو رایگان از ربات سفارش‌گیری مخصوص کسب‌وکار شما می‌سازم. پرداخت ۵۰٪ بعد از تأیید دمو است. اتوماسیون از ۱۵۰ دلار و رفع مشکل سایت از ۵۰ دلار شروع می‌شود. ایمیل: mojtabamaniya2@gmail.com</p>
+<aside class="cta">
+<h2>می‌خواهید برای کسب‌وکار شما راه‌اندازی شود؟</h2>
+<p>یک دموی رایگان روی منو یا خدمات خودتان می‌سازم. ۵۰٪ بعد از تأیید دمو و ۵۰٪ هنگام تحویل، با USDT. رفع مشکلات سایت از ۵۰ دلار و اتوماسیون از ۱۵۰ دلار.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%AF%D9%85%D9%88%DB%8C%20%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86">درخواست دموی رایگان با ایمیل</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · توسعه‌دهنده فریلنس اتوماسیون</span>
+<span><a href="/blog/">وبلاگ</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
