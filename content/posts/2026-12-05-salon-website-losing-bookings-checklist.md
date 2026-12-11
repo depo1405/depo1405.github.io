@@ -118,3 +118,5 @@ If you have two more minutes, run your homepage through Google's free **PageSpee
 ## What to do with the results
 
 Write down what failed. Most of these fixes take minutes once you know where the setting is: a forced-HTTPS toggle, a corrected link, a phone number turned into a `tel:` link. If you would rather not touch it, I fix exactly these problems (SSL warnings, broken links and buttons, forms that never arrive) starting at $50, and re-test everything on a phone afterwards.
+
+For a whole-site check, use the [free broken link checker script](/blog/broken-links-small-business-website-checker-script/); if the lock icon is the problem, see [fixing an expired SSL certificate](/blog/ssl-expired-warning-small-business-telegram-alert/); and to stop missed appointments, try [Google Sheets reminders on Telegram](/blog/google-sheets-appointment-reminders-telegram/).

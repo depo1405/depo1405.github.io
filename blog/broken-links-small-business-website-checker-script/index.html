@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Broken Links on a Small Business Website: Find Them With a Free Script and Get a Telegram Alert | Mojtaba Maniya</title>
+<meta name="description" content="A dead &quot;Book now&quot; or menu link quietly costs you orders. Check your whole site with a 40-line Python script, fix each 404 the right way, and get weekly Telegram alerts.">
+<meta name="keywords" content="broken links small business website, find 404 errors free, dead link checker script python, fix broken menu link, website link check telegram alert">
+<link rel="canonical" href="https://depo1405.github.io/blog/broken-links-small-business-website-checker-script/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Broken Links on a Small Business Website: Find Them With a Free Script and Get a Telegram Alert">
+<meta property="og:description" content="A dead &quot;Book now&quot; or menu link quietly costs you orders. Check your whole site with a 40-line Python script, fix each 404 the right way, and get weekly Telegram alerts.">
+<meta property="og:url" content="https://depo1405.github.io/blog/broken-links-small-business-website-checker-script/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Broken Links on a Small Business Website: Find Them With a Free Script and Get a Telegram Alert","description":"A dead \"Book now\" or menu link quietly costs you orders. Check your whole site with a 40-line Python script, fix each 404 the right way, and get weekly Telegram alerts.","inLanguage":"en","datePublished":"2026-12-11","dateModified":"2026-12-11","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/broken-links-small-business-website-checker-script/"},"url":"https://depo1405.github.io/blog/broken-links-small-business-website-checker-script/","image":"https://depo1405.github.io/assets/og.png","keywords":"broken links small business website, find 404 errors free, dead link checker script python, fix broken menu link, website link check telegram alert","wordCount":1363,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Broken Links on a Small Business Website: Find Them With a Free Script and Get a Telegram Alert</h1>
+<p class="meta"><time datetime="2026-12-11">11 December 2026</time> · 5 min read · Mojtaba Maniya</p>
+<p>A broken link on a small business site is rarely dramatic. Nobody calls to say "your Book Now button leads to a 404." The customer just goes back to Google and clicks the next result. Menus get renamed, an Instagram handle changes, a PDF price list is deleted, and the links pointing to them stay behind for months.</p>
+<p>This guide gives you a simple routine: find every broken link on your site, decide what to do with each, and set up a weekly check that messages you on Telegram only when something breaks.</p>
+<h2 id="step-1-know-which-links-matter-most">Step 1: Know which links matter most</h2>
+<p>Not every dead link is equal. Fix these first, in this order:</p>
+<ol><li><strong>Buttons that take money or bookings:</strong> Book now, Order, Call, WhatsApp, Get a quote.</li><li><strong>Main menu and footer links</strong> that appear on every page.</li><li><strong>Links to your own menu, price list or PDF files.</strong></li><li><strong>Social media links</strong> (a renamed account is a common cause).</li><li>Old blog posts linking to other sites: lowest priority.</li></ol>
+<p>Before running any tool, spend ten minutes clicking the first three groups on your phone. Many small sites break only on mobile, and a manual pass catches things a crawler cannot, such as a WhatsApp button that opens but pre-fills the wrong number.</p>
+<h2 id="step-2-check-the-whole-site-with-a-short-script">Step 2: Check the whole site with a short script</h2>
+<p>Free online checkers work for a one-off look. If you want something you can run again next week and automate, this Python script needs no extra packages. It starts at your home page, follows links that stay on your own domain, and tests every link it finds, including external ones.</p>
+<pre><code class="language-python">import sys, urllib.request, urllib.error, urllib.parse
+from html.parser import HTMLParser
+
+START = sys.argv[1].rstrip(&quot;/&quot;) + &quot;/&quot;
+HOST = urllib.parse.urlparse(START).netloc
+HEADERS = {&quot;User-Agent&quot;: &quot;Mozilla/5.0 (link-check)&quot;}
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.found = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for key in (&quot;href&quot;, &quot;src&quot;):
+            if tag in (&quot;a&quot;, &quot;img&quot;, &quot;link&quot;, &quot;script&quot;) and a.get(key):
+                self.found.append(a[key])
+
+def fetch(url, method=&quot;GET&quot;):
+    req = urllib.request.Request(url, headers=HEADERS, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return r.status, r.read() if method == &quot;GET&quot; else b&quot;&quot;
+    except urllib.error.HTTPError as e:
+        return e.code, b&quot;&quot;
+    except Exception as e:
+        return str(type(e).__name__), b&quot;&quot;
+
+seen, queue, broken = set(), [START], []
+status_cache = {}
+while queue and len(seen) &lt; 200:
+    page = queue.pop(0)
+    if page in seen:
+        continue
+    seen.add(page)
+    code, body = fetch(page)
+    if code != 200:
+        broken.append((code, page, &quot;(start)&quot;))
+        continue
+    p = Links()
+    p.feed(body.decode(&quot;utf-8&quot;, &quot;ignore&quot;))
+    for raw in p.found:
+        url = urllib.parse.urljoin(page, raw).split(&quot;#&quot;)[0]
+        if not url.startswith(&quot;http&quot;):
+            continue  # mailto:, tel:, javascript:
+        if url not in status_cache:
+            c, _ = fetch(url, &quot;GET&quot;)
+            status_cache[url] = c
+        if status_cache[url] != 200:
+            broken.append((status_cache[url], url, page))
+        if urllib.parse.urlparse(url).netloc == HOST and url not in seen:
+            if url.endswith(&quot;/&quot;) or url.endswith(&quot;.html&quot;):
+                queue.append(url)
+
+for code, url, src in broken:
+    print(code, url, &quot;&lt;- found on&quot;, src)
+print(f&quot;Checked {len(seen)} pages, {len(status_cache)} links, {len(broken)} problems&quot;)
+sys.exit(1 if broken else 0)</code></pre>
+<p>Run it with <code>python3 linkcheck.py https://your-site.com</code>. The output lists the status code, the broken address, and the page where you found it. That last part matters: you cannot fix a broken link without knowing where it lives.</p>
+<p>Some notes on reading the results:</p>
+<ul><li><strong>404</strong> means the page is gone. <strong>403</strong> or <strong>429</strong> from big sites such as Instagram or Facebook often means the site is blocking scripts, not that your link is dead; open those in a browser before changing anything.</li><li>A <strong>timeout</strong> can be a slow site rather than a dead one. Run the script again before acting.</li><li>The script only follows links in plain HTML. If your site builds its menu with JavaScript, the crawler will not see those links, so keep the manual check from Step 1.</li></ul>
+<h2 id="step-3-fix-each-broken-link-the-right-way">Step 3: Fix each broken link the right way</h2>
+<p>For every problem, ask: does a page with the same purpose exist now?</p>
+<table><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody><tr><td>The page moved</td><td>Update the link to the new address.</td></tr><tr><td>The page was deleted, but a similar one exists</td><td>Point the link to the closest equivalent, not the home page.</td></tr><tr><td>An old address still gets visitors from Google or social posts</td><td>Add a redirect from the old address to the new one (a 301 redirect).</td></tr><tr><td>An external site is gone</td><td>Remove the link and keep the sentence.</td></tr><tr><td>A social account was renamed</td><td>Update every link to the new handle, including the footer.</td></tr></tbody></table>
+<p>On a platform such as WordPress, Wix or Squarespace, redirects are usually in a settings page or plugin. On GitHub Pages or other static hosting without server rules, you can keep a tiny page at the old address with a refresh to the new one, though it is better to avoid changing addresses in the first place.</p>
+<p>One more quick check: visit a made-up address like <code>your-site.com/this-page-does-not-exist</code>. You should see a friendly page that says "not found" with a link back to the home page or the booking button. A blank error page loses visitors that a helpful one would keep.</p>
+<h2 id="step-4-get-a-telegram-message-only-when-something-breaks">Step 4: Get a Telegram message only when something breaks</h2>
+<p>Running the script by hand is fine once. To make it automatic, add a small wrapper that sends the result to Telegram if the exit code is not zero. Create a bot with BotFather, press Start on it, and find your chat id (the same steps as in the <a href="/blog/ssl-expired-warning-small-business-telegram-alert/">SSL expiry alert guide</a>).</p>
+<pre><code class="language-bash">#!/bin/bash
+# weekly-linkcheck.sh
+SITE=&quot;https://your-site.com&quot;
+TOKEN=&quot;123456:YOUR_BOT_TOKEN&quot;
+CHAT_ID=&quot;YOUR_CHAT_ID&quot;
+
+OUT=$(python3 linkcheck.py &quot;$SITE&quot; 2&gt;&amp;1)
+if [ $? -ne 0 ]; then
+  curl -s &quot;https://api.telegram.org/bot$TOKEN/sendMessage&quot; \
+    --data-urlencode &quot;chat_id=$CHAT_ID&quot; \
+    --data-urlencode &quot;text=Broken links on $SITE:
+$(echo &quot;$OUT&quot; | head -15)&quot; &gt; /dev/null
+fi</code></pre>
+<p>Schedule it once a week with cron: <code>0 8 * * 1 /home/you/weekly-linkcheck.sh</code> runs every Monday at 08:00. If you do not have an always-on computer, a free scheduler such as GitHub Actions can run the same script on a timer; keep the token in the repository's secrets, never in the file.</p>
+<p>The output of the script can be long on a bad week, so the wrapper sends only the first fifteen lines. Fix those, and the next run shows the rest.</p>
+<h2 id="step-5-use-search-console-as-a-second-opinion">Step 5: Use Search Console as a second opinion</h2>
+<p>A crawler sees the links on your pages today. Google Search Console shows addresses Google itself tried to open. After verifying your site, open the Pages report and look under "Not indexed" for "Not found (404)". Treat the list with judgement: an address you never created can be ignored, but a real page that people used to visit deserves a redirect.</p>
+<h2 id="a-realistic-maintenance-routine">A realistic maintenance routine</h2>
+<ul><li>After any site edit, rename or redesign: run the script once.</li><li>Every week: let the Telegram check run, and fix only what it reports.</li><li>Every quarter: click the booking and contact buttons on your phone yourself.</li></ul>
+<p>If your site is a one-page restaurant menu with a single WhatsApp button, this is overkill: just test the button. The script earns its place once you have a dozen or more pages, a blog, or several PDFs. For deeper reasons sites lose bookings besides dead links, the <a href="/blog/salon-website-losing-bookings-checklist/">salon website booking checklist</a> covers slow pages and missing contact buttons, and the <a href="/blog/whatsapp-click-to-chat-link-small-business/">WhatsApp click-to-chat guide</a> shows how to build a booking button that cannot break. The open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> shows what an automated ordering flow looks like once your site is healthy.</p>
+<p>If you would rather have someone run the check, fix the links and set up the weekly alert for you, that is a small job I do regularly.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
