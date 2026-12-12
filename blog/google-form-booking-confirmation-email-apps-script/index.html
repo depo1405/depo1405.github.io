@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto-Confirmation Emails for Google Form Bookings (Language Schools, Clinics, Caterers) | Mojtaba Maniya</title>
+<meta name="description" content="Send customers an instant confirmation email after they fill your Google Form booking. Copy-paste Apps Script, quota check and fixes for the errors small businesses hit.">
+<meta name="keywords" content="google form confirmation email, auto reply google form booking, apps script send email form submit, language school registration form, clinic booking form confirmation, catering order form email">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-form-booking-confirmation-email-apps-script/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Auto-Confirmation Emails for Google Form Bookings (Language Schools, Clinics, Caterers)">
+<meta property="og:description" content="Send customers an instant confirmation email after they fill your Google Form booking. Copy-paste Apps Script, quota check and fixes for the errors small businesses hit.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-form-booking-confirmation-email-apps-script/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Auto-Confirmation Emails for Google Form Bookings (Language Schools, Clinics, Caterers)","description":"Send customers an instant confirmation email after they fill your Google Form booking. Copy-paste Apps Script, quota check and fixes for the errors small businesses hit.","inLanguage":"en","datePublished":"2026-12-12","dateModified":"2026-12-12","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-form-booking-confirmation-email-apps-script/"},"url":"https://depo1405.github.io/blog/google-form-booking-confirmation-email-apps-script/","image":"https://depo1405.github.io/assets/og.png","keywords":"google form confirmation email, auto reply google form booking, apps script send email form submit, language school registration form, clinic booking form confirmation, catering order form email","wordCount":988,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Auto-Confirmation Emails for Google Form Bookings (Language Schools, Clinics, Caterers)</h1>
+<p class="meta"><time datetime="2026-12-12">12 December 2026</time> · 3 min read · Mojtaba Maniya</p>
+<p>You built a Google Form for bookings, trial lessons or catering orders. People fill it in, and then... silence. The customer wonders whether it worked, and sends the same request again on WhatsApp. A confirmation email within seconds removes that doubt, and you can set it up for free in about 20 minutes.</p>
+<p>This guide uses a short Google Apps Script attached to your form. It sends a personalised email the moment someone submits, and it stays inside Google's free limits if you respect a couple of rules covered below.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul><li>A Google Form that has an <strong>email address</strong> question (make it required).</li><li>The Google Sheet linked to the form (Responses, then the green Sheets icon).</li><li>About 20 minutes.</li></ul>
+<p>Questions in the form are matched by their exact title, so decide the names now. In this example: <code>Full name</code>, <code>Email</code>, <code>Service</code>, <code>Preferred date</code>, <code>Notes</code>.</p>
+<h2 id="step-1-open-the-script-editor">Step 1: Open the script editor</h2>
+<p>Open the linked Sheet, then <strong>Extensions, Apps Script</strong>. Delete the sample code and paste the script below.</p>
+<h2 id="step-2-the-script">Step 2: The script</h2>
+<pre><code class="language-javascript">const BUSINESS_NAME = &#x27;Your Business Name&#x27;;
+const REPLY_TO = &#x27;you@example.com&#x27;;      // where customers&#x27; replies go
+const SUPPORT_LINE = &#x27;Reply to this email or message us on WhatsApp to change anything.&#x27;;
+
+function onFormSubmit(e) {
+  const answers = e.namedValues;          // { &#x27;Full name&#x27;: [&#x27;Sara&#x27;], ... }
+  const get = (k) =&gt; (answers[k] &amp;&amp; answers[k][0] ? String(answers[k][0]).trim() : &#x27;&#x27;);
+
+  const name = get(&#x27;Full name&#x27;);
+  const email = get(&#x27;Email&#x27;);
+  const service = get(&#x27;Service&#x27;);
+  const date = get(&#x27;Preferred date&#x27;);
+  const notes = get(&#x27;Notes&#x27;);
+
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    Logger.log(&#x27;Skipped: invalid email &quot;&#x27; + email + &#x27;&quot;&#x27;);
+    return;
+  }
+  if (MailApp.getRemainingDailyQuota() &lt; 2) {
+    Logger.log(&#x27;Quota exhausted, not sending to &#x27; + email);
+    return;
+  }
+
+  const subject = &#x27;We received your request: &#x27; + service;
+  const body =
+    &#x27;Hello &#x27; + (name || &#x27;&#x27;) + &#x27;,\n\n&#x27; +
+    &#x27;Thank you for contacting &#x27; + BUSINESS_NAME + &#x27;. This is an automatic confirmation of what we received:\n\n&#x27; +
+    &#x27;  Service: &#x27; + service + &#x27;\n&#x27; +
+    &#x27;  Preferred date: &#x27; + date + &#x27;\n&#x27; +
+    (notes ? &#x27;  Notes: &#x27; + notes + &#x27;\n&#x27; : &#x27;&#x27;) +
+    &#x27;\nThis is a request, not a final booking. We will confirm the exact time personally within one working day.\n\n&#x27; +
+    SUPPORT_LINE + &#x27;\n\n&#x27; + BUSINESS_NAME;
+
+  MailApp.sendEmail({
+    to: email,
+    subject: subject,
+    body: body,
+    replyTo: REPLY_TO,
+    name: BUSINESS_NAME
+  });
+
+  // Also alert yourself
+  MailApp.sendEmail(REPLY_TO, &#x27;New request from &#x27; + name, service + &#x27; / &#x27; + date + &#x27; / &#x27; + email);
+}</code></pre>
+<p>Two details matter here. First, the script says "this is a request, not a final booking" because a form cannot know whether the slot is free. Promising a slot you have not checked is how double bookings start. Second, <code>MailApp.getRemainingDailyQuota()</code> is checked before sending, so the script does not crash when the daily allowance is gone.</p>
+<h2 id="step-3-add-the-trigger">Step 3: Add the trigger</h2>
+<ol><li>In the Apps Script editor, click the clock icon (<strong>Triggers</strong>).</li><li><strong>Add Trigger</strong>. Function: <code>onFormSubmit</code>. Event source: <strong>From spreadsheet</strong>. Event type: <strong>On form submit</strong>.</li><li>Save, and accept the permission screen. Google shows a warning for unverified scripts; that is normal for your own script. Choose Advanced, then continue.</li></ol>
+<p>Submit a test response with your own email. The confirmation should arrive within a few seconds. If nothing arrives, open <strong>Executions</strong> in the left menu and read the error.</p>
+<h2 id="the-limit-you-must-know-about">The limit you must know about</h2>
+<p>Google counts email <strong>recipients</strong>, not messages. According to <a href="https://developers.google.com/apps-script/guides/services/quotas" rel="noopener">Google's Apps Script quotas page</a>, a consumer account (gmail.com) can send to 100 recipients per day with MailApp, and a Google Workspace account to 1,500 (the page marks these with an asterisk and says quotas can change). Our script sends two emails per submission (customer plus you), so on a free Gmail account that is roughly 50 submissions a day. For a small school or clinic that is usually plenty. For a busy catering season, remove the alert-to-yourself line, or use a Workspace account.</p>
+<p>The same page lists 50 recipients per message, so never put your whole customer list in one <code>to</code> field.</p>
+<h2 id="things-that-go-wrong">Things that go wrong</h2>
+<p><strong>"Cannot read properties of undefined" in Executions.</strong> You are running <code>onFormSubmit</code> by pressing Run in the editor. It needs a real submission to fill <code>e</code>. Test by submitting the form instead.</p>
+<p><strong>Question titles do not match.</strong> <code>get(&#x27;Email&#x27;)</code> returns an empty string if the question is called "Your email". Copy the exact titles from the first row of the Sheet.</p>
+<p><strong>Emails land in spam.</strong> Keep the subject plain, no all-caps, no multiple exclamation marks, and do not paste large images. Ask customers to add your address to contacts in the form's confirmation message.</p>
+<p><strong>The customer typed their email wrong.</strong> Add a regular-expression validation to the Email question in Google Forms (Response validation, Regular expression, Matches). The script also skips clearly invalid addresses.</p>
+<p><strong>It stopped working after months.</strong> Open Triggers. If the account that owns the script changed password or revoked access, the trigger shows a failure. Re-authorise by running any function once from the editor.</p>
+<h2 id="a-message-in-the-customer-s-language">A message in the customer's language</h2>
+<p>If your customers speak Arabic, Turkish or Persian, add a "Language" dropdown to the form and choose the subject and body from an object:</p>
+<pre><code class="language-javascript">const TEXT = {
+  English: { subject: &#x27;We received your request&#x27;, hello: &#x27;Hello&#x27; },
+  &#x27;العربية&#x27;: { subject: &#x27;استلمنا طلبك&#x27;, hello: &#x27;مرحباً&#x27; },
+  &#x27;Türkçe&#x27;: { subject: &#x27;Talebinizi aldık&#x27;, hello: &#x27;Merhaba&#x27; }
+};
+const t = TEXT[get(&#x27;Language&#x27;)] || TEXT.English;</code></pre>
+<p>Then use <code>t.subject</code> and <code>t.hello</code> in place of the English strings. Test right-to-left text in your own inbox before going live.</p>
+<h2 id="next-steps">Next steps</h2>
+<p>Email is slow if the owner lives in Telegram. You can send yourself an instant message too; see <a href="/blog/google-form-orders-telegram-alert/">Google Form Orders to a Telegram Alert</a>, or for appointment reminders the day before, <a href="/blog/google-sheets-appointment-reminders-telegram/">Free Appointment Reminders From Google Sheets to Telegram</a>. If you outgrow forms and want a full chat-based ordering flow, the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> is a starting point.</p>
+<p>Prefer not to set this up yourself? I can do it for you, with a free demo first; details below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
