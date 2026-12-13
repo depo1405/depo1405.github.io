@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Orders Summary to Telegram From a Google Sheet (Bakery, Cafe, Caterer) | Mojtaba Maniya</title>
+<meta name="description" content="Get one Telegram message every evening with today&#x27;s orders, totals and what to prepare tomorrow, straight from your order Google Sheet. Free copy-paste Apps Script.">
+<meta name="keywords" content="google sheets daily summary telegram, apps script telegram message, bakery daily orders report, catering orders summary, time driven trigger google sheets, small business order tracking">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-sheet-daily-orders-summary-telegram/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Daily Orders Summary to Telegram From a Google Sheet (Bakery, Cafe, Caterer)">
+<meta property="og:description" content="Get one Telegram message every evening with today&#x27;s orders, totals and what to prepare tomorrow, straight from your order Google Sheet. Free copy-paste Apps Script.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-sheet-daily-orders-summary-telegram/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Daily Orders Summary to Telegram From a Google Sheet (Bakery, Cafe, Caterer)","description":"Get one Telegram message every evening with today's orders, totals and what to prepare tomorrow, straight from your order Google Sheet. Free copy-paste Apps Script.","inLanguage":"en","datePublished":"2026-12-13","dateModified":"2026-12-13","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-sheet-daily-orders-summary-telegram/"},"url":"https://depo1405.github.io/blog/google-sheet-daily-orders-summary-telegram/","image":"https://depo1405.github.io/assets/og.png","keywords":"google sheets daily summary telegram, apps script telegram message, bakery daily orders report, catering orders summary, time driven trigger google sheets, small business order tracking","wordCount":916,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Daily Orders Summary to Telegram From a Google Sheet (Bakery, Cafe, Caterer)</h1>
+<p class="meta"><time datetime="2026-12-13">13 December 2026</time> · 3 min read · Mojtaba Maniya</p>
+<p>If your orders land in a Google Sheet (from a Google Form, WhatsApp copy-paste, or typed by hand), you probably open it several times a day just to answer one question: "What do I need to make tomorrow?" This guide turns that into a single Telegram message that arrives every evening, with today's count and tomorrow's list. It needs no paid tools and about 20 minutes.</p>
+<p>If you do not yet have orders flowing into a sheet, start with <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a>. This post is the next step: a summary instead of one ping per order.</p>
+<h2 id="what-you-will-build">What you will build</h2>
+<p>Every day at around 8 PM, a script reads your sheet, picks the rows whose delivery date is tomorrow, and sends you something like:</p>
+<pre><code>Tomorrow: 7 orders
+- Sara: 2x chocolate cake, 10:00
+- Ali: 1x baklava box, 14:30
+Total items: 9</code></pre>
+<h2 id="step-1-shape-the-sheet">Step 1: Shape the sheet</h2>
+<p>You need one row per order and a real date column. Use these headers in row 1:</p>
+<p>| A: Name | B: Item | C: Qty | D: Delivery date | E: Time | F: Notes |</p>
+<p>Format column D as a date (Format, Number, Date). If dates are stored as plain text, comparison fails and the summary will be empty, which is the most common problem with this kind of script.</p>
+<h2 id="step-2-create-a-telegram-bot-and-find-your-chat-id">Step 2: Create a Telegram bot and find your chat ID</h2>
+<ol><li>In Telegram open @BotFather, send <code>/newbot</code>, and follow the prompts. You receive a token.</li><li>Open your new bot and send it any message, such as "hi".</li><li>Visit <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> in a browser. Find <code>&quot;chat&quot;:{&quot;id&quot;:123456789</code> in the answer. That number is your chat ID.</li></ol>
+<p>Keep the token private. Anyone who has it can send messages as your bot.</p>
+<h2 id="step-3-add-the-script">Step 3: Add the script</h2>
+<p>In the sheet choose Extensions, Apps Script, delete the sample code, and paste:</p>
+<pre><code class="language-javascript">const SHEET_NAME = &#x27;Orders&#x27;; // change to your tab name
+
+function sendTomorrowSummary() {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty(&#x27;BOT_TOKEN&#x27;);
+  const chatId = props.getProperty(&#x27;CHAT_ID&#x27;);
+  const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const rows = sheet.getDataRange().getValues().slice(1);
+
+  const tz = Session.getScriptTimeZone();
+  const t = new Date();
+  t.setDate(t.getDate() + 1);
+  const tomorrow = Utilities.formatDate(t, tz, &#x27;yyyy-MM-dd&#x27;);
+
+  const lines = [];
+  let items = 0;
+  rows.forEach(r =&gt; {
+    const d = r[3];
+    if (!(d instanceof Date)) return;
+    if (Utilities.formatDate(d, tz, &#x27;yyyy-MM-dd&#x27;) !== tomorrow) return;
+    const qty = Number(r[2]) || 1;
+    items += qty;
+    lines.push(&#x27;- &#x27; + r[0] + &#x27;: &#x27; + qty + &#x27;x &#x27; + r[1] + (r[4] ? &#x27;, &#x27; + r[4] : &#x27;&#x27;));
+  });
+
+  const text = lines.length
+    ? &#x27;Tomorrow: &#x27; + lines.length + &#x27; orders\n&#x27; + lines.join(&#x27;\n&#x27;) + &#x27;\nTotal items: &#x27; + items
+    : &#x27;Tomorrow: no orders yet.&#x27;;
+
+  const res = UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + token + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify({ chat_id: chatId, text: text }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) {
+    throw new Error(&#x27;Telegram error: &#x27; + res.getContentText());
+  }
+}
+
+function createDailyTrigger() {
+  ScriptApp.newTrigger(&#x27;sendTomorrowSummary&#x27;)
+    .timeBased().everyDays(1).atHour(20).create();
+}</code></pre>
+<p>Then store the secrets: Project Settings (gear icon), Script properties, Add property. Create <code>BOT_TOKEN</code> and <code>CHAT_ID</code>. This keeps the token out of the code, so it is safe if you ever share the sheet.</p>
+<h2 id="step-4-run-it-once-and-approve">Step 4: Run it once and approve</h2>
+<p>Pick <code>sendTomorrowSummary</code> in the toolbar and press Run. Google asks for permission to access your spreadsheet and to connect to an external service; that is the call to Telegram. Approve it. Add one test row dated tomorrow first, so you see a real message.</p>
+<h2 id="step-5-schedule-it">Step 5: Schedule it</h2>
+<p>Run <code>createDailyTrigger</code> once. Per Google's documentation on <a href="https://developers.google.com/apps-script/guides/triggers/installable" rel="noopener">installable triggers</a>, time-driven triggers can run as often as every minute or as rarely as monthly, and the exact time is slightly randomized: a 9 AM trigger fires sometime between 9 and 10. So "8 PM" means 8 to 9 PM. Do not run <code>createDailyTrigger</code> twice or you will get two messages; check Triggers in the left menu if you are unsure.</p>
+<p>The same page notes that if a trigger fails, Google emails you a failure summary, so a broken token will not fail silently forever.</p>
+<h2 id="common-problems">Common problems</h2>
+<ul><li>Empty summary although there are orders: column D is text, not a date. Re-enter one date or use Format, Number, Date.</li><li>Wrong day: the script uses the project's time zone. Set it in Project Settings.</li><li>Error 401 or 404 from Telegram: the token has a typo or an extra space.</li><li>Error 400 "chat not found": you never sent your bot a first message, or the chat ID is wrong.</li><li>Want it sent to a team group: add the bot to the group, send a message there, and use the group's (negative) chat ID from getUpdates.</li></ul>
+<h2 id="ideas-to-extend-it">Ideas to extend it</h2>
+<ul><li>Add a morning version that lists today's orders, with a second trigger.</li><li>Add a column G "Status" and skip rows marked Cancelled.</li><li>Add a total-price line if you keep prices in the sheet.</li><li>Send the same text to a second person, such as the person who delivers.</li></ul>
+<p>For orders that arrive directly in chat, a bot can write rows into the sheet for you; the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> shows one way. And if your customers keep asking about appointments, see <a href="/blog/google-sheets-appointment-reminders-telegram/">Google Sheets appointment reminders on Telegram</a>.</p>
+<p>Prefer not to set this up yourself? A free demo on your own sheet is available, and the contact details are below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
