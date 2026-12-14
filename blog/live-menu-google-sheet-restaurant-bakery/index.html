@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Menu Page From a Google Sheet for Cafes and Bakeries | Mojtaba Maniya</title>
+<meta name="description" content="Build a free mobile menu page that reads a Google Sheet. Change a price or mark a dish sold out in seconds. Copy-paste code and QR tips included.">
+<meta name="keywords" content="google sheet menu website, live restaurant menu from google sheets, free online menu for small restaurant, bakery menu page, sold out dishes menu, qr code menu google sheets">
+<link rel="canonical" href="https://depo1405.github.io/blog/live-menu-google-sheet-restaurant-bakery/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Live Menu Page From a Google Sheet for Cafes and Bakeries">
+<meta property="og:description" content="Build a free mobile menu page that reads a Google Sheet. Change a price or mark a dish sold out in seconds. Copy-paste code and QR tips included.">
+<meta property="og:url" content="https://depo1405.github.io/blog/live-menu-google-sheet-restaurant-bakery/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Live Menu Page From a Google Sheet for Cafes and Bakeries","description":"Build a free mobile menu page that reads a Google Sheet. Change a price or mark a dish sold out in seconds. Copy-paste code and QR tips included.","inLanguage":"en","datePublished":"2026-12-14","dateModified":"2026-12-14","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/live-menu-google-sheet-restaurant-bakery/"},"url":"https://depo1405.github.io/blog/live-menu-google-sheet-restaurant-bakery/","image":"https://depo1405.github.io/assets/og.png","keywords":"google sheet menu website, live restaurant menu from google sheets, free online menu for small restaurant, bakery menu page, sold out dishes menu, qr code menu google sheets","wordCount":1115,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Live Menu Page From a Google Sheet for Cafes and Bakeries</h1>
+<p class="meta"><time datetime="2026-12-14">14 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>Printed menus and PDF menus go out of date the day a price changes. Many small restaurants, cafes and bakeries end up with three versions: the one on the wall, the one in an Instagram highlight, and the PDF someone shared on WhatsApp last spring. This guide gives you one menu page that reads from a Google Sheet, so you edit one cell and every customer sees the new price or the "sold out" tag on their phone.</p>
+<p>You need a Google account and a place to host one HTML file for free (GitHub Pages, Netlify, or your existing website). No paid tool is required.</p>
+<h2 id="step-1-set-up-the-sheet">Step 1: Set up the sheet</h2>
+<p>Create a sheet with these headers in row 1:</p>
+<p>| A: category | B: name | C: price | D: description | E: available |</p>
+<p>Fill a few rows, for example <code>Cakes | Pistachio cake | 6.50 | Fresh daily | yes</code>. In column E type <code>yes</code> or <code>no</code>. When a dish runs out, change it to <code>no</code> and the page greys it out. Keep one tab only for the menu, and do not put private notes (supplier prices, phone numbers of customers) in it, because the next step makes it public.</p>
+<h2 id="step-2-publish-the-tab-as-csv">Step 2: Publish the tab as CSV</h2>
+<p>According to <a href="https://support.google.com/docs/answer/183965?hl=en" rel="noopener">Google's help page on publishing files</a>, you open the file, choose File, then Share, then Publish to web, and pick what to publish. In the dialog choose your menu tab and the format "Comma-separated values (.csv)", then click Publish and copy the link.</p>
+<p>Two details from that page matter for a menu:</p>
+<ul><li>Keep "Automatically republish when changes are made" checked, otherwise your edits will never reach the link.</li><li>Updates may take a few minutes to appear. So a sold-out change is not instant; plan for a short delay.</li></ul>
+<p>If you ever want to take the menu offline, the same page explains how to stop publishing.</p>
+<h2 id="step-3-the-menu-page">Step 3: The menu page</h2>
+<p>Save this as <code>index.html</code>. Replace <code>CSV_URL</code> with the link you copied. It reads the CSV, groups dishes by category, and shows unavailable dishes in grey with a "Sold out" label.</p>
+<pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Our Menu&lt;/title&gt;
+&lt;style&gt;
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 16px; }
+  h2 { border-bottom: 2px solid #ddd; padding-bottom: 4px; margin-top: 28px; }
+  .item { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; }
+  .item small { color: #666; display: block; }
+  .off { opacity: .45; }
+  .off .name::after { content: &quot; (Sold out)&quot;; font-size: .85em; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Our Menu&lt;/h1&gt;
+&lt;div id=&quot;menu&quot;&gt;Loading...&lt;/div&gt;
+&lt;script&gt;
+const CSV_URL = &#x27;PASTE_YOUR_PUBLISHED_CSV_LINK_HERE&#x27;;
+const CURRENCY = &#x27;$&#x27;; // change to your currency symbol
+
+// Small CSV parser that handles quoted commas
+function parseCSV(text) {
+  const rows = []; let row = [], cell = &#x27;&#x27;, q = false;
+  for (let i = 0; i &lt; text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === &#x27;&quot;&#x27; &amp;&amp; text[i + 1] === &#x27;&quot;&#x27;) { cell += &#x27;&quot;&#x27;; i++; }
+      else if (c === &#x27;&quot;&#x27;) q = false;
+      else cell += c;
+    } else if (c === &#x27;&quot;&#x27;) q = true;
+    else if (c === &#x27;,&#x27;) { row.push(cell); cell = &#x27;&#x27;; }
+    else if (c === &#x27;\n&#x27;) { row.push(cell); rows.push(row); row = []; cell = &#x27;&#x27;; }
+    else if (c !== &#x27;\r&#x27;) cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function esc(s) {
+  return String(s).replace(/[&amp;&lt;&gt;&quot;]/g, ch =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;}[ch]));
+}
+
+fetch(CSV_URL)
+  .then(r =&gt; r.text())
+  .then(t =&gt; {
+    const rows = parseCSV(t).slice(1).filter(r =&gt; r[1]);
+    const groups = {};
+    rows.forEach(r =&gt; {
+      const cat = r[0] || &#x27;Menu&#x27;;
+      (groups[cat] = groups[cat] || []).push(r);
+    });
+    let html = &#x27;&#x27;;
+    for (const cat in groups) {
+      html += &#x27;&lt;h2&gt;&#x27; + esc(cat) + &#x27;&lt;/h2&gt;&#x27;;
+      groups[cat].forEach(r =&gt; {
+        const off = (r[4] || &#x27;&#x27;).trim().toLowerCase() === &#x27;no&#x27;;
+        html += &#x27;&lt;div class=&quot;item&#x27; + (off ? &#x27; off&#x27; : &#x27;&#x27;) + &#x27;&quot;&gt;&lt;div&gt;&lt;span class=&quot;name&quot;&gt;&#x27; +
+          esc(r[1]) + &#x27;&lt;/span&gt;&lt;small&gt;&#x27; + esc(r[3] || &#x27;&#x27;) + &#x27;&lt;/small&gt;&lt;/div&gt;&lt;div&gt;&#x27; +
+          CURRENCY + esc(r[2] || &#x27;&#x27;) + &#x27;&lt;/div&gt;&lt;/div&gt;&#x27;;
+      });
+    }
+    document.getElementById(&#x27;menu&#x27;).innerHTML = html || &#x27;Menu coming soon.&#x27;;
+  })
+  .catch(() =&gt; {
+    document.getElementById(&#x27;menu&#x27;).textContent = &#x27;Menu could not be loaded. Please ask our staff.&#x27;;
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The <code>esc</code> function matters: anything typed into a public sheet is shown on your page, so it should never be inserted as raw HTML.</p>
+<h2 id="step-4-host-it-and-make-a-qr-code">Step 4: Host it and make a QR code</h2>
+<p>Any static host works. With GitHub Pages: create a repository, upload <code>index.html</code>, and enable Pages in the repository settings. You then get a public address. Print that address as a QR code (any free QR generator can do it) and put it on tables, the counter, and your Google Maps and Instagram profile links. When prices change, you never reprint the QR code.</p>
+<h2 id="step-5-add-an-order-button">Step 5: Add an order button</h2>
+<p>A menu people can read is good; a menu that lets them order in one tap is better. Add a link under the menu that opens a WhatsApp chat with a pre-filled message. We explain the exact link format in <a href="/blog/whatsapp-click-to-chat-link-small-business/">WhatsApp click-to-chat links</a>. If orders already arrive in a sheet, the <a href="/blog/google-sheet-daily-orders-summary-telegram/">daily orders summary</a> pairs well with this setup.</p>
+<h2 id="common-problems">Common problems</h2>
+<p><strong>The page says "Menu could not be loaded".</strong> Open the CSV link in a private browser window. If it asks you to log in, the tab is not published. Publish it again.</p>
+<p><strong>Prices show as 6.5 instead of 6.50.</strong> The CSV carries the displayed value in most cases, but if you see this, format the price column as text or add <code>Number(r[2]).toFixed(2)</code> in the code.</p>
+<p><strong>Changes do not appear.</strong> Wait a few minutes, then hard-refresh. Check that automatic republishing is on.</p>
+<p><strong>Arabic, Persian or Turkish characters look broken.</strong> Make sure the file has <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code> as in the code above, and for right-to-left languages add <code>dir=&quot;rtl&quot;</code> to the <code>&lt;html&gt;</code> tag.</p>
+<p><strong>A customer sees a dish you removed.</strong> Browsers cache. Marking the dish <code>no</code> is safer than deleting the row during a busy day.</p>
+<h2 id="limits-worth-knowing">Limits worth knowing</h2>
+<p>This is a read-only menu, not an online shop. It does not take payments or track stock. Anyone with the link can see everything in the published tab, so keep it to menu data only. For a bigger setup (ordering through a Telegram bot, a booking form, confirmations) you can build on the same sheet; see our <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram ordering bot sample</a> for how orders can flow from chat into a spreadsheet.</p>
+<p>If you would rather not do it yourself, we can set this up with your branding and your sheet, and connect it to ordering or booking alerts. Ask for the free demo below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
