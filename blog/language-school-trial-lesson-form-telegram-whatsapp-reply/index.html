@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language School Trial Lesson Form With Instant Telegram Alert | Mojtaba Maniya</title>
+<meta name="description" content="Stop losing trial-lesson leads. A free Google Form, a Sheet and a short Apps Script that pings you on Telegram with a one-tap WhatsApp reply link.">
+<meta name="keywords" content="language school trial lesson form, trial class sign up google form, telegram notification new student, whatsapp reply link, language school lead follow up, free class booking form">
+<link rel="canonical" href="https://depo1405.github.io/blog/language-school-trial-lesson-form-telegram-whatsapp-reply/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Language School Trial Lesson Form With Instant Telegram Alert">
+<meta property="og:description" content="Stop losing trial-lesson leads. A free Google Form, a Sheet and a short Apps Script that pings you on Telegram with a one-tap WhatsApp reply link.">
+<meta property="og:url" content="https://depo1405.github.io/blog/language-school-trial-lesson-form-telegram-whatsapp-reply/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Language School Trial Lesson Form With Instant Telegram Alert","description":"Stop losing trial-lesson leads. A free Google Form, a Sheet and a short Apps Script that pings you on Telegram with a one-tap WhatsApp reply link.","inLanguage":"en","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/language-school-trial-lesson-form-telegram-whatsapp-reply/"},"url":"https://depo1405.github.io/blog/language-school-trial-lesson-form-telegram-whatsapp-reply/","image":"https://depo1405.github.io/assets/og.png","keywords":"language school trial lesson form, trial class sign up google form, telegram notification new student, whatsapp reply link, language school lead follow up, free class booking form","wordCount":1252,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Language School Trial Lesson Form With Instant Telegram Alert</h1>
+<p class="meta"><time datetime="2026-12-15">15 December 2026</time> · 5 min read · Mojtaba Maniya</p>
+<p>A person who asks for a trial lesson at a language school is usually comparing three or four schools at the same moment. The school that answers first, with a clear next step, tends to get the booking. The problem in small schools is rarely the teaching. It is that the request lands in an inbox, a DM or a form nobody opens until the evening.</p>
+<p>This guide builds a small system that costs nothing: a trial-request form, a Google Sheet that keeps every lead, an instant Telegram message to the person who handles enrolments, and a prepared WhatsApp reply link so answering takes one tap. It works for English, Turkish, Arabic or any other language school, and for tutors who work alone.</p>
+<h2 id="what-you-will-have-at-the-end">What you will have at the end</h2>
+<ol><li>A Google Form with six questions.</li><li>A Sheet with every request plus a "status" column.</li><li>A Telegram message within seconds of each submission, showing the name, language, level, preferred time and phone.</li><li>In that message, a link that opens WhatsApp with a friendly reply already typed for that student.</li></ol>
+<h2 id="step-1-write-the-form">Step 1: Write the form</h2>
+<p>Keep it short. Every extra question loses people. Use exactly these, in this order:</p>
+<ul><li>Full name (short answer, required)</li><li>WhatsApp number with country code (short answer, required)</li><li>Language you want to learn (dropdown: the languages you teach)</li><li>Your level (dropdown: Beginner, Elementary, Intermediate, Advanced, Not sure)</li><li>Best time for a trial (checkboxes: Weekday morning, Weekday evening, Weekend)</li><li>Anything we should know? (paragraph, optional)</li></ul>
+<p>Ask for the phone number with country code, because the reply link in step 4 needs digits only. Add a line in the form description such as "We will message you on WhatsApp within a few hours." Only promise what you can keep.</p>
+<p>In the form's Responses tab, click the green Sheets icon to link it to a new spreadsheet. Then add two columns at the far right of the response tab: <code>status</code> and <code>notified</code>.</p>
+<h2 id="step-2-create-a-telegram-bot-and-find-your-chat-id">Step 2: Create a Telegram bot and find your chat id</h2>
+<p>Open Telegram, talk to @BotFather, send <code>/newbot</code>, and copy the token it gives you. Start a chat with your new bot and send it any message. Then open this address in a browser, replacing the token:</p>
+<p><code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></p>
+<p>Find <code>&quot;chat&quot;:{&quot;id&quot;:123456789</code> in the answer. That number is your chat id. If you want the whole front-desk team to be alerted, create a Telegram group, add the bot, send a message in the group and repeat; group ids start with a minus sign.</p>
+<h2 id="step-3-add-the-script">Step 3: Add the script</h2>
+<p>In the spreadsheet choose Extensions, then Apps Script, and paste this. Put your token and chat id at the top. The column names must match your form question titles; if you edit a question, edit the script as well.</p>
+<pre><code class="language-javascript">const TOKEN = &#x27;PASTE_BOT_TOKEN&#x27;;
+const CHAT_ID = &#x27;PASTE_CHAT_ID&#x27;;
+const SCHOOL = &#x27;Your School Name&#x27;;
+
+function onFormSubmit(e) {
+  const v = e.namedValues; // each value is an array
+  const get = k =&gt; (v[k] &amp;&amp; v[k][0] ? String(v[k][0]).trim() : &#x27;&#x27;);
+
+  const name = get(&#x27;Full name&#x27;);
+  const phone = get(&#x27;WhatsApp number with country code&#x27;).replace(/\D/g, &#x27;&#x27;);
+  const lang = get(&#x27;Language you want to learn&#x27;);
+  const level = get(&#x27;Your level&#x27;);
+  const times = get(&#x27;Best time for a trial&#x27;);
+  const note = get(&#x27;Anything we should know?&#x27;);
+
+  const reply = &#x27;Hello &#x27; + name + &#x27;, this is &#x27; + SCHOOL +
+    &#x27;. Thanks for asking about a &#x27; + lang + &#x27; trial lesson. &#x27; +
+    &#x27;You mentioned: &#x27; + times + &#x27;. Which day suits you best?&#x27;;
+  const waLink = &#x27;https://wa.me/&#x27; + phone + &#x27;?text=&#x27; + encodeURIComponent(reply);
+
+  const text = &#x27;New trial request\n&#x27; +
+    &#x27;Name: &#x27; + name + &#x27;\n&#x27; +
+    &#x27;Language: &#x27; + lang + &#x27; (&#x27; + level + &#x27;)\n&#x27; +
+    &#x27;Time: &#x27; + times + &#x27;\n&#x27; +
+    (note ? &#x27;Note: &#x27; + note + &#x27;\n&#x27; : &#x27;&#x27;) +
+    &#x27;Reply on WhatsApp: &#x27; + waLink;
+
+  const res = UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + TOKEN + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify({ chat_id: CHAT_ID, text: text, disable_web_page_preview: true }),
+    muteHttpExceptions: true
+  });
+
+  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const notifiedCol = headers.indexOf(&#x27;notified&#x27;) + 1;
+  const statusCol = headers.indexOf(&#x27;status&#x27;) + 1;
+  if (notifiedCol) sheet.getRange(row, notifiedCol).setValue(res.getResponseCode() === 200 ? &#x27;yes&#x27; : &#x27;FAILED&#x27;);
+  if (statusCol) sheet.getRange(row, statusCol).setValue(&#x27;new&#x27;);
+}</code></pre>
+<p>Now click the clock icon (Triggers), add a trigger: function <code>onFormSubmit</code>, event source "From spreadsheet", event type "On form submit". Google will ask you to authorise the script the first time; this is normal because it sends a web request and edits your sheet.</p>
+<h2 id="step-4-test-it-properly">Step 4: Test it properly</h2>
+<p>Submit the form yourself with a real number, then check three things. The Telegram message arrived. The WhatsApp link opens a chat with the right person and the typed message. The <code>notified</code> column says <code>yes</code>. If it says <code>FAILED</code>, the usual causes are a wrong token, a chat id missing its minus sign for a group, or the bot never having received a first message from you.</p>
+<p>A second test worth doing: put an apostrophe or an Arabic or Turkish name in the form. The script uses UTF-8 and <code>encodeURIComponent</code>, so characters like ş, ğ or Arabic letters should come through intact. If a phone number was typed with spaces or a plus sign, the <code>replace(/\D/g, &#x27;&#x27;)</code> part removes them.</p>
+<h2 id="step-5-use-the-status-column">Step 5: Use the status column</h2>
+<p>Telegram tells you; the Sheet remembers. Change <code>status</code> by hand as you go: new, contacted, trial booked, trial done, enrolled, not interested. Once a week, filter for <code>contacted</code> older than three days. Those are the leads worth one more message. Do not message anyone more than twice without a reply.</p>
+<p>You can also colour-code the column with conditional formatting: red for <code>new</code> rows older than one day. It is a thirty-second job and it turns the sheet into a to-do list.</p>
+<h2 id="common-problems">Common problems</h2>
+<p><strong>Two people answer the same lead.</strong> Agree that whoever replies types their name into <code>status</code> ("contacted - Sara"). In a group chat, react to the message with a thumbs-up when you take it.</p>
+<p><strong>Alerts arrive at night.</strong> Telegram lets you mute a chat for a schedule, so the bot does not wake anyone. The message waits and is still the first thing you see in the morning. That is already faster than an unread email.</p>
+<p><strong>Spam submissions.</strong> Google Forms has no captcha of its own. If you get junk, publish the form link only on your page or social bio rather than in ads, and delete the rows. For heavy spam, limit responses to one per signed-in user, at the cost of making students log in.</p>
+<p><strong>Privacy.</strong> The sheet holds names and phone numbers. Share it only with staff, never with "anyone with the link", and mention on the form what you use the number for. If your students are in the EU or UK, add a short consent line.</p>
+<h2 id="when-this-is-not-enough">When this is not enough</h2>
+<p>This setup handles requests well. It does not check teacher availability, take deposits, or send class reminders. For reminders, the same Sheet can drive a daily Telegram or WhatsApp list; see our guide to <a href="/blog/google-sheets-appointment-reminders-telegram/">appointment reminders from Google Sheets</a>. For a version of the same idea for orders, read <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a>, and the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram ordering bot sample</a> shows how a chat bot can collect details instead of a form.</p>
+<p>If you would rather have this installed with your school's name, your languages and your reply wording, I can do it and show you a working demo first.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
