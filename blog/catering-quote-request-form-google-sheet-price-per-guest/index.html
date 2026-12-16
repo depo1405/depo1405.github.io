@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catering Quote Form: Price Per Guest in Google Sheets | Mojtaba Maniya</title>
+<meta name="description" content="A free Google Form plus a Sheet that works out a draft catering quote per guest, with a Telegram alert for each new request. Copy the formulas and script.">
+<meta name="keywords" content="catering quote request form, catering quote google sheet, price per guest calculator, caterer enquiry form, catering inquiry telegram alert, small caterer quote template">
+<link rel="canonical" href="https://depo1405.github.io/blog/catering-quote-request-form-google-sheet-price-per-guest/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Catering Quote Form: Price Per Guest in Google Sheets">
+<meta property="og:description" content="A free Google Form plus a Sheet that works out a draft catering quote per guest, with a Telegram alert for each new request. Copy the formulas and script.">
+<meta property="og:url" content="https://depo1405.github.io/blog/catering-quote-request-form-google-sheet-price-per-guest/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:modified_time" content="2026-12-16">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Catering Quote Form: Price Per Guest in Google Sheets","description":"A free Google Form plus a Sheet that works out a draft catering quote per guest, with a Telegram alert for each new request. Copy the formulas and script.","inLanguage":"en","datePublished":"2026-12-16","dateModified":"2026-12-16","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/catering-quote-request-form-google-sheet-price-per-guest/"},"url":"https://depo1405.github.io/blog/catering-quote-request-form-google-sheet-price-per-guest/","image":"https://depo1405.github.io/assets/og.png","keywords":"catering quote request form, catering quote google sheet, price per guest calculator, caterer enquiry form, catering inquiry telegram alert, small caterer quote template","wordCount":1047,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Catering Quote Form: Price Per Guest in Google Sheets</h1>
+<p class="meta"><time datetime="2026-12-16">16 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>Most small caterers quote from memory. A message arrives ("wedding, about 80 people, next month, how much?"), and the reply is a guess made while the pots are on the stove. Small events get underpriced, big ones scare the customer off, and half the enquiries never get an answer because collecting the missing details takes five messages back and forth.</p>
+<p>This guide fixes the two weak points with free tools: a form that asks the right questions the first time, and a Google Sheet that turns each answer into a draft quote per guest, so your reply takes a minute instead of an evening.</p>
+<h2 id="step-1-ask-only-what-changes-the-price">Step 1: Ask only what changes the price</h2>
+<p>A catering quote depends on a handful of variables. Build a Google Form with these questions, in this order:</p>
+<ol><li>Name and phone or WhatsApp number (required)</li><li>Event date (date question)</li><li>Number of guests (short answer, number validation, minimum 1)</li><li>Service style: Drop-off, Buffet with staff, Plated with staff</li><li>Menu package: the two or three packages you actually sell</li><li>Dietary needs (checkboxes: vegetarian, halal, nut allergy, other)</li><li>Delivery address or venue (short answer)</li><li>Anything else (paragraph, optional)</li></ol>
+<p>Resist the urge to add more. Every extra required field loses some people. Link the form to a Sheet (Responses, then the green Sheets icon).</p>
+<h2 id="step-2-a-price-table-that-you-own">Step 2: A price table that you own</h2>
+<p>In the same spreadsheet add a second tab named <code>Prices</code>. These numbers are yours; the ones below are placeholders only.</p>
+<table><thead><tr><th>Row</th><th>A (item)</th><th>B (value)</th></tr></thead><tbody><tr><td>1</td><td>Classic</td><td>12</td></tr><tr><td>2</td><td>Family</td><td>18</td></tr><tr><td>3</td><td>Premium</td><td>26</td></tr><tr><td>4</td><td>(leave empty)</td><td></td></tr><tr><td>5</td><td>Guests per staff member</td><td>20</td></tr><tr><td>6</td><td>Staff cost each</td><td>60</td></tr><tr><td>7</td><td>Delivery fee</td><td>15</td></tr><tr><td>8</td><td>(leave empty)</td><td></td></tr><tr><td>9</td><td>Deposit share</td><td>0.5</td></tr></tbody></table>
+<p>The package names in column A must match the form answers exactly, with the price per guest in column B. The formulas below refer to <code>B5</code> (guests per staff member), <code>B6</code> (staff cost), <code>B7</code> (delivery) and <code>B9</code> (deposit).</p>
+<p>Replace the placeholder values with your real costs. Work them out from your own ingredient and labour costs, not from what competitors charge.</p>
+<h2 id="step-3-draft-quote-formulas">Step 3: Draft quote formulas</h2>
+<p>On the <code>Form Responses 1</code> tab, assuming guests are in column D, style in E and package in F, add headers in columns J to N and use these formulas in row 2. Adjust the letters to your own columns.</p>
+<p><strong>J: Price per guest</strong></p>
+<pre><code>=IFERROR(VLOOKUP(F2, Prices!A:B, 2, FALSE), &quot;check package&quot;)</code></pre>
+<p><strong>K: Food total</strong></p>
+<pre><code>=IF(ISNUMBER(J2), J2*D2, &quot;&quot;)</code></pre>
+<p><strong>L: Staff cost</strong> (only when staff are needed)</p>
+<pre><code>=IF(E2=&quot;Drop-off&quot;, 0, ROUNDUP(D2/Prices!B5,0)*Prices!B6)</code></pre>
+<p><strong>M: Draft total</strong></p>
+<pre><code>=IF(ISNUMBER(K2), K2+L2+Prices!B7, &quot;&quot;)</code></pre>
+<p><strong>N: Deposit to ask for</strong></p>
+<pre><code>=IF(ISNUMBER(M2), ROUND(M2*Prices!B9,0), &quot;&quot;)</code></pre>
+<p>To make the formulas fill themselves for every new response, wrap the first one in <code>ARRAYFORMULA</code> in row 1 instead of copying down, or simply drag them down when you review. The point is that the number is there when you open the row.</p>
+<p>The result is a draft, not a promise. Large events, special menus and out-of-town delivery still need your judgement, which is why the sheet only prepares the number.</p>
+<h2 id="step-4-a-telegram-alert-with-the-draft-number">Step 4: A Telegram alert with the draft number</h2>
+<p>Open Extensions, then Apps Script, from the spreadsheet. Create a bot with @BotFather in Telegram, copy its token, and message your bot once. Get your chat id by opening <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> in a browser after sending the bot a message.</p>
+<p>Paste this and replace the two placeholders:</p>
+<pre><code class="language-javascript">const TOKEN = &#x27;PASTE_BOT_TOKEN&#x27;;
+const CHAT_ID = &#x27;PASTE_CHAT_ID&#x27;;
+
+function onFormSubmit(e) {
+  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  // let the formulas calculate first
+  SpreadsheetApp.flush();
+  const v = sheet.getRange(row, 1, 1, 14).getDisplayValues()[0];
+  const text =
+    &#x27;New catering request\n&#x27; +
+    &#x27;Name/phone: &#x27; + v[1] + &#x27;\n&#x27; +
+    &#x27;Date: &#x27; + v[2] + &#x27;\n&#x27; +
+    &#x27;Guests: &#x27; + v[3] + &#x27;\n&#x27; +
+    &#x27;Style: &#x27; + v[4] + &#x27;, package: &#x27; + v[5] + &#x27;\n&#x27; +
+    &#x27;Draft total: &#x27; + v[12] + &#x27; (deposit &#x27; + v[13] + &#x27;)&#x27;;
+  UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + TOKEN + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    payload: { chat_id: CHAT_ID, text: text }
+  });
+}</code></pre>
+<p>Column positions depend on your form. In a linked Sheet, column A is the timestamp and the form answers follow in order, so check the indexes against your own header row. Then open Triggers (the clock icon), add a trigger for <code>onFormSubmit</code>, event source "From spreadsheet", event type "On form submit". Google will ask for permission the first time; that is normal for your own script.</p>
+<p>Submit a test response. Within a few seconds you should get a message with the draft total.</p>
+<h2 id="step-5-reply-in-one-minute">Step 5: Reply in one minute</h2>
+<p>Use a reply template and paste in the numbers. A short one that works on WhatsApp:</p>
+<pre><code>Hello [name], thank you for your request for [date].
+For [guests] guests with our [package] menu, the estimated total is [total], including delivery.
+To hold the date we ask for a [deposit] deposit. Would you like me to send the full menu and details?</code></pre>
+<p>Fast and specific replies tend to beat slow detailed ones, because the customer is probably asking several caterers at once.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li><strong>Package names that differ between the form and the Prices tab.</strong> The lookup returns "check package". Copy the names exactly.</li><li><strong>Guests entered as text.</strong> Use number validation in the form so <code>about 80</code> is not accepted.</li><li><strong>Forgetting costs outside the plate.</strong> Rental, fuel, packaging and your own time belong in the Prices tab as extra lines.</li><li><strong>Sharing the Sheet publicly.</strong> It contains phone numbers. Share only with staff.</li></ul>
+<h2 id="where-this-stops">Where this stops</h2>
+<p>This setup does not take payments, check your calendar for a clash, or negotiate. If you want the customer to answer questions in a chat instead of a form, the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram ordering bot sample</a> shows how that looks, and our guide to <a href="/blog/google-form-orders-telegram-alert/">a Google Form that sends orders to Telegram</a> covers the alert part in more detail. If you also keep a menu in a sheet, see <a href="/blog/live-menu-google-sheet-restaurant-bakery/">a live menu in Google Sheets</a>.</p>
+<p>If you would rather have this set up with your own packages, your language and your wording, I can build it and show you a working demo first.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
