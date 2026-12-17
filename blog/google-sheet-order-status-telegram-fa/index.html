@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پیام خودکار وضعیت سفارش به مشتری از Google Sheet با تلگرام (بدون سرور) | Mojtaba Maniya</title>
+<meta name="description" content="وقتی ستون «وضعیت» در شیت را به «آماده» تغییر می‌دهید، مشتری در تلگرام پیام می‌گیرد. اسکریپت آماده Apps Script، تریگر درست و نکات جلوگیری از پیام تکراری.">
+<meta name="keywords" content="اطلاع رسانی وضعیت سفارش تلگرام, ارسال پیام خودکار از گوگل شیت, ربات تلگرام قنادی, Apps Script تلگرام, پیام آماده بودن سفارش">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-sheet-order-status-telegram-fa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="پیام خودکار وضعیت سفارش به مشتری از Google Sheet با تلگرام (بدون سرور)">
+<meta property="og:description" content="وقتی ستون «وضعیت» در شیت را به «آماده» تغییر می‌دهید، مشتری در تلگرام پیام می‌گیرد. اسکریپت آماده Apps Script، تریگر درست و نکات جلوگیری از پیام تکراری.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-sheet-order-status-telegram-fa/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"پیام خودکار وضعیت سفارش به مشتری از Google Sheet با تلگرام (بدون سرور)","description":"وقتی ستون «وضعیت» در شیت را به «آماده» تغییر می‌دهید، مشتری در تلگرام پیام می‌گیرد. اسکریپت آماده Apps Script، تریگر درست و نکات جلوگیری از پیام تکراری.","inLanguage":"fa","datePublished":"2026-12-17","dateModified":"2026-12-17","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-sheet-order-status-telegram-fa/"},"url":"https://depo1405.github.io/blog/google-sheet-order-status-telegram-fa/","image":"https://depo1405.github.io/assets/og.png","keywords":"اطلاع رسانی وضعیت سفارش تلگرام, ارسال پیام خودکار از گوگل شیت, ربات تلگرام قنادی, Apps Script تلگرام, پیام آماده بودن سفارش","wordCount":905,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/fa/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/fa/#services">خدمات</a><a href="/fa/#how">روند کار</a><a href="/fa/#work">نمونه کار</a><a href="/blog/">وبلاگ</a><a href="/fa/#contact">تماس</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/fa/">خانه</a> / <a href="/blog/">وبلاگ</a></p>
+<h1>پیام خودکار وضعیت سفارش به مشتری از Google Sheet با تلگرام (بدون سرور)</h1>
+<p class="meta"><time datetime="2026-12-17">2026-12-17</time> · 3 دقیقه مطالعه · Mojtaba Maniya</p>
+<p>خیلی از قنادی‌ها، کترینگ‌ها و فروشگاه‌های کوچک سفارش‌ها را در یک Google Sheet نگه می‌دارند. وقتی سفارش آماده می‌شود، یک نفر باید شماره را پیدا کند، پیام بنویسد و بفرستد. در شلوغی، این کار یا دیر انجام می‌شود یا فراموش می‌شود. در این مطلب کاری می‌کنیم که با عوض کردن یک خانه در شیت، پیام «سفارش شما آماده است» خودکار برای مشتری در تلگرام برود. سرور لازم نیست و هزینه‌ای ندارد.</p>
+<h2 id="چه-چیزی-لازم-است">چه چیزی لازم است</h2>
+<ul><li>یک Google Sheet سفارش‌ها</li><li>یک ربات تلگرام (با <a href="https://t.me/botfather" rel="noopener">@BotFather</a> و دستور <code>/newbot</code> ساخته می‌شود؛ مراحل را در <a href="/blog/telegram-bot-order-alert-fa/">این راهنما</a> قدم‌به‌قدم نوشته‌ایم)</li><li><code>chat_id</code> مشتری، چون ربات فقط به کسی می‌تواند پیام بدهد که قبلاً با آن گفتگو کرده است</li></ul>
+<p>نکته مهم: مشتری باید یک بار ربات را باز کند و Start بزند. بدون این، تلگرام اجازه پیام دادن ربات به او را نمی‌دهد. راه ساده این است که در فرم سفارش یا روی رسید، لینک ربات را بگذارید و بنویسید «برای اطلاع از آماده شدن سفارش، ربات را Start کنید». ثبت chat_id مشتری‌ها را در <a href="/blog/google-sheets-appointment-reminders-telegram/">مطلب یادآوری نوبت</a> توضیح داده‌ایم.</p>
+<h2 id="قدم-۱-ساختار-شیت">قدم ۱: ساختار شیت</h2>
+<p>یک تب به نام <code>Orders</code> بسازید و در ردیف اول این ستون‌ها را بنویسید:</p>
+<table><thead><tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><td>name</td><td>chat_id</td><td>order</td><td>status</td><td>notified</td></tr></tbody></table>
+<p>ستون <code>status</code> را با Data validation به یک منوی کشویی تبدیل کنید با گزینه‌های <code>Received</code>، <code>Preparing</code>، <code>Ready</code>. ستون <code>notified</code> را خالی بگذارید؛ اسکریپت آن را پر می‌کند تا یک وضعیت دو بار ارسال نشود.</p>
+<h2 id="قدم-۲-اسکریپت">قدم ۲: اسکریپت</h2>
+<p>در شیت از منوی Extensions گزینه Apps Script را باز کنید، کد نمونه را پاک کنید و این را بچسبانید. به جای توکن، توکن ربات خودتان را بگذارید.</p>
+<pre><code class="language-javascript">const TOKEN = &#x27;PASTE_BOT_TOKEN_HERE&#x27;;
+
+const MESSAGES = {
+  Preparing: &#x27;سلام {name}، سفارش شما ({order}) در حال آماده‌سازی است.&#x27;,
+  Ready: &#x27;سلام {name}، سفارش شما ({order}) آماده تحویل است. منتظر شما هستیم.&#x27;
+};
+
+function sendTelegram(chatId, text) {
+  const res = UrlFetchApp.fetch(
+    &#x27;https://api.telegram.org/bot&#x27; + TOKEN + &#x27;/sendMessage&#x27;,
+    {
+      method: &#x27;post&#x27;,
+      contentType: &#x27;application/json&#x27;,
+      payload: JSON.stringify({ chat_id: chatId, text: text }),
+      muteHttpExceptions: true
+    });
+  return JSON.parse(res.getContentText());
+}
+
+// Installable &quot;On edit&quot; trigger
+function onStatusEdit(e) {
+  const sh = e.range.getSheet();
+  if (sh.getName() !== &#x27;Orders&#x27;) return;
+  if (e.range.getColumn() !== 4) return;      // column D = status
+  const row = e.range.getRow();
+  if (row &lt; 2) return;
+
+  const status = String(e.value || &#x27;&#x27;).trim();
+  const template = MESSAGES[status];
+  if (!template) return;
+
+  const [name, chatId, order, , notified] =
+    sh.getRange(row, 1, 1, 5).getValues()[0];
+  if (!chatId) return;
+  if (notified === status) return;            // already sent this status
+
+  const text = template.replace(&#x27;{name}&#x27;, name).replace(&#x27;{order}&#x27;, order);
+  const r = sendTelegram(String(chatId), text);
+  sh.getRange(row, 5).setValue(r.ok ? status : &#x27;ERROR: &#x27; + r.description);
+}</code></pre>
+<p>اگر ستون‌هایتان ترتیب دیگری دارد، فقط عدد <code>4</code> و ترتیب متغیرها را عوض کنید. متن پیام‌ها را هم به هر زبانی که مشتری‌هایتان دارند می‌توانید تغییر دهید.</p>
+<h2 id="قدم-۳-تریگر-نصبی-مهم-ترین-قدم">قدم ۳: تریگر نصبی (مهم‌ترین قدم)</h2>
+<p>تابع ساده <code>onEdit</code> اجازه فراخوانی سرویس‌های نیازمند مجوز مثل <code>UrlFetchApp</code> را ندارد. طبق <a href="https://developers.google.com/apps-script/guides/triggers/installable" rel="noopener">مستندات Google</a> تریگرهای نصبی می‌توانند سرویس‌هایی را صدا بزنند که مجوز می‌خواهند. به همین دلیل تابع را <code>onStatusEdit</code> نام‌گذاری کردیم، نه <code>onEdit</code>، و تریگر را دستی می‌سازیم:</p>
+<ol><li>در ستون سمت چپ ویرایشگر روی Triggers کلیک کنید.</li><li>پایین سمت راست Add Trigger را بزنید.</li><li>تابع را <code>onStatusEdit</code> انتخاب کنید، منبع رویداد را From spreadsheet و نوع رویداد را On edit بگذارید.</li><li>Save را بزنید و مجوزهای خواسته‌شده را تأیید کنید.</li></ol>
+<p>همان مستندات یک محدودیت را هم می‌گوید: اجرای اسکریپت یا درخواست API باعث اجرای تریگر نمی‌شود. یعنی اگر وضعیت را با خود اسکریپت یا یک ابزار دیگر تغییر دهید، پیام نمی‌رود؛ تغییر باید دستی در شیت انجام شود. همچنین تریگر نصبی با حساب کسی اجرا می‌شود که آن را ساخته است.</p>
+<h2 id="قدم-۴-آزمایش">قدم ۴: آزمایش</h2>
+<p>یک ردیف تستی با chat_id خودتان بنویسید، وضعیت را روی <code>Ready</code> بگذارید و چند ثانیه صبر کنید. پیام باید در تلگرام شما بیاید و ستون <code>notified</code> برابر <code>Ready</code> شود. اگر خطا دیدید، همان متن در ستون E نوشته می‌شود. دو دلیل رایج: توکن اشتباه، یا مشتری هنوز ربات را Start نکرده است.</p>
+<h2 id="نکته-های-واقعی-برای-استفاده-روزانه">نکته‌های واقعی برای استفاده روزانه</h2>
+<ul><li>محدودیت تلگرام: طبق <a href="https://core.telegram.org/bots/faq" rel="noopener">سوالات متداول ربات‌ها</a> در یک گفتگو بهتر است بیش از یک پیام در ثانیه نفرستید. برای اطلاع‌رسانی تک‌به‌تک سفارش این مشکلی نیست.</li><li>پیام را کوتاه نگه دارید و ساعت کار و آدرس را فقط یک بار، در پیام «آماده»، بنویسید.</li><li>برای مشتری‌هایی که تلگرام ندارند، ستون chat_id خالی می‌ماند و اسکریپت چیزی نمی‌فرستد. در آن صورت می‌توانید از <a href="/blog/whatsapp-click-to-chat-link-small-business/">لینک واتس‌اپ آماده</a> استفاده کنید.</li><li>توکن ربات را در کد شیتی که با دیگران به اشتراک می‌گذارید نگه ندارید؛ هر کس به ویرایش اسکریپت دسترسی داشته باشد آن را می‌بیند.</li></ul>
+<h2 id="جمع-بندی">جمع‌بندی</h2>
+<p>با یک شیت، یک ربات و حدود چهل خط کد، اطلاع‌رسانی وضعیت سفارش خودکار می‌شود و تماس‌های «سفارشم آماده شد؟» کم می‌شود. اگر نمی‌خواهید خودتان راه‌اندازی کنید یا ربات سفارش‌گیری کامل می‌خواهید، پیاده‌سازی را می‌توانم انجام دهم. نمونه کد باز ربات سفارش‌گیری هم در <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">GitHub</a> هست.</p>
+<aside class="cta">
+<h2>می‌خواهید برای کسب‌وکار شما راه‌اندازی شود؟</h2>
+<p>یک دموی رایگان روی منو یا خدمات خودتان می‌سازم. ۵۰٪ بعد از تأیید دمو و ۵۰٪ هنگام تحویل، با USDT. رفع مشکلات سایت از ۵۰ دلار و اتوماسیون از ۱۵۰ دلار.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%AF%D9%85%D9%88%DB%8C%20%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86">درخواست دموی رایگان با ایمیل</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · توسعه‌دهنده فریلنس اتوماسیون</span>
+<span><a href="/blog/">وبلاگ</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
