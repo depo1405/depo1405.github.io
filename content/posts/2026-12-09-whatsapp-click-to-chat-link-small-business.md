@@ -1,6 +1,6 @@
 ---
 title: "WhatsApp Click-to-Chat Link for Small Businesses: Free Setup With Pre-Filled Messages"
-description: Add a free WhatsApp click-to-chat button with a pre-filled message to your website, Instagram bio and Google profile. Copy-paste HTML, a link builder script and a checklist.
+description: Add a free WhatsApp click-to-chat button with a pre-filled message to your website, Instagram bio and Google profile. Copy-paste HTML, link builder and checklist.
 slug: whatsapp-click-to-chat-link-small-business
 date: 2026-12-09
 lang: en
@@ -109,6 +109,6 @@ Now you know which page the enquiry came from without installing any tracking to
 
 ## When a link is not enough
 
-A link starts the conversation, but you still reply by hand and copy details into a calendar or sheet yourself. If you get dozens of bookings a week, it is worth moving the repetitive part to a bot: for example a [Telegram ordering bot](/blog/telegram-ordering-bot-restaurant-cost/) that collects the order and a [Google Sheet with automatic reminders](/blog/google-sheets-appointment-reminders-telegram/) so nobody forgets an appointment. The [WhatsApp cake order guide](/blog/whatsapp-cake-orders-bakery/) shows how to structure orders that arrive in chat. The open-source [telegram-order-bot](https://github.com/depo1405/telegram-order-bot) is a working example.
+A link starts the conversation, but you still reply by hand and copy details into a calendar or sheet yourself. If you get dozens of bookings a week, it is worth moving the repetitive part to a bot: for example a [Telegram ordering bot](/blog/telegram-ordering-bot-restaurant-cost/) that collects the order and a [Google Sheet with automatic reminders](/blog/google-sheets-appointment-reminders-telegram/) so nobody forgets an appointment. The [WhatsApp cake order guide](/blog/whatsapp-cake-orders-bakery/) shows how to structure orders that arrive in chat. For an Instagram bio page with several ready-made WhatsApp buttons, see the [Turkish bio link guide](/blog/instagram-bio-link-sayfasi-whatsapp-siparis/). The open-source [telegram-order-bot](https://github.com/depo1405/telegram-order-bot) is a working example.
 
 If you would like the link, button and reply routine set up for your site, or want the booking flow automated, details are below.
