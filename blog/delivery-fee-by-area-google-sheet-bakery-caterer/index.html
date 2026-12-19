@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Fee by Area: A Google Sheet for Bakeries and Caterers | Mojtaba Maniya</title>
+<meta name="description" content="Stop quoting delivery fees from memory. A free Google Sheet with an area table, a minimum order per zone and a ready-to-paste reply message. Formulas included.">
+<meta name="keywords" content="delivery fee by area google sheet, bakery delivery fee calculator, delivery zones spreadsheet, home bakery delivery pricing, caterer delivery fee, minimum order by zone">
+<link rel="canonical" href="https://depo1405.github.io/blog/delivery-fee-by-area-google-sheet-bakery-caterer/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Delivery Fee by Area: A Google Sheet for Bakeries and Caterers">
+<meta property="og:description" content="Stop quoting delivery fees from memory. A free Google Sheet with an area table, a minimum order per zone and a ready-to-paste reply message. Formulas included.">
+<meta property="og:url" content="https://depo1405.github.io/blog/delivery-fee-by-area-google-sheet-bakery-caterer/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Delivery Fee by Area: A Google Sheet for Bakeries and Caterers","description":"Stop quoting delivery fees from memory. A free Google Sheet with an area table, a minimum order per zone and a ready-to-paste reply message. Formulas included.","inLanguage":"en","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/delivery-fee-by-area-google-sheet-bakery-caterer/"},"url":"https://depo1405.github.io/blog/delivery-fee-by-area-google-sheet-bakery-caterer/","image":"https://depo1405.github.io/assets/og.png","keywords":"delivery fee by area google sheet, bakery delivery fee calculator, delivery zones spreadsheet, home bakery delivery pricing, caterer delivery fee, minimum order by zone","wordCount":1045,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Delivery Fee by Area: A Google Sheet for Bakeries and Caterers</h1>
+<p class="meta"><time datetime="2026-12-19">19 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>"Do you deliver to my area, and how much?" It is the most common question a small food business gets, and it is usually answered from memory: 10 for the neighbour, 25 for "somewhere far", and free for the customer who asked nicely. Over a month that adds up to a lot of petrol and hours that nobody paid for.</p>
+<p>The fix is not a fancy app. It is one small table in Google Sheets that you fill in once, plus a formula that turns the customer's area into a fee, a minimum order and a reply you can paste into WhatsApp or Telegram. This guide builds it in about 20 minutes.</p>
+<h2 id="step-1-group-your-deliveries-into-zones">Step 1: Group your deliveries into zones</h2>
+<p>Do not price every street. Open a map, think about your last 30 deliveries, and group them into three or four zones by drive time from your kitchen, for example "up to 10 minutes", "10 to 20 minutes" and "20 to 30 minutes". Beyond the last zone, offer pickup or a courier the customer books.</p>
+<p>Then list the neighbourhoods that belong to each zone. This is the part customers actually understand, because they know their own area name, not the distance.</p>
+<h2 id="step-2-the-areas-tab">Step 2: The Areas tab</h2>
+<p>Create a spreadsheet with a tab named <code>Areas</code>. Put one neighbourhood per row:</p>
+<table><thead><tr><th>A: Area</th><th>B: Zone</th></tr></thead><tbody><tr><td>Downtown</td><td>1</td></tr><tr><td>Garden District</td><td>1</td></tr><tr><td>Riverside</td><td>2</td></tr><tr><td>Airport Road</td><td>3</td></tr></tbody></table>
+<p>The names above are placeholders. Use the names your customers really type, and add spelling variants as extra rows ("Garden District" and "Gardens"). A new variant takes ten seconds to add and saves a confused message later.</p>
+<h2 id="step-3-the-zones-tab">Step 3: The Zones tab</h2>
+<p>Add a second tab named <code>Zones</code> with your real numbers. Again, these are example values; set your own from what a delivery run costs you in fuel and time.</p>
+<table><thead><tr><th>A: Zone</th><th>B: Fee</th><th>C: Minimum order</th><th>D: Free delivery from</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>25</td><td>60</td></tr><tr><td>2</td><td>8</td><td>40</td><td>90</td></tr><tr><td>3</td><td>12</td><td>60</td><td>120</td></tr></tbody></table>
+<p>The minimum order matters as much as the fee. A small order to a far zone is the one that loses money, and a minimum is easier to explain than a surcharge.</p>
+<p>A quick way to set the fee: take one typical delivery run, add up fuel and the time you spend driving, divide by the number of stops, and round up. If your runs usually have one stop, the fee must cover the whole trip.</p>
+<h2 id="step-4-the-quote-tab">Step 4: The quote tab</h2>
+<p>Add a tab named <code>Quote</code>. Fill it like this:</p>
+<ul><li>B1: the area the customer wrote</li><li>B2: the order total (food only)</li></ul>
+<p>Now the formulas:</p>
+<pre><code>B3 (zone):      =IFERROR(VLOOKUP(TRIM(B1), Areas!A:B, 2, FALSE), &quot;unknown&quot;)
+B4 (fee):       =IF(B3=&quot;unknown&quot;, &quot;&quot;, VLOOKUP(B3, Zones!A:D, 2, FALSE))
+B5 (minimum):   =IF(B3=&quot;unknown&quot;, &quot;&quot;, VLOOKUP(B3, Zones!A:D, 3, FALSE))
+B6 (free from): =IF(B3=&quot;unknown&quot;, &quot;&quot;, VLOOKUP(B3, Zones!A:D, 4, FALSE))
+B7 (final fee): =IF(B3=&quot;unknown&quot;, &quot;&quot;, IF(B2&gt;=B6, 0, B4))
+B8 (status):    =IF(B3=&quot;unknown&quot;, &quot;Ask for a pin location&quot;, IF(B2&lt;B5, &quot;Below minimum: need &quot; &amp; (B5-B2) &amp; &quot; more&quot;, &quot;OK&quot;))</code></pre>
+<p><code>VLOOKUP</code> with <code>FALSE</code> as the last argument means "exact match", and Google documents it on its <a href="https://support.google.com/docs/answer/3093318" rel="noopener">VLOOKUP help page</a>. <code>IFERROR</code> catches areas you have not listed yet, so the sheet says "unknown" instead of showing an error. Type an area in B1 and check each zone at the boundaries: an order exactly at the minimum, and exactly at the free-delivery amount.</p>
+<h2 id="step-5-a-reply-you-can-paste">Step 5: A reply you can paste</h2>
+<p>In B10 build the sentence so you only copy and send:</p>
+<pre><code>=IF(B3=&quot;unknown&quot;,
+  &quot;Thanks! Could you send a map pin or the nearest landmark so I can check delivery?&quot;,
+  IF(B2&lt;B5,
+    &quot;We deliver to &quot; &amp; B1 &amp; &quot;. The minimum order there is &quot; &amp; B5 &amp; &quot;. Add &quot; &amp; (B5-B2) &amp; &quot; more and we are set!&quot;,
+    &quot;We deliver to &quot; &amp; B1 &amp; &quot;. Delivery is &quot; &amp; IF(B7=0,&quot;free&quot;,&quot;&quot; &amp; B7) &amp; &quot;. Your total would be &quot; &amp; (B2+B7) &amp; &quot;. Shall I confirm?&quot;))</code></pre>
+<p>Copy the cell, paste into the chat, done. The wording is yours to change; keep it short and friendly.</p>
+<h2 id="step-6-let-the-order-form-fill-the-area-for-you">Step 6: Let the order form fill the area for you</h2>
+<p>If you already take orders through a Google Form, add a drop-down question "Your area" whose options are exactly the names in column A of <code>Areas</code>. Customers can then only pick a listed area, and the form response sheet can look up the zone with the same formula. Our guide on <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a> shows how to get a message the moment a new order arrives, and <a href="/blog/live-menu-google-sheet-restaurant-bakery/">a live menu in a Google Sheet</a> covers keeping prices current.</p>
+<p>In the responses sheet, add a column to the right of the form columns with an array formula so every new row gets its fee automatically (replace <code>D</code> with the column holding the area):</p>
+<pre><code>=ARRAYFORMULA(IF(D2:D=&quot;&quot;, &quot;&quot;, IFERROR(VLOOKUP(TRIM(D2:D), Areas!A:B, 2, FALSE), &quot;unknown&quot;)))</code></pre>
+<p>Put it in row 2 of a new column (leave row 1 for the header) and do not type into the cells it fills.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ol><li><strong>Pricing by distance on a map, quoting by neighbourhood.</strong> Customers do not know kilometres. Keep the table in area names.</li><li><strong>Free delivery for everyone "this week".</strong> Use the free-from amount instead; it raises the average order.</li><li><strong>No minimum for the far zone.</strong> This is where the losses hide.</li><li><strong>Never reviewing the numbers.</strong> Fuel and your time change. Look at the Zones tab once a month.</li><li><strong>Hidden unknown areas.</strong> Every "unknown" is a lost sale or a surprise. Add the area to the table each time one appears.</li></ol>
+<h2 id="when-a-sheet-is-not-enough">When a sheet is not enough</h2>
+<p>A sheet is perfect while you handle a few dozen orders a week by hand. When messages pile up, the next step is a Telegram or WhatsApp bot that asks for the area, looks it up in the same table and replies instantly. If you want to see how that works, the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram order bot sample on GitHub</a> is a good start, and I am happy to set up the sheet or the bot for your business.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
