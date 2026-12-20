@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a Telegram Alert When a Customer Leaves a Low Rating | Mojtaba Maniya</title>
+<meta name="description" content="A simple Google Form feedback card for your restaurant, salon or clinic that pings your Telegram the moment someone rates 1 or 2 stars. Free Apps Script included.">
+<meta name="keywords" content="customer feedback form low rating alert, google form telegram notification, restaurant feedback QR code, salon feedback form, apps script on form submit, handle bad reviews small business">
+<link rel="canonical" href="https://depo1405.github.io/blog/low-rating-feedback-alert-telegram-google-form/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Get a Telegram Alert When a Customer Leaves a Low Rating">
+<meta property="og:description" content="A simple Google Form feedback card for your restaurant, salon or clinic that pings your Telegram the moment someone rates 1 or 2 stars. Free Apps Script included.">
+<meta property="og:url" content="https://depo1405.github.io/blog/low-rating-feedback-alert-telegram-google-form/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-20">
+<meta property="article:modified_time" content="2026-12-20">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Get a Telegram Alert When a Customer Leaves a Low Rating","description":"A simple Google Form feedback card for your restaurant, salon or clinic that pings your Telegram the moment someone rates 1 or 2 stars. Free Apps Script included.","inLanguage":"en","datePublished":"2026-12-20","dateModified":"2026-12-20","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/low-rating-feedback-alert-telegram-google-form/"},"url":"https://depo1405.github.io/blog/low-rating-feedback-alert-telegram-google-form/","image":"https://depo1405.github.io/assets/og.png","keywords":"customer feedback form low rating alert, google form telegram notification, restaurant feedback QR code, salon feedback form, apps script on form submit, handle bad reviews small business","wordCount":1076,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Get a Telegram Alert When a Customer Leaves a Low Rating</h1>
+<p class="meta"><time datetime="2026-12-20">20 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>Most unhappy customers never complain to your face. They say "it was fine", leave, and tell their friends or write a public review that night. A short feedback form on a table card or receipt, plus an instant alert for low ratings, gives you one chance to fix things while the customer is still nearby or still willing to answer a message.</p>
+<p>This guide builds that in about 20 minutes with a Google Form, a Google Sheet and a Telegram bot. No paid tools. It suits restaurants, cafes, bakeries, salons, clinics and language schools.</p>
+<h2 id="what-you-will-build">What you will build</h2>
+<ol><li>A QR code on the receipt, table or counter opens a four-question form.</li><li>Every answer is saved in a Google Sheet.</li><li>If the rating is 1 or 2 (out of 5), you get a Telegram message with the comment and the customer's phone number, if they left one.</li><li>Ratings 3 to 5 are only saved, so you are not interrupted all day.</li></ol>
+<h2 id="step-1-make-the-form">Step 1: Make the form</h2>
+<p>Create a Google Form with exactly these questions. Fewer questions means more answers.</p>
+<ol><li><strong>How was your visit?</strong> Type: Linear scale, 1 to 5.</li><li><strong>What should we improve or repeat?</strong> Type: Paragraph, optional.</li><li><strong>Phone or WhatsApp, only if you want us to reply</strong> Type: Short answer, optional.</li><li><strong>Which branch or service?</strong> Type: Dropdown, optional. Skip it if you have one location.</li></ol>
+<p>Then open the Responses tab and click the green Sheets icon to link a spreadsheet. Note the column order: A is the timestamp, B the rating, C the comment, D the contact, E the branch.</p>
+<h2 id="step-2-create-the-telegram-bot">Step 2: Create the Telegram bot</h2>
+<ol><li>In Telegram open @BotFather, send <code>/newbot</code>, and follow the prompts. Save the token.</li><li>Open your new bot and send it "hi".</li><li>Visit <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code> and copy the number after <code>&quot;chat&quot;:{&quot;id&quot;:</code>.</li></ol>
+<p>If several people should receive alerts (owner and manager), create a Telegram group, add the bot, send a message in the group, and use the group's chat ID, which starts with a minus sign.</p>
+<h2 id="step-3-add-the-script">Step 3: Add the script</h2>
+<p>Open the linked sheet, choose Extensions, then Apps Script, and paste this:</p>
+<pre><code class="language-javascript">const LOW_RATING = 2; // alert when rating is this or lower
+
+function onFormSubmit(e) {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty(&#x27;BOT_TOKEN&#x27;);
+  const chatId = props.getProperty(&#x27;CHAT_ID&#x27;);
+
+  // e.values = [timestamp, rating, comment, contact, branch]
+  const v = e.values;
+  const rating = Number(v[1]);
+  if (!rating || rating &gt; LOW_RATING) return;
+
+  const lines = [
+    &#x27;\u26A0\uFE0F Low rating: &#x27; + rating + &#x27;/5&#x27;,
+    v[4] ? &#x27;Where: &#x27; + v[4] : &#x27;&#x27;,
+    v[2] ? &#x27;Comment: &#x27; + v[2] : &#x27;No comment left&#x27;,
+    v[3] ? &#x27;Contact: &#x27; + v[3] : &#x27;No contact left&#x27;
+  ].filter(Boolean);
+
+  const res = UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + token + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify({ chat_id: chatId, text: lines.join(&#x27;\n&#x27;) }),
+    muteHttpExceptions: true
+  });
+  if (res.getResponseCode() !== 200) {
+    console.error(&#x27;Telegram error: &#x27; + res.getContentText());
+  }
+}
+
+function setup() {
+  // Run once, then delete the token from this file
+  PropertiesService.getScriptProperties().setProperties({
+    BOT_TOKEN: &#x27;PASTE_TOKEN_HERE&#x27;,
+    CHAT_ID: &#x27;PASTE_CHAT_ID_HERE&#x27;
+  });
+}</code></pre>
+<p>Put your real token and chat ID inside <code>setup()</code>, run it once, then replace them with the placeholders again so the token is not left in the file. Anyone with the token can send messages as your bot.</p>
+<h2 id="step-4-add-the-trigger">Step 4: Add the trigger</h2>
+<p>In Apps Script click the clock icon (Triggers), then Add Trigger. Choose function <code>onFormSubmit</code>, event source "From spreadsheet", event type "On form submit". Save and accept the permission prompts.</p>
+<p>Submit a test answer with rating 1. A message should arrive within seconds. If nothing comes:</p>
+<ul><li>Check Executions in Apps Script for an error line.</li><li>If <code>e</code> is undefined, you ran the function by hand instead of submitting the form. Test by submitting the form.</li><li>If the rating arrives as text with other characters, make sure question 1 is a linear scale and stays in column B.</li><li>If Telegram returns 400 "chat not found", send your bot a message again and recopy the chat ID.</li></ul>
+<h2 id="step-5-put-the-qr-code-where-people-are">Step 5: Put the QR code where people are</h2>
+<p>In the form click Send, then the link tab, and copy the link. Any free QR generator works; paste the link and print the code on a small card. Good places: the bill folder, the mirror at a salon, the clinic reception desk, the last page of the menu. Add one sentence: "30 seconds, tell us how we did." Do not offer a discount for a good score, since that skews your results.</p>
+<h2 id="step-6-what-to-do-when-the-alert-arrives">Step 6: What to do when the alert arrives</h2>
+<p>The alert only helps if someone acts on it. A short routine:</p>
+<ul><li>Reply within the same day, and the same hour if you can.</li><li>Start with thanks and an apology that does not argue. Example: "Thank you for telling us. I am sorry the food was cold. May I send you a replacement or a discount for your next visit?"</li><li>Fix the cause, not just the customer. If three alerts mention waiting time, change the schedule, not the wording of your apology.</li><li>Mark the row in the sheet: add a column F "Handled" and write the date.</li></ul>
+<p>A weekly look at the sheet with a simple average formula, <code>=AVERAGE(B2:B)</code>, shows whether things are improving.</p>
+<h2 id="optional-upgrades">Optional upgrades</h2>
+<ul><li>Send positive ratings (5) a thank-you message with your Google Maps review link, by hand or by a second script. Never block or hide low ratings from public review sites; this setup is only to hear problems early.</li><li>Arabic or Turkish forms work the same way. Only the question text and your alert text change.</li><li>If your orders already go to a sheet, combine this with <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a> and the <a href="/blog/google-sheet-daily-orders-summary-telegram/">daily orders summary</a>.</li><li>For a full custom bot that talks to customers directly, see the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a>.</li></ul>
+<h2 id="limits-to-know">Limits to know</h2>
+<p>Apps Script has daily quotas, but a small business sending a few alerts a day is far below them. Telegram messages go to your chat only, so if you want replies to land in WhatsApp you still copy the number manually. And a tiny form tells you how people felt, not why; the comment field is where the value is, so keep it visible.</p>
+<p>If you would rather have this running without touching code, I can set it up for you, including the QR card text in your language.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
