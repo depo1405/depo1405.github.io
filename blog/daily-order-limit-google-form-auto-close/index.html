@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Order Limit: Make Your Google Form Close Itself When You Are Full | Mojtaba Maniya</title>
+<meta name="description" content="Stop overselling cakes, bread or catering slots. A free Apps Script that closes your Google Form at your daily limit, alerts you on Telegram and reopens it tomorrow.">
+<meta name="keywords" content="google form order limit per day, close google form automatically, bakery daily order cap, stop overselling home bakery, google form sold out message, apps script setAcceptingResponses">
+<link rel="canonical" href="https://depo1405.github.io/blog/daily-order-limit-google-form-auto-close/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Daily Order Limit: Make Your Google Form Close Itself When You Are Full">
+<meta property="og:description" content="Stop overselling cakes, bread or catering slots. A free Apps Script that closes your Google Form at your daily limit, alerts you on Telegram and reopens it tomorrow.">
+<meta property="og:url" content="https://depo1405.github.io/blog/daily-order-limit-google-form-auto-close/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Daily Order Limit: Make Your Google Form Close Itself When You Are Full","description":"Stop overselling cakes, bread or catering slots. A free Apps Script that closes your Google Form at your daily limit, alerts you on Telegram and reopens it tomorrow.","inLanguage":"en","datePublished":"2026-12-21","dateModified":"2026-12-21","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/daily-order-limit-google-form-auto-close/"},"url":"https://depo1405.github.io/blog/daily-order-limit-google-form-auto-close/","image":"https://depo1405.github.io/assets/og.png","keywords":"google form order limit per day, close google form automatically, bakery daily order cap, stop overselling home bakery, google form sold out message, apps script setAcceptingResponses","wordCount":1196,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Daily Order Limit: Make Your Google Form Close Itself When You Are Full</h1>
+<p class="meta"><time datetime="2026-12-21">21 December 2026</time> · 5 min read · Mojtaba Maniya</p>
+<p>You can bake 12 cakes on a Thursday. The form on your Instagram bio keeps taking orders, and by Wednesday night there are 17. Now you either work until 3 a.m. or send five apologies, and the apologies cost you more customers than the cakes would have earned.</p>
+<p>Google Forms has no "stop after N orders" setting for this. A published guide on order forms in Google Forms says the same: <a href="https://formester.com/blog/how-to-create-an-order-form-in-google-form/" rel="noopener">there is no built-in stock limit</a>, and the closest workaround is an Apps Script that reads the linked sheet and disables the form once a threshold is hit. That workaround is small. This post gives you a working version for a daily cap that reopens by itself.</p>
+<h2 id="what-you-will-build">What you will build</h2>
+<ul><li>Your order form is open each morning.</li><li>Every submission is counted in the linked Google Sheet.</li><li>When today's count reaches your cap, the form closes and shows a friendly "fully booked today" message.</li><li>You get a Telegram message saying the cap was reached.</li><li>At 00:05 the next day, the form reopens.</li></ul>
+<p>It works for cake pre-orders, catering slots, a limited lunch menu, or a clinic that sees a fixed number of walk-in requests per day.</p>
+<h2 id="step-1-decide-the-number-honestly">Step 1: Decide the number honestly</h2>
+<p>Count the bottleneck, not your hopes. For a bakery it is usually the oven or the decorator. For a caterer it is the number of trays you can pack and deliver. Write the number down: "12 orders per day". Keep a small buffer, because one order can contain several items. If your orders vary a lot in size, count items instead of orders (see the upgrade section below).</p>
+<h2 id="step-2-prepare-the-form-and-sheet">Step 2: Prepare the form and sheet</h2>
+<p>Create your Google Form as usual and link it to a Google Sheet (Responses tab, green Sheets icon). Column A of the responses sheet is always the timestamp, and that is the only column this script reads. Open the form, click the three dots, then Settings, and note the form's ID in the URL: it is the long text between <code>/d/</code> and <code>/edit</code>.</p>
+<p>In the form, open Settings and Responses, and write a closing message in "Message for closed form", for example: "We are fully booked for today. The form reopens at midnight. For urgent orders message us on WhatsApp."</p>
+<h2 id="step-3-the-script">Step 3: The script</h2>
+<p>In the linked sheet choose Extensions, then Apps Script. Paste this:</p>
+<pre><code class="language-javascript">const DAILY_CAP = 12;            // orders per day
+const SHEET_NAME = &#x27;Form responses 1&#x27;; // check the tab name at the bottom of your sheet
+
+function props_() { return PropertiesService.getScriptProperties(); }
+
+function countToday_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const last = sheet.getLastRow();
+  if (last &lt; 2) return 0;
+  const tz = Session.getScriptTimeZone();
+  const today = Utilities.formatDate(new Date(), tz, &#x27;yyyy-MM-dd&#x27;);
+  const stamps = sheet.getRange(2, 1, last - 1, 1).getValues();
+  let n = 0;
+  stamps.forEach(function (row) {
+    if (row[0] instanceof Date &amp;&amp;
+        Utilities.formatDate(row[0], tz, &#x27;yyyy-MM-dd&#x27;) === today) n++;
+  });
+  return n;
+}
+
+function onFormSubmit() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    if (countToday_() &gt;= DAILY_CAP) {
+      FormApp.openById(props_().getProperty(&#x27;FORM_ID&#x27;)).setAcceptingResponses(false);
+      notify_(&#x27;Daily limit of &#x27; + DAILY_CAP + &#x27; orders reached. Form closed until midnight.&#x27;);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function reopenForm() {
+  FormApp.openById(props_().getProperty(&#x27;FORM_ID&#x27;)).setAcceptingResponses(true);
+}
+
+function notify_(text) {
+  const token = props_().getProperty(&#x27;BOT_TOKEN&#x27;);
+  const chatId = props_().getProperty(&#x27;CHAT_ID&#x27;);
+  if (!token || !chatId) return;
+  UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + token + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    contentType: &#x27;application/json&#x27;,
+    payload: JSON.stringify({ chat_id: chatId, text: text }),
+    muteHttpExceptions: true
+  });
+}
+
+function setup() {
+  // Run once, then replace the values with placeholders again
+  props_().setProperties({
+    FORM_ID: &#x27;PASTE_FORM_ID_HERE&#x27;,
+    BOT_TOKEN: &#x27;PASTE_TOKEN_HERE&#x27;,
+    CHAT_ID: &#x27;PASTE_CHAT_ID_HERE&#x27;
+  });
+}</code></pre>
+<p>Put your real values inside <code>setup()</code>, run it once, then put the placeholders back so the token is not left in the file. If you do not use Telegram, leave <code>BOT_TOKEN</code> and <code>CHAT_ID</code> out; the script skips the alert. To get a token and chat ID, follow the bot steps in <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a>.</p>
+<p>The lock line matters on busy days. Without it, two customers submitting in the same second can both be counted before the form closes.</p>
+<h2 id="step-4-two-triggers">Step 4: Two triggers</h2>
+<p>In Apps Script click the clock icon (Triggers), then Add Trigger, twice:</p>
+<ol><li>Function <code>onFormSubmit</code>, event source "From spreadsheet", event type "On form submit".</li><li>Function <code>reopenForm</code>, event source "Time-driven", type "Day timer", between midnight and 1 a.m.</li></ol>
+<p>Accept the permission prompts. The first run asks for access to your forms, sheets and external requests; that is expected.</p>
+<h2 id="step-5-test-it-with-a-cap-of-2">Step 5: Test it with a cap of 2</h2>
+<p>Set <code>DAILY_CAP = 2</code>, submit the form twice yourself, and check three things: the form shows your closed message, Telegram sends the alert, and the sheet has two rows. Then run <code>reopenForm</code> by hand from the editor, confirm the form accepts answers again, delete the test rows, and set the real cap.</p>
+<p>If it does not work:</p>
+<ul><li>If you see "Cannot read properties of null", the <code>SHEET_NAME</code> does not match the tab name. Copy it exactly.</li><li>If the form never closes, open Executions in Apps Script. A missing trigger is the usual cause.</li><li>If the count is wrong around midnight, check the script's time zone under Project Settings. It should be your own.</li></ul>
+<h2 id="limits-you-should-know">Limits you should know</h2>
+<p>This version limits by the day the order was placed, not by the pickup date. If customers choose a pickup date in the form, you may want a cap per pickup date instead. That needs a different approach: put the dates in a dropdown, and remove a date from the dropdown when it fills up. The Apps Script can edit dropdown choices on the form, and that is a bigger script than this post. Keep one more point in mind: the form is closed for everyone, so if you take orders for several future days, a daily cap on placing orders may be the wrong rule.</p>
+<p>Also, a form that is closed gives customers no way to join a waiting list. A simple fix is to add a WhatsApp link to your closed message so people can ask for tomorrow's slot; the <a href="/blog/whatsapp-click-to-chat-link-small-business/">click-to-chat link guide</a> shows how to make one with a pre-filled message.</p>
+<h2 id="counting-items-instead-of-orders">Counting items instead of orders</h2>
+<p>If one order can be 1 cake or 6, add a number question for quantity (say, column C) and sum it instead of counting rows. In <code>countToday_</code>, read columns A and C together and add <code>Number(row[2])</code> for today's rows. Everything else stays the same.</p>
+<h2 id="where-this-stops-being-enough">Where this stops being enough</h2>
+<p>If you need payments, per-product stock, or changing caps by weekday, a plain form will fight you. At that point a small custom bot or a dedicated tool is the cleaner choice. An open-source example of a custom order bot is on GitHub: <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a>.</p>
+<p>If you would rather have a cap like this set up and tested for you, in your language and with your own closed message, I can do that as a small fixed job.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
