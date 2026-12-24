@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هشدار کمبود مواد اولیه قنادی و رستوران با Google Sheet و تلگرام (اسکریپت آماده) | Mojtaba Maniya</title>
+<meta name="description" content="هر صبح اگر آرد، شکر یا هر ماده‌ای از حد سفارش پایین‌تر رفته بود، یک پیام تلگرام بگیرید. شیت، فرمول بدون خطای ردیف خالی و اسکریپت Apps Script کپی‌کردنی.">
+<meta name="keywords" content="هشدار کمبود موجودی گوگل شیت, اطلاع رسانی تمام شدن مواد اولیه قنادی, انبارداری رستوران با گوگل شیت, Apps Script تلگرام, موجودی انبار کسب و کار کوچک">
+<link rel="canonical" href="https://depo1405.github.io/blog/low-stock-alert-google-sheet-telegram-fa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="هشدار کمبود مواد اولیه قنادی و رستوران با Google Sheet و تلگرام (اسکریپت آماده)">
+<meta property="og:description" content="هر صبح اگر آرد، شکر یا هر ماده‌ای از حد سفارش پایین‌تر رفته بود، یک پیام تلگرام بگیرید. شیت، فرمول بدون خطای ردیف خالی و اسکریپت Apps Script کپی‌کردنی.">
+<meta property="og:url" content="https://depo1405.github.io/blog/low-stock-alert-google-sheet-telegram-fa/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"هشدار کمبود مواد اولیه قنادی و رستوران با Google Sheet و تلگرام (اسکریپت آماده)","description":"هر صبح اگر آرد، شکر یا هر ماده‌ای از حد سفارش پایین‌تر رفته بود، یک پیام تلگرام بگیرید. شیت، فرمول بدون خطای ردیف خالی و اسکریپت Apps Script کپی‌کردنی.","inLanguage":"fa","datePublished":"2026-12-24","dateModified":"2026-12-24","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/low-stock-alert-google-sheet-telegram-fa/"},"url":"https://depo1405.github.io/blog/low-stock-alert-google-sheet-telegram-fa/","image":"https://depo1405.github.io/assets/og.png","keywords":"هشدار کمبود موجودی گوگل شیت, اطلاع رسانی تمام شدن مواد اولیه قنادی, انبارداری رستوران با گوگل شیت, Apps Script تلگرام, موجودی انبار کسب و کار کوچک","wordCount":909,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/fa/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/fa/#services">خدمات</a><a href="/fa/#how">روند کار</a><a href="/fa/#work">نمونه کار</a><a href="/blog/">وبلاگ</a><a href="/fa/#contact">تماس</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/fa/">خانه</a> / <a href="/blog/">وبلاگ</a></p>
+<h1>هشدار کمبود مواد اولیه قنادی و رستوران با Google Sheet و تلگرام (اسکریپت آماده)</h1>
+<p class="meta"><time datetime="2026-12-24">2026-12-24</time> · 4 دقیقه مطالعه · Mojtaba Maniya</p>
+<p>وسط پخت یا شلوغی ظهر می‌فهمید شکر یا روغن تمام شده است. مشکل معمولاً این نیست که موجودی را ثبت نکرده‌اید؛ مشکل این است که کسی صبح شیت را باز نمی‌کند تا ببیند چه چیزی ته کشیده. در این مطلب شیت را طوری می‌سازیم که خودش هر صبح بررسی کند و اگر ماده‌ای به «حد سفارش» رسیده بود، یک پیام تلگرام برایتان بفرستد. سرور لازم نیست و هزینه‌ای ندارد.</p>
+<h2 id="قدم-۱-ستون-های-شیت">قدم ۱: ستون‌های شیت</h2>
+<p>یک Google Sheet بسازید، برگه را <code>Stock</code> بنامید و در ردیف اول این عنوان‌ها را بگذارید:</p>
+<table><thead><tr><th>ستون</th><th>عنوان</th><th>توضیح</th></tr></thead><tbody><tr><td>A</td><td>Item</td><td>نام ماده (آرد، شکر، روغن، جعبه کیک)</td></tr><tr><td>B</td><td>OnHand</td><td>موجودی فعلی، فقط عدد</td></tr><tr><td>C</td><td>ReorderLevel</td><td>حدی که با رسیدن به آن باید سفارش بدهید</td></tr><tr><td>D</td><td>Supplier</td><td>تأمین‌کننده یا شماره تماس</td></tr><tr><td>E</td><td>Status</td><td>فرمول پر می‌کند</td></tr><tr><td>F</td><td>LastAlert</td><td>اسکریپت پر می‌کند، دست نزنید</td></tr></tbody></table>
+<p>مهم: در B و C فقط عدد بنویسید (<code>12</code>، نه «۱۲ کیلو»). واحد را در نام ماده بیاورید: «آرد (کیلو)». اگر کسی در خانه عدد، متن مثل «تمام شد» بنویسد، مقایسه خراب می‌شود. برای جلوگیری، ستون‌های B و C را انتخاب کنید و از Data &gt; Data validation قاعده «عدد بزرگ‌تر یا مساوی ۰» را با گزینه Reject input بگذارید.</p>
+<h2 id="قدم-۲-حد-سفارش-را-درست-انتخاب-کنید">قدم ۲: حد سفارش را درست انتخاب کنید</h2>
+<p>عدد گرد حدسی (۱۰ یا ۵۰) معمولاً دیر هشدار می‌دهد. فرمول ساده:</p>
+<p><code>حد سفارش = (مصرف روزانه × روزهای رسیدن سفارش از تأمین‌کننده) + کمی ذخیره اطمینان</code></p>
+<p>مثلاً اگر روزی ۲ کیلو شکر مصرف می‌شود و تأمین‌کننده ۳ روزه می‌رساند، ۶ کیلو مصرف در این مدت است؛ با ۲ کیلو ذخیره، حد سفارش ۸ می‌شود. این عددها مثال‌اند؛ مصرف واقعی خودتان را جایش بگذارید. این روش محاسبه در راهنمای <a href="https://pickrtech.com/low-stock-alerts-in-google-sheets/" rel="noopener">PickrTech</a> هم به همین شکل آمده است.</p>
+<h2 id="قدم-۳-فرمول-وضعیت-بدون-هشدار-الکی">قدم ۳: فرمول وضعیت (بدون هشدار الکی)</h2>
+<p>در E2 این فرمول را بنویسید و تا آخرین ردیف پایین بکشید:</p>
+<pre><code>=IF(OR(B2=&quot;&quot;, C2=&quot;&quot;), &quot;&quot;, IF(B2&lt;=C2, &quot;سفارش بده&quot;, &quot;OK&quot;))</code></pre>
+<p>شرط <code>OR(B2=&quot;&quot;, C2=&quot;&quot;)</code> مهم است. در مقایسه عددی، خانه خالی مثل صفر حساب می‌شود و صفر از هر حد سفارشی کمتر است؛ پس بدون این شرط همه ردیف‌های خالی هم «کمبود» نشان می‌دهند و بعد از یک هفته کسی به رنگ قرمز اعتماد نمی‌کند (این دام در <a href="https://pickrtech.com/low-stock-alerts-in-google-sheets/" rel="noopener">این راهنما</a> هم توضیح داده شده). برای رنگ قرمز: ستون B را انتخاب کنید، Format &gt; Conditional formatting &gt; Custom formula و بنویسید:</p>
+<pre><code>=AND($B2&lt;&gt;&quot;&quot;, $C2&lt;&gt;&quot;&quot;, $B2&lt;=$C2)</code></pre>
+<h2 id="قدم-۴-ربات-تلگرام-و-chat_id">قدم ۴: ربات تلگرام و chat_id</h2>
+<p>از <a href="https://t.me/botfather" rel="noopener">@BotFather</a> با <code>/newbot</code> یک ربات بسازید و توکن را نگه دارید. به ربات خودتان پیام Start بدهید، بعد در مرورگر این آدرس را (با توکن خودتان) باز کنید: <code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code>. عدد <code>chat.id</code> را بردارید. جزئیات بیشتر را در <a href="/blog/telegram-bot-order-alert-fa/">مطلب هشدار سفارش با تلگرام</a> نوشته‌ایم. توکن را برای کسی نفرستید و در سایت یا شیت عمومی نگذارید.</p>
+<h2 id="قدم-۵-اسکریپت">قدم ۵: اسکریپت</h2>
+<p>در شیت: Extensions &gt; Apps Script. کد زیر را جایگذاری کنید و <code>TOKEN</code> و <code>CHAT_ID</code> را عوض کنید:</p>
+<pre><code class="language-javascript">const TOKEN = &#x27;PUT_BOT_TOKEN_HERE&#x27;;
+const CHAT_ID = &#x27;PUT_CHAT_ID_HERE&#x27;;
+const SHEET = &#x27;Stock&#x27;;
+
+function checkStock() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(SHEET);
+  const rows = sh.getDataRange().getValues();
+  const low = [];
+
+  for (let i = 1; i &lt; rows.length; i++) {
+    const [item, onHand, level, supplier, , alerted] = rows[i];
+    if (!item || onHand === &#x27;&#x27; || level === &#x27;&#x27;) continue;
+    const cell = sh.getRange(i + 1, 6);
+
+    if (Number(onHand) &lt;= Number(level) &amp;&amp; !alerted) {
+      low.push(&#x27;• &#x27; + item + &#x27;: &#x27; + onHand + &#x27; (حد سفارش &#x27; + level + &#x27;)&#x27; +
+               (supplier ? &#x27; - &#x27; + supplier : &#x27;&#x27;));
+      cell.setValue(new Date());
+    } else if (Number(onHand) &gt; Number(level) &amp;&amp; alerted) {
+      cell.clearContent(); // بعد از پر شدن انبار، هشدار دوباره فعال می‌شود
+    }
+  }
+
+  if (low.length) {
+    const text = &#x27;کمبود موجودی:\n&#x27; + low.join(&#x27;\n&#x27;);
+    UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + TOKEN + &#x27;/sendMessage&#x27;, {
+      method: &#x27;post&#x27;,
+      payload: { chat_id: CHAT_ID, text: text },
+    });
+  }
+}</code></pre>
+<p>منطق ستون F این است: هر ماده فقط یک بار به ازای هر «افت» هشدار می‌گیرد و هر روز پیام تکراری نمی‌آید. وقتی موجودی را بالای حد سفارش بردید، ستون پاک می‌شود و دفعه بعد دوباره خبر می‌دهد.</p>
+<h2 id="قدم-۶-اجرای-خودکار-هر-صبح">قدم ۶: اجرای خودکار هر صبح</h2>
+<p>یک بار تابع <code>checkStock</code> را دستی اجرا کنید و دسترسی‌ها را تأیید کنید. بعد در منوی ساعت (Triggers) &gt; Add Trigger: تابع <code>checkStock</code>، نوع Time-driven، Day timer، مثلاً بین ۶ تا ۷ صبح. برای تست، موجودی یک ماده را زیر حد سفارش ببرید و تابع را دستی اجرا کنید؛ باید پیام بیاید. اگر نیامد، معمولاً توکن یا chat_id اشتباه است یا هنوز به ربات Start نزده‌اید.</p>
+<h2 id="محدودیت-ها">محدودیت‌ها</h2>
+<ul><li>این روش فقط وقتی کار می‌کند که کسی موجودی را به‌روز کند؛ عدد قدیمی، هشدار قدیمی می‌دهد. یک ستون «تاریخ آخرین شمارش» اضافه کنید و هفته‌ای یک بار ۱۰ دقیقه شمارش بگذارید.</li><li>مصرف را خودکار از فروش کم نمی‌کند. اگر سفارش‌ها از فرم یا ربات می‌آیند، می‌شود این را هم وصل کرد، اما شیت ساده برای یک شعبه و چند ده قلم کافی است.</li><li>اگر چند شعبه یا اسکن بارکد دارید، یک نرم‌افزار انبار مناسب‌تر است.</li></ul>
+<p>برای تنظیم سفارش‌ها در همین جریان، مطلب <a href="/blog/google-sheet-order-status-telegram-fa/">وضعیت سفارش از Google Sheet</a> و <a href="/blog/google-sheet-daily-orders-summary-telegram/">خلاصه روزانه سفارش‌ها</a> را ببینید. کد نمونه ربات سفارش هم در <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">گیت‌هاب</a> هست. اگر نمی‌خواهید خودتان تنظیم کنید، همین را می‌توانم برای شیت شما راه بیندازم.</p>
+<aside class="cta">
+<h2>می‌خواهید برای کسب‌وکار شما راه‌اندازی شود؟</h2>
+<p>یک دموی رایگان روی منو یا خدمات خودتان می‌سازم. ۵۰٪ بعد از تأیید دمو و ۵۰٪ هنگام تحویل، با USDT. رفع مشکلات سایت از ۵۰ دلار و اتوماسیون از ۱۵۰ دلار.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%AF%D9%85%D9%88%DB%8C%20%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86">درخواست دموی رایگان با ایمیل</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · توسعه‌دهنده فریلنس اتوماسیون</span>
+<span><a href="/blog/">وبلاگ</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
