@@ -153,3 +153,9 @@ A bot can show your menu and prices, collect the brief in order, add the confirm
 - [ ] Orders sheet that emails you tomorrow's cakes
 
 Do these six things this week and you will stop finding half-answered cake orders at the bottom of your chats.
+
+## Keep going
+
+- Make the order link in your bio: [WhatsApp click-to-chat link with a pre-filled message](/blog/whatsapp-click-to-chat-link-small-business/).
+- Stop overselling a busy day: [auto-close your form at a daily limit](/blog/daily-order-limit-google-form-auto-close/).
+- Catch double submissions: [flag duplicate orders by phone number](/blog/duplicate-orders-google-form-sheet-flag-telegram/).
