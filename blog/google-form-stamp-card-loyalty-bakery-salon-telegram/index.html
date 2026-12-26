@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Digital Stamp Card for Bakeries and Salons: Google Form + Telegram | Mojtaba Maniya</title>
+<meta name="description" content="Replace paper punch cards with a QR code, a Google Form and a short Apps Script that counts visits per phone number and tells you on Telegram when a reward is due.">
+<meta name="keywords" content="digital stamp card google form, loyalty card google sheet, bakery loyalty program free, salon loyalty card qr code, apps script count visits telegram">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-form-stamp-card-loyalty-bakery-salon-telegram/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Free Digital Stamp Card for Bakeries and Salons: Google Form + Telegram">
+<meta property="og:description" content="Replace paper punch cards with a QR code, a Google Form and a short Apps Script that counts visits per phone number and tells you on Telegram when a reward is due.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-form-stamp-card-loyalty-bakery-salon-telegram/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free Digital Stamp Card for Bakeries and Salons: Google Form + Telegram","description":"Replace paper punch cards with a QR code, a Google Form and a short Apps Script that counts visits per phone number and tells you on Telegram when a reward is due.","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-form-stamp-card-loyalty-bakery-salon-telegram/"},"url":"https://depo1405.github.io/blog/google-form-stamp-card-loyalty-bakery-salon-telegram/","image":"https://depo1405.github.io/assets/og.png","keywords":"digital stamp card google form, loyalty card google sheet, bakery loyalty program free, salon loyalty card qr code, apps script count visits telegram","wordCount":1162,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Free Digital Stamp Card for Bakeries and Salons: Google Form + Telegram</h1>
+<p class="meta"><time datetime="2026-12-26">26 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>Paper stamp cards get lost in wallets, and a friendly cashier can stamp one twice. A small bakery, café or salon does not need a loyalty app to fix this. A QR code, a Google Form and one short script are enough, and you keep the customer list yourself.</p>
+<p>This is the same idea described in <a href="https://quickqrc.com/knowledge/qr-code-loyalty-program" rel="noopener">QuickQRC's guide to QR loyalty programs</a>: each scan is one form response, and the sheet counts them. That guide also notes that Google Forms does not stop the same person submitting twice, so the checks below matter. Here is a version you can finish in an afternoon, with a Telegram message to you when a customer has earned the reward.</p>
+<h2 id="the-flow">The flow</h2>
+<ol><li>The customer pays. Your staff then show a card with the QR code (do not leave it on the counter, see the abuse section).</li><li>The customer scans, types their phone number and sends the form.</li><li>The script counts how many valid stamps that number has since the last reward.</li><li>When the count reaches your goal, you get a Telegram message and the row is marked <code>REWARD</code>.</li></ol>
+<h2 id="step-1-the-form">Step 1: the form</h2>
+<p>Create a Google Form called "Rewards Club" with these questions:</p>
+<ul><li>Phone number (short answer, required). Add the hint "Example: 0501234567".</li><li>Today's word (short answer, required). You change this word each morning and write it on a card behind the register.</li><li>A separate checkbox: "Send me offers on WhatsApp" (optional, unticked by default). Keep marketing permission separate from the stamp itself, and check the rules for your country before you message anyone.</li></ul>
+<p>Link the form to a Sheet. Add three columns at the end of the response tab: <code>Status</code>, <code>Stamps</code>, and <code>Note</code>. Create a second tab named <code>Settings</code> with these values in column B: B1 = today's word, B2 = stamps needed for a reward (for example 8), B3 = minimum hours between stamps (for example 4).</p>
+<p>Pick the goal number yourself. There is no benchmark that fits every shop; choose a number a regular customer reaches in a few weeks, then adjust after a month.</p>
+<h2 id="step-2-the-script">Step 2: the script</h2>
+<p>Open Extensions, then Apps Script, paste this, and save. Set your Telegram token and chat id in Project Settings, Script properties, as <code>BOT_TOKEN</code> and <code>CHAT_ID</code> (never paste them into the code). If you do not have a bot yet, create one with @BotFather and send it any message first.</p>
+<pre><code class="language-javascript">const HEADERS = { time: 0, phone: 1, word: 2, status: 4, stamps: 5, note: 6 }; // 0-based columns
+
+function normalize_(v) {
+  const d = String(v || &#x27;&#x27;).replace(/\D/g, &#x27;&#x27;).replace(/^0+/, &#x27;&#x27;);
+  return d.slice(-9); // compare the last 9 digits
+}
+
+function tg_(text) {
+  const p = PropertiesService.getScriptProperties();
+  UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + p.getProperty(&#x27;BOT_TOKEN&#x27;) + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    payload: { chat_id: p.getProperty(&#x27;CHAT_ID&#x27;), text: text },
+    muteHttpExceptions: true
+  });
+}
+
+function onFormSubmit(e) {
+  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  const settings = sheet.getParent().getSheetByName(&#x27;Settings&#x27;);
+  const todayWord = String(settings.getRange(&#x27;B1&#x27;).getValue()).trim().toLowerCase();
+  const goal = Number(settings.getRange(&#x27;B2&#x27;).getValue()) || 8;
+  const minHours = Number(settings.getRange(&#x27;B3&#x27;).getValue()) || 4;
+
+  const data = sheet.getDataRange().getValues();
+  const cur = data[row - 1];
+  const phone = normalize_(cur[HEADERS.phone]);
+  const when = new Date(cur[HEADERS.time]).getTime();
+
+  const setCell = (col, val) =&gt; sheet.getRange(row, col + 1).setValue(val);
+
+  if (String(cur[HEADERS.word]).trim().toLowerCase() !== todayWord) {
+    setCell(HEADERS.status, &#x27;REJECTED&#x27;);
+    setCell(HEADERS.note, &#x27;wrong daily word&#x27;);
+    return;
+  }
+
+  let stamps = 0;
+  let lastValid = 0;
+  for (let i = 1; i &lt; row - 1; i++) {
+    const r = data[i];
+    if (normalize_(r[HEADERS.phone]) !== phone) continue;
+    if (r[HEADERS.status] === &#x27;REWARD&#x27;) { stamps = 0; lastValid = 0; continue; } // new cycle
+    if (r[HEADERS.status] === &#x27;OK&#x27;) {
+      stamps++;
+      lastValid = new Date(r[HEADERS.time]).getTime();
+    }
+  }
+
+  if (lastValid &amp;&amp; when - lastValid &lt; minHours * 3600 * 1000) {
+    setCell(HEADERS.status, &#x27;REJECTED&#x27;);
+    setCell(HEADERS.note, &#x27;too soon after last stamp&#x27;);
+    return;
+  }
+
+  stamps++;
+  setCell(HEADERS.stamps, stamps);
+  if (stamps &gt;= goal) {
+    setCell(HEADERS.status, &#x27;REWARD&#x27;);
+    setCell(HEADERS.note, &#x27;give reward, cycle restarts&#x27;);
+    tg_(&#x27;Reward due: &#x27; + cur[HEADERS.phone] + &#x27; reached &#x27; + goal + &#x27; stamps (row &#x27; + row + &#x27;).&#x27;);
+  } else {
+    setCell(HEADERS.status, &#x27;OK&#x27;);
+  }
+}</code></pre>
+<p>Then open the clock icon (Triggers), add a trigger for <code>onFormSubmit</code>, event source "From spreadsheet", event type "On form submit". Approve the permissions once.</p>
+<p>If your form has the questions in a different order, change the numbers in <code>HEADERS</code>. Column A is the timestamp, B the phone, C the word, D the marketing checkbox, E <code>Status</code>, F <code>Stamps</code>, G <code>Note</code>.</p>
+<h2 id="step-3-print-the-qr-code">Step 3: print the QR code</h2>
+<p>Copy the form's public link (Send, then the link icon) and paste it into any free QR generator. Print it on a small card, not a poster.</p>
+<h2 id="stopping-fake-stamps">Stopping fake stamps</h2>
+<p>Anyone can photograph a QR code that sits on the counter and submit from home. The script above uses two cheap controls, both recommended in the QuickQRC guide linked earlier: a daily word that is only posted at the shop, and a minimum gap between stamps. Also keep the card with staff and show it only after payment. None of this is perfect, and a customer can still tell a friend the word, so glance at the <code>REJECTED</code> rows now and then.</p>
+<h2 id="check-it-before-you-print">Check it before you print</h2>
+<ul><li>Submit the form yourself five times with the right word and a short gap. Set <code>Settings!B3</code> to 0 for the test and put it back afterwards.</li><li>Submit once with a wrong word and confirm it says <code>REJECTED</code>.</li><li>Set the goal to 2 and confirm you receive the Telegram message, and that the next stamp starts again at 1.</li><li>Open the form on two phones, one Android and one iPhone, to be sure the QR code works on both.</li></ul>
+<h2 id="be-careful-with-phone-numbers">Be careful with phone numbers</h2>
+<p>A phone list is personal data. Ask for the minimum (just the number), say on the card what you will use it for, and only send offers to people who ticked the box. If you serve customers in the EU, UK or elsewhere with data protection rules, ask someone qualified what applies to you. This post is a setup guide, not legal advice.</p>
+<h2 id="where-this-stops-working">Where this stops working</h2>
+<p>A Google Form is fine for a few hundred regulars. If you want customers to see their stamp count on their own phone, or you run several branches, you need a small bot or a proper loyalty system. The same Sheet can feed it, so nothing you built here is wasted. My <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram order bot sample</a> shows how a bot can answer "how many stamps do I have?" from a sheet, and the earlier posts on <a href="/blog/duplicate-orders-google-form-sheet-flag-telegram/">duplicate orders</a> and <a href="/blog/low-rating-feedback-alert-telegram-google-form/">low-rating alerts</a> use the same Form, Sheet and Telegram pattern, so you can combine them.</p>
+<p>If you would rather have this built and tested for your shop, I can set it up and show you a working demo first; details are in the box below.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
