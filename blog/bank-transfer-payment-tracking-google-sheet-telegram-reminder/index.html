@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bank Transfer Orders: Track Who Has Actually Paid with a Google Sheet and Telegram Reminders | Mojtaba Maniya</title>
+<meta name="description" content="Customers say &quot;I already transferred&quot;. Here is a free Google Sheet and Apps Script setup that marks orders Pending or Paid and reminds you on Telegram about unpaid ones.">
+<meta name="keywords" content="track bank transfer payments google sheet, payment proof google form, unpaid orders reminder telegram, bakery pay by bank transfer, apps script unpaid orders alert">
+<link rel="canonical" href="https://depo1405.github.io/blog/bank-transfer-payment-tracking-google-sheet-telegram-reminder/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Bank Transfer Orders: Track Who Has Actually Paid with a Google Sheet and Telegram Reminders">
+<meta property="og:description" content="Customers say &quot;I already transferred&quot;. Here is a free Google Sheet and Apps Script setup that marks orders Pending or Paid and reminds you on Telegram about unpaid ones.">
+<meta property="og:url" content="https://depo1405.github.io/blog/bank-transfer-payment-tracking-google-sheet-telegram-reminder/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bank Transfer Orders: Track Who Has Actually Paid with a Google Sheet and Telegram Reminders","description":"Customers say \"I already transferred\". Here is a free Google Sheet and Apps Script setup that marks orders Pending or Paid and reminds you on Telegram about unpaid ones.","inLanguage":"en","datePublished":"2026-12-27","dateModified":"2026-12-27","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/bank-transfer-payment-tracking-google-sheet-telegram-reminder/"},"url":"https://depo1405.github.io/blog/bank-transfer-payment-tracking-google-sheet-telegram-reminder/","image":"https://depo1405.github.io/assets/og.png","keywords":"track bank transfer payments google sheet, payment proof google form, unpaid orders reminder telegram, bakery pay by bank transfer, apps script unpaid orders alert","wordCount":1214,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Bank Transfer Orders: Track Who Has Actually Paid with a Google Sheet and Telegram Reminders</h1>
+<p class="meta"><time datetime="2026-12-27">27 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>Many small bakeries, caterers and salons take payment by bank transfer, a payment link or a wallet app, not through a card checkout on a website. That works fine until you have forty orders in a sheet and cannot answer one question quickly: who has paid and who has only said they will?</p>
+<p>Google Forms has no payment feature of its own. Guides that explain the usual workaround, such as <a href="https://www.techiseasy.co.in/blog/how-to-add-payment-option-in-google-forms" rel="noopener">this one on adding UPI and bank payment to Google Forms</a>, say the same: people pay through their own banking app, then send proof, and you check it yourself. The missing part is the follow-up. This post adds it: a <code>Payment</code> column, a Telegram alert for each new order, and an hourly reminder for orders still unpaid.</p>
+<h2 id="the-idea-in-one-minute">The idea in one minute</h2>
+<ul><li>Every new form response gets <code>Payment = PENDING</code> automatically.</li><li>You get a Telegram message: name, phone, total, and the transfer reference the customer typed.</li><li>You compare the reference with your bank app, then change the cell to <code>PAID</code> from a dropdown.</li><li>Once an hour, the script checks for orders still <code>PENDING</code> after a set number of hours and sends you a single list.</li></ul>
+<p>Nothing here moves money or touches your bank. The customer's claim is only a claim until you see the transfer arrive in your own account, so the status stays yours to change.</p>
+<h2 id="step-1-shape-the-form">Step 1: shape the form</h2>
+<p>Add these questions to your order form, in this order near the end:</p>
+<ol><li>A line of text explaining how to pay: bank name, account holder, IBAN or account number, and the exact amount rule ("pay the total shown, then fill in the reference below").</li><li><code>Transfer reference</code> as a short-answer question. Ask for the last digits of the transaction ID or the time and date of the transfer.</li><li><code>Total</code> if you calculate it in the form or the sheet.</li></ol>
+<p>A word on file uploads: Google Forms has a file upload question, but when you add one it tells you that people must sign in to Google to answer. Many customers will not do that to order a cake. A typed reference, plus a WhatsApp screenshot only when you are unsure, loses far fewer orders.</p>
+<h2 id="step-2-prepare-the-sheet">Step 2: prepare the sheet</h2>
+<p>Open the linked response sheet and add two columns at the end named exactly <code>Payment</code> and <code>Reminded</code>. Select the whole <code>Payment</code> column below the header, choose Data, then Data validation, and add a dropdown with <code>PENDING</code>, <code>PAID</code>, <code>CANCELLED</code>. Add conditional formatting (Format, then Conditional formatting) so <code>PAID</code> is green and <code>PENDING</code> is orange. Now the sheet reads like a dashboard.</p>
+<p>The script expects these headers: <code>Name</code>, <code>Phone</code>, <code>Total</code>, <code>Transfer reference</code>. Rename the constants if your questions are worded differently.</p>
+<h2 id="step-3-the-script">Step 3: the script</h2>
+<p>Open Extensions, then Apps Script, paste this, and save.</p>
+<pre><code class="language-javascript">const H = {
+  name: &#x27;Name&#x27;,
+  phone: &#x27;Phone&#x27;,
+  total: &#x27;Total&#x27;,
+  ref: &#x27;Transfer reference&#x27;,
+  pay: &#x27;Payment&#x27;,
+  reminded: &#x27;Reminded&#x27;
+};
+const REMIND_AFTER_HOURS = 3;
+
+function col_(headers, title) {
+  const i = headers.indexOf(title);
+  if (i &lt; 0) throw new Error(&#x27;Missing column: &#x27; + title);
+  return i;
+}
+
+function onFormSubmit(e) {
+  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const values = sheet.getRange(row, 1, 1, headers.length).getValues()[0];
+
+  sheet.getRange(row, col_(headers, H.pay) + 1).setValue(&#x27;PENDING&#x27;);
+
+  const ref = values[col_(headers, H.ref)] || &#x27;no reference given&#x27;;
+  notify_(&#x27;New order, row &#x27; + row + &#x27;\n&#x27; +
+    values[col_(headers, H.name)] + &#x27; / &#x27; + values[col_(headers, H.phone)] + &#x27;\n&#x27; +
+    &#x27;Total: &#x27; + values[col_(headers, H.total)] + &#x27;\n&#x27; +
+    &#x27;Transfer ref: &#x27; + ref + &#x27;\nStatus: PENDING&#x27;);
+}
+
+function remindUnpaid() {
+  const sheet = SpreadsheetApp.getActive().getSheets()[0];
+  const data = sheet.getDataRange().getValues();
+  const headers = data[0];
+  const pay = col_(headers, H.pay);
+  const rem = col_(headers, H.reminded);
+  const now = Date.now();
+  const lines = [];
+
+  for (let r = 1; r &lt; data.length; r++) {
+    if (data[r][pay] !== &#x27;PENDING&#x27; || data[r][rem]) continue;
+    const ageHours = (now - new Date(data[r][0]).getTime()) / 3600000;
+    if (ageHours &lt; REMIND_AFTER_HOURS) continue;
+    lines.push(&#x27;Row &#x27; + (r + 1) + &#x27;: &#x27; + data[r][col_(headers, H.name)] +
+      &#x27; &#x27; + data[r][col_(headers, H.phone)] + &#x27; (&#x27; + data[r][col_(headers, H.total)] + &#x27;)&#x27;);
+    sheet.getRange(r + 1, rem + 1).setValue(&#x27;yes&#x27;);
+  }
+  if (lines.length) notify_(&#x27;Still unpaid:\n&#x27; + lines.join(&#x27;\n&#x27;));
+}
+
+function notify_(text) {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty(&#x27;BOT_TOKEN&#x27;);
+  const chat = p.getProperty(&#x27;CHAT_ID&#x27;);
+  if (!token || !chat) return;
+  UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + token + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    payload: { chat_id: chat, text: text },
+    muteHttpExceptions: true
+  });
+}
+
+function setup() {
+  const p = PropertiesService.getScriptProperties();
+  p.setProperty(&#x27;BOT_TOKEN&#x27;, &#x27;PASTE_TOKEN_HERE&#x27;);
+  p.setProperty(&#x27;CHAT_ID&#x27;, &#x27;PASTE_CHAT_ID_HERE&#x27;);
+  ScriptApp.newTrigger(&#x27;onFormSubmit&#x27;)
+    .forSpreadsheet(SpreadsheetApp.getActive())
+    .onFormSubmit()
+    .create();
+  ScriptApp.newTrigger(&#x27;remindUnpaid&#x27;).timeBased().everyHours(1).create();
+}</code></pre>
+<p>Paste your real bot token and chat ID into <code>setup()</code>, run it once and accept the permission screen, then change the placeholders back so the token is not sitting in the file. The token and chat ID steps are in <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a>.</p>
+<p>Each unpaid order is reminded once, because the script writes <code>yes</code> into <code>Reminded</code>. If you would rather be nagged again, clear that cell.</p>
+<h2 id="step-4-test-it">Step 4: test it</h2>
+<ol><li>Submit the form with a fake name and a fake reference. The row should show <code>PENDING</code> and Telegram should ping you within a few seconds.</li><li>Set <code>REMIND_AFTER_HOURS</code> to <code>0</code>, open Apps Script, run <code>remindUnpaid</code> by hand, and check the message lists your test row.</li><li>Change the cell to <code>PAID</code>, run it again, and confirm the row is no longer listed.</li><li>Put <code>REMIND_AFTER_HOURS</code> back to a real value and delete the test rows.</li></ol>
+<p>If nothing arrives, open Executions in the left menu of Apps Script. The usual causes are a header spelled differently from the constants, or <code>setup()</code> never having been run.</p>
+<h2 id="how-to-use-it-day-to-day">How to use it day to day</h2>
+<p>Open your bank app once or twice a day, match the transfers to the references in Telegram, and flip the rows to <code>PAID</code>. Anything still <code>PENDING</code> the next morning is one WhatsApp message away: a <a href="/blog/whatsapp-click-to-chat-link-small-business/">pre-filled click-to-chat link</a> with "Hi, we have not seen the transfer for your order yet" saves typing. If a day is nearly full, pair this with the <a href="/blog/daily-order-limit-google-form-auto-close/">daily order limit</a> so unpaid orders do not hold slots from paying customers.</p>
+<h2 id="limits-worth-knowing">Limits worth knowing</h2>
+<ul><li>The sheet cannot see your bank. Only you can confirm a payment, which is the safe way to do it.</li><li>Customers can type any reference they like. Use it as a hint to search your bank app, not as proof.</li><li>The reminder reads the first tab of the spreadsheet, so keep your form responses there.</li><li>Free Google accounts have daily Apps Script quotas. For a small shop with a few dozen orders a day this is not a concern.</li></ul>
+<p>If you want orders, payment status and reminders inside one chat instead of a form, the open-source sample at <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">github.com/depo1405/telegram-order-bot</a> shows how a bot can do it. And if you would rather not wire any of this yourself, the free demo is the easy way to see it running on your own form first.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
