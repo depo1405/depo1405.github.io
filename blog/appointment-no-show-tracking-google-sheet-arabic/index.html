@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تتبّع المواعيد الضائعة في الصالون أو العيادة: جدول Google Sheet يكشف العملاء المتكررين في الغياب | Mojtaba Maniya</title>
+<meta name="description" content="كيف تسجّل من لم يحضر موعده في Google Sheet، وتحصل على تنبيه تلقائي على تيليجرام عند الغياب الثاني، مع كود جاهز للنسخ وقالب رسالة واتساب مهذّبة.">
+<meta name="keywords" content="غياب العملاء عن المواعيد, تتبع عدم الحضور صالون, جدول مواعيد عيادة Google Sheet, تنبيه تيليجرام, رسالة واتساب تذكير موعد, تقليل الغياب عن الموعد">
+<link rel="canonical" href="https://depo1405.github.io/blog/appointment-no-show-tracking-google-sheet-arabic/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="تتبّع المواعيد الضائعة في الصالون أو العيادة: جدول Google Sheet يكشف العملاء المتكررين في الغياب">
+<meta property="og:description" content="كيف تسجّل من لم يحضر موعده في Google Sheet، وتحصل على تنبيه تلقائي على تيليجرام عند الغياب الثاني، مع كود جاهز للنسخ وقالب رسالة واتساب مهذّبة.">
+<meta property="og:url" content="https://depo1405.github.io/blog/appointment-no-show-tracking-google-sheet-arabic/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_AE">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"تتبّع المواعيد الضائعة في الصالون أو العيادة: جدول Google Sheet يكشف العملاء المتكررين في الغياب","description":"كيف تسجّل من لم يحضر موعده في Google Sheet، وتحصل على تنبيه تلقائي على تيليجرام عند الغياب الثاني، مع كود جاهز للنسخ وقالب رسالة واتساب مهذّبة.","inLanguage":"ar","datePublished":"2026-12-28","dateModified":"2026-12-28","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/appointment-no-show-tracking-google-sheet-arabic/"},"url":"https://depo1405.github.io/blog/appointment-no-show-tracking-google-sheet-arabic/","image":"https://depo1405.github.io/assets/og.png","keywords":"غياب العملاء عن المواعيد, تتبع عدم الحضور صالون, جدول مواعيد عيادة Google Sheet, تنبيه تيليجرام, رسالة واتساب تذكير موعد, تقليل الغياب عن الموعد","wordCount":814,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/ar/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/ar/#services">الخدمات</a><a href="/ar/#how">طريقة العمل</a><a href="/ar/#work">الأعمال</a><a href="/blog/">المدونة</a><a href="/ar/#contact">تواصل</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/ar/">الرئيسية</a> / <a href="/blog/">المدونة</a></p>
+<h1>تتبّع المواعيد الضائعة في الصالون أو العيادة: جدول Google Sheet يكشف العملاء المتكررين في الغياب</h1>
+<p class="meta"><time datetime="2026-12-28">2026-12-28</time> · 3 دقائق قراءة · Mojtaba Maniya</p>
+<p>الموعد الذي لا يحضر صاحبه يعني ساعة فارغة في الكرسي أو في غرفة الكشف، ولا أحد يعوّضها. معظم أصحاب الصالونات والعيادات الصغيرة يعرفون أسماء «المتغيّبين الدائمين» من الذاكرة فقط، وهذا يفشل عندما يعمل أكثر من شخص في الاستقبال. الحل البسيط ليس برنامجاً مكلفاً، بل جدول واحد يسجّل الحالة ويُنبّهك عندما يتكرر الغياب.</p>
+<p>في هذا المقال ستبني ثلاث قطع صغيرة: ورقة مواعيد بعمود حالة، ودالة تحسب عدد مرات الغياب لكل رقم هاتف، وسكربت يرسل لك تنبيهاً على تيليجرام عند الغياب الثاني. كل شيء مجاني ويعمل داخل Google Sheets.</p>
+<h2 id="الخطوة-1-ورقة-المواعيد">الخطوة 1: ورقة المواعيد</h2>
+<p>أنشئ ورقة باسم «Appointments» وضع في الصف الأول العناوين التالية بهذا الترتيب:</p>
+<ul><li>A: التاريخ</li><li>B: الوقت</li><li>C: اسم العميل</li><li>D: رقم الهاتف (بصيغة دولية واحدة ثابتة، مثل 9715xxxxxxx)</li><li>E: الخدمة</li><li>F: الحالة (حضر / لم يحضر / ألغى / قادم)</li><li>G: عدد مرات الغياب (يُحسب تلقائياً)</li><li>H: تم التنبيه (يكتبه السكربت)</li></ul>
+<p>القاعدة الأهم هي توحيد صيغة الهاتف. إذا كُتب الرقم مرة بصفر في البداية ومرة برمز الدولة، فلن يتعرّف الجدول على أنه الشخص نفسه. استخدم قائمة منسدلة للعمود F من القائمة: بيانات، ثم التحقق من صحة البيانات، ثم قائمة عناصر.</p>
+<h2 id="الخطوة-2-حساب-مرات-الغياب">الخطوة 2: حساب مرات الغياب</h2>
+<p>ضع في الخلية G2 هذه المعادلة واسحبها للأسفل:</p>
+<pre><code>=IF(D2=&quot;&quot;,&quot;&quot;,COUNTIFS($D:$D,D2,$F:$F,&quot;لم يحضر&quot;))</code></pre>
+<p>الآن كل صف يُظهر كم مرة غاب صاحب هذا الرقم في الماضي. لا تحتاج إلى جدول منفصل للعملاء في البداية. عندما يتجاوز النشاط بضع مئات الصفوف يمكنك الانتقال إلى ورقة عملاء مستقلة، لكن لا تعقّد الأمر قبل أن تحتاج.</p>
+<p>أضف تنسيقاً شرطياً: حدّد العمود G، ثم تنسيق، ثم تنسيق شرطي، ثم «أكبر من أو يساوي 2» ولوّنه بالأحمر. سيرى موظف الاستقبال فوراً أن هذا العميل غاب مرتين.</p>
+<h2 id="الخطوة-3-بوت-تيليجرام-للتنبيه">الخطوة 3: بوت تيليجرام للتنبيه</h2>
+<p>افتح تيليجرام وتحدث مع BotFather عبر الأمر /newbot لإنشاء بوت واحصل على التوكن. أرسل رسالة للبوت من حسابك، ثم افتح الرابط التالي في المتصفح بعد استبدال التوكن لمعرفة رقم المحادثة (chat id):</p>
+<pre><code>https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</code></pre>
+<p>ابحث عن الحقل chat ثم id. احتفظ بالتوكن ورقم المحادثة، ولا تضعهما في الجدول نفسه ولا تشاركهما مع أحد.</p>
+<h2 id="الخطوة-4-السكربت">الخطوة 4: السكربت</h2>
+<p>في الجدول افتح الإضافات، ثم Apps Script، والصق الكود:</p>
+<pre><code class="language-javascript">const SHEET_NAME = &#x27;Appointments&#x27;;
+const THRESHOLD = 2; // عدد الغيابات التي يُرسل عندها التنبيه
+
+function checkNoShows() {
+  const props = PropertiesService.getScriptProperties();
+  const token = props.getProperty(&#x27;BOT_TOKEN&#x27;);
+  const chatId = props.getProperty(&#x27;CHAT_ID&#x27;);
+  const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const rows = sheet.getDataRange().getValues();
+
+  for (let i = 1; i &lt; rows.length; i++) {
+    const [date, time, name, phone, service, status, count, alerted] = rows[i];
+    if (status !== &#x27;لم يحضر&#x27; || alerted) continue;
+    const total = rows.filter(r =&gt; String(r[3]) === String(phone) &amp;&amp; r[5] === &#x27;لم يحضر&#x27;).length;
+    if (total &gt;= THRESHOLD) {
+      const text = &#x27;تنبيه غياب\nالعميل: &#x27; + name + &#x27;\nالهاتف: &#x27; + phone +
+                   &#x27;\nعدد مرات الغياب: &#x27; + total + &#x27;\nآخر خدمة: &#x27; + service;
+      UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + token + &#x27;/sendMessage&#x27;, {
+        method: &#x27;post&#x27;,
+        payload: { chat_id: chatId, text: text }
+      });
+      sheet.getRange(i + 1, 8).setValue(new Date());
+    }
+  }
+}</code></pre>
+<p>ثم من إعدادات المشروع (الترس) أضف في «خصائص النص البرمجي» الخاصتين BOT_TOKEN وCHAT_ID. بهذه الطريقة لا يظهر التوكن داخل الكود.</p>
+<p>بعدها افتح «المشغّلات» (Triggers) وأضف مشغّلاً زمنياً يُشغّل checkNoShows كل ساعة. في أول تشغيل سيطلب Google إذناً بالوصول إلى الجدول وإلى الشبكة؛ وافق عليه.</p>
+<p>لاحظ أن عمود H يمنع تكرار التنبيه لنفس الصف، لذلك لن تصلك الرسالة نفسها كل ساعة.</p>
+<h2 id="الخطوة-5-ماذا-تفعل-عند-التنبيه؟">الخطوة 5: ماذا تفعل عند التنبيه؟</h2>
+<p>التنبيه وحده لا يحل المشكلة. القرار لك، لكن هذه ثلاثة خيارات معقولة وغير عدائية:</p>
+<ol><li>إرسال رسالة ودّية تطلب تأكيد الموعد القادم.</li><li>طلب تأكيد قبل الموعد بيوم للعملاء الذين غابوا مرتين فقط، وليس لجميع العملاء.</li><li>في الخدمات الطويلة أو المكلفة، طلب عربون صغير يُخصم من السعر.</li></ol>
+<p>قالب رسالة واتساب يمكنك نسخه وتعديله:</p>
+<pre><code>مرحباً [الاسم]، نفتقد وجودك في [اسم المكان]. لاحظنا أن موعدك الأخير لم يتم. هل تودّ تحديد موعد جديد؟ نرجو التأكيد قبل الموعد بيوم حتى نحجز لك الوقت المناسب. شكراً لتفهمك.</code></pre>
+<p>انتبه للنبرة: كثير من حالات الغياب سببها النسيان أو ظرف طارئ، لا سوء نية. الرسالة المهذبة تُبقي العميل، والرسالة الغاضبة تخسره.</p>
+<h2 id="ملاحظات-عملية">ملاحظات عملية</h2>
+<ul><li>اجعل تسجيل الحالة جزءاً من روتين الإغلاق اليومي: خمس دقائق في نهاية الدوام لتحديث عمود الحالة. الجدول لا يعمل إذا لم يُحدَّث.</li><li>لا تحتفظ ببيانات أكثر مما تحتاج. الاسم والهاتف والحالة تكفي، وتجنّب كتابة تفاصيل طبية في الجدول إذا كنت عيادة.</li><li>اجعل الجدول مشاركاً مع أشخاص محدّدين فقط، وراجع قائمة المشاركين كل شهر.</li><li>اختبر بسطرين وهميين قبل الاستخدام الفعلي: ضع الحالة «لم يحضر» لرقم تجريبي مرتين وتأكد أن التنبيه يصل.</li></ul>
+<p>إذا كنت تستخدم تذكيرات المواعيد أصلاً، فهذه القطعة تكملها. راجع مقالنا عن <a href="/blog/google-sheets-appointment-reminders-telegram/">تذكيرات المواعيد عبر Google Sheets وتيليجرام</a>، وعن <a href="/blog/cancellation-waitlist-google-form-sheet-whatsapp-next-in-line/">قائمة الانتظار عند الإلغاء</a> لملء الساعات التي تفرغ. وكود بوت الطلبات والحجز مفتوح المصدر هنا: <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot على GitHub</a>.</p>
+<p>وإذا فضّلت أن يُجهَّز لك كل هذا وجاهزاً للاستخدام، يمكن طلب دمو مجاني قصير قبل أي التزام.</p>
+<aside class="cta">
+<h2>تريد تطبيق ذلك في نشاطك؟</h2>
+<p>أبني عرضًا تجريبيًا مجانيًا على قائمتك أو خدماتك. تدفع 50٪ بعد الموافقة و50٪ عند التسليم بعملة USDT. إصلاح المواقع من 50 دولارًا والأتمتة من 150 دولارًا.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B1%D8%B6%20%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A">اطلب عرضًا مجانيًا بالبريد</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · مطوّر أتمتة مستقل</span>
+<span><a href="/blog/">المدونة</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
