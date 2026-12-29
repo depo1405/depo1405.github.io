@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Photos for Cake Orders: Skip Google Form Upload | Mojtaba Maniya</title>
+<meta name="description" content="Google Forms file upload makes customers sign in to Google. Collect cake and salon reference photos on WhatsApp instead, with a free Apps Script.">
+<meta name="keywords" content="google form file upload without sign in, collect photos from customers whatsapp, custom cake order reference photo, salon inspiration photo booking, apps script whatsapp link order id">
+<link rel="canonical" href="https://depo1405.github.io/blog/customer-reference-photos-google-form-whatsapp-no-sign-in/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Customer Photos for Cake Orders: Skip Google Form Upload">
+<meta property="og:description" content="Google Forms file upload makes customers sign in to Google. Collect cake and salon reference photos on WhatsApp instead, with a free Apps Script.">
+<meta property="og:url" content="https://depo1405.github.io/blog/customer-reference-photos-google-form-whatsapp-no-sign-in/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Customer Photos for Cake Orders: Skip Google Form Upload","description":"Google Forms file upload makes customers sign in to Google. Collect cake and salon reference photos on WhatsApp instead, with a free Apps Script.","inLanguage":"en","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/customer-reference-photos-google-form-whatsapp-no-sign-in/"},"url":"https://depo1405.github.io/blog/customer-reference-photos-google-form-whatsapp-no-sign-in/","image":"https://depo1405.github.io/assets/og.png","keywords":"google form file upload without sign in, collect photos from customers whatsapp, custom cake order reference photo, salon inspiration photo booking, apps script whatsapp link order id","wordCount":1203,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Customer Photos for Cake Orders: Skip Google Form Upload</h1>
+<p class="meta"><time datetime="2026-12-29">29 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>A customer wants a custom cake "like this one" and has a screenshot from Instagram. A client wants a hair colour "like this photo". The photo is the most useful part of the order, and it is the part small-business order forms handle worst.</p>
+<p>The obvious fix is to add a file upload question to your Google Form. Before you do, read the fine print, because it can quietly cost you orders.</p>
+<h2 id="the-catch-with-google-forms-file-upload">The catch with Google Forms file upload</h2>
+<p>Google's own help page for question types says it plainly: to answer a file upload question, responders need to sign in to a Google Account, and the uploaded files are stored in a new folder on your Google Drive. You can read it here: <a href="https://support.google.com/docs/answer/7322334" rel="noopener">Choose a type of question for your form</a>. It also notes the question type is unavailable if your administrator turns on Data Loss Prevention.</p>
+<p>For an internal team that is fine. For a bakery, a salon or a caterer whose customers arrive from an Instagram link on a phone, a sign-in screen in the middle of an order is a reason to leave. Some will not have a Google account at all, and one optional upload question still puts the sign-in wall in front of the whole form.</p>
+<p>Your customers already know how to send a photo: WhatsApp. So the better design is to let the form collect the order and let WhatsApp carry the picture, tied together by an order number.</p>
+<h2 id="the-idea">The idea</h2>
+<ol><li>The customer fills the normal form (no upload question, no sign-in).</li><li>The form's confirmation message tells them their order number and gives one tap to send the photo on WhatsApp, with the number already typed in the message.</li><li>Your sheet gets a row with the order number, so when the photo arrives you know exactly which order it belongs to.</li></ol>
+<p>No new tools, no cost, and the photo lands in the app you already check all day.</p>
+<h2 id="step-1-add-an-order-id-column">Step 1: add an Order ID column</h2>
+<p>In the response sheet, add two columns at the end: <code>Order ID</code> and <code>Photo link</code>. The script fills both.</p>
+<h2 id="step-2-the-script">Step 2: the script</h2>
+<p>Open Extensions, then Apps Script in the response sheet, paste this and save. Change <code>WA_NUMBER</code> to your WhatsApp number in international format, digits only, no plus sign.</p>
+<pre><code class="language-javascript">const WA_NUMBER = &#x27;971500000000&#x27;;      // your WhatsApp number, digits only
+const ID_HEADER = &#x27;Order ID&#x27;;
+const LINK_HEADER = &#x27;Photo link&#x27;;
+const NAME_HEADER = &#x27;Name&#x27;;
+const PREFIX = &#x27;A&#x27;;                    // order numbers look like A-0042
+
+function onFormSubmit(e) {
+  const sheet = e.range.getSheet();
+  const row = e.range.getRow();
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const idCol = headers.indexOf(ID_HEADER) + 1;
+  const linkCol = headers.indexOf(LINK_HEADER) + 1;
+  const nameCol = headers.indexOf(NAME_HEADER) + 1;
+  if (!idCol || !linkCol) return;
+
+  const id = PREFIX + &#x27;-&#x27; + String(row - 1).padStart(4, &#x27;0&#x27;);
+  const name = nameCol ? String(sheet.getRange(row, nameCol).getValue()) : &#x27;&#x27;;
+
+  const text = &#x27;Hi, this is &#x27; + name + &#x27;. Photo for order &#x27; + id + &#x27;:&#x27;;
+  const link = &#x27;https://wa.me/&#x27; + WA_NUMBER + &#x27;?text=&#x27; + encodeURIComponent(text);
+
+  sheet.getRange(row, idCol).setValue(id);
+  sheet.getRange(row, linkCol).setValue(link);
+
+  notify_(&#x27;New order &#x27; + id + &#x27; from &#x27; + name + &#x27;. Photo may follow on WhatsApp.&#x27;);
+}
+
+function notify_(text) {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty(&#x27;BOT_TOKEN&#x27;);
+  const chat = p.getProperty(&#x27;CHAT_ID&#x27;);
+  if (!token || !chat) return;
+  UrlFetchApp.fetch(&#x27;https://api.telegram.org/bot&#x27; + token + &#x27;/sendMessage&#x27;, {
+    method: &#x27;post&#x27;,
+    payload: { chat_id: chat, text: text },
+    muteHttpExceptions: true
+  });
+}
+
+function setup() {
+  const p = PropertiesService.getScriptProperties();
+  p.setProperty(&#x27;BOT_TOKEN&#x27;, &#x27;PASTE_TOKEN_HERE&#x27;);
+  p.setProperty(&#x27;CHAT_ID&#x27;, &#x27;PASTE_CHAT_ID_HERE&#x27;);
+  ScriptApp.newTrigger(&#x27;onFormSubmit&#x27;)
+    .forSpreadsheet(SpreadsheetApp.getActive())
+    .onFormSubmit()
+    .create();
+}</code></pre>
+<p>Run <code>setup()</code> once and approve the permissions, then replace the token placeholders again so the secret is not left in the file. Telegram is optional: without a token the script still fills the columns. To create a bot token and find your chat ID, follow the steps in <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a>.</p>
+<p>The order number is the row number minus one. That is simple and unique as long as nobody deletes rows. If you delete test rows, delete them before real orders start, or archive old rows instead of deleting them.</p>
+<h2 id="step-3-tell-the-customer-what-to-do-next">Step 3: tell the customer what to do next</h2>
+<p>Google Forms lets you edit the confirmation message under Settings, then Presentation. The confirmation text is the same for everyone and cannot contain the personal order number, so write it as an instruction, and send the personalised link yourself in one tap when you confirm the order:</p>
+<pre><code class="language-text">Thank you! We have your order.
+Have a reference photo? Just send it to us on WhatsApp at +971 50 000 0000
+and mention your name and delivery date. We will reply to confirm.</code></pre>
+<p>Then, when you confirm the order, open the <code>Photo link</code> cell, copy it and paste it into your reply: "Please send your reference photo here". The customer taps once, WhatsApp opens with "Hi, this is Sara. Photo for order A-0042:" already typed, and they only attach the picture. If you want to understand how these links work, see <a href="/blog/whatsapp-click-to-chat-link-small-business/">WhatsApp click-to-chat links for small businesses</a>.</p>
+<p>Why not email the link automatically? You can, if your form collects an email address, using <code>MailApp.sendEmail</code> in the same function. Many customers of small food and beauty businesses do not check email, so a WhatsApp reply from you is the more reliable channel.</p>
+<h2 id="step-4-test-it">Step 4: test it</h2>
+<p>Submit the form with your own name. Check that the sheet row gets an <code>Order ID</code> like <code>A-0001</code> and a link, tap the link on your phone and confirm WhatsApp opens with the text. If the columns stay empty, open Apps Script, choose Executions and read the error. The usual causes are a header not spelled exactly like the constants at the top, or <code>setup()</code> never run so the trigger does not exist.</p>
+<h2 id="keep-the-photos-organised">Keep the photos organised</h2>
+<p>Photos that arrive in a chat get buried within a day. Three habits that cost nothing:</p>
+<ul><li>When a photo arrives, reply "Received for A-0042" so the thread shows which order it is.</li><li>For cakes, add a column <code>Photo received?</code> and a checkbox. Filter for unticked rows on the day before delivery.</li><li>Save the photo to a Drive folder named by order number only if you need it for a repeat order. Otherwise the chat is enough.</li></ul>
+<h2 id="when-a-real-upload-is-the-right-choice">When a real upload is the right choice</h2>
+<p>Google's file upload is still good when the people uploading already have Google accounts and you want files in Drive automatically: staff submitting receipts, a school collecting documents from parents who use Gmail. The rule of thumb: if the person filling the form is a stranger arriving from social media, avoid anything that asks them to log in.</p>
+<p>If you would rather skip forms entirely, the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram ordering bot sample</a> takes the order and the photo in the same chat, and the <a href="/blog/duplicate-orders-google-form-sheet-flag-telegram/">duplicate order check</a> works well alongside this script.</p>
+<p>Want this wired to your own form and sheet? The free demo covers exactly this setup, and you only pay after you approve it.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
