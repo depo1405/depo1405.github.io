@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رزرو میز رستوران با Google Form: پر شدن ظرفیت هر ساعت به‌صورت خودکار (اسکریپت آماده) | Mojtaba Maniya</title>
+<meta name="description" content="فرم رزرو میز که ظرفیت هر ساعت را می‌شمارد، تعداد صندلی خالی را کنار گزینه نشان می‌دهد و ساعت پر را خودش از فرم حذف می‌کند. اسکریپت Apps Script کپی‌کردنی.">
+<meta name="keywords" content="رزرو میز رستوران با گوگل فرم, ظرفیت ساعت رزرو گوگل فرم, جلوگیری از رزرو بیش از ظرفیت, Apps Script رزرو, فرم رزرو کافه و رستوران">
+<link rel="canonical" href="https://depo1405.github.io/blog/restaurant-table-reservation-google-form-slot-capacity-fa/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="رزرو میز رستوران با Google Form: پر شدن ظرفیت هر ساعت به‌صورت خودکار (اسکریپت آماده)">
+<meta property="og:description" content="فرم رزرو میز که ظرفیت هر ساعت را می‌شمارد، تعداد صندلی خالی را کنار گزینه نشان می‌دهد و ساعت پر را خودش از فرم حذف می‌کند. اسکریپت Apps Script کپی‌کردنی.">
+<meta property="og:url" content="https://depo1405.github.io/blog/restaurant-table-reservation-google-form-slot-capacity-fa/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"رزرو میز رستوران با Google Form: پر شدن ظرفیت هر ساعت به‌صورت خودکار (اسکریپت آماده)","description":"فرم رزرو میز که ظرفیت هر ساعت را می‌شمارد، تعداد صندلی خالی را کنار گزینه نشان می‌دهد و ساعت پر را خودش از فرم حذف می‌کند. اسکریپت Apps Script کپی‌کردنی.","inLanguage":"fa","datePublished":"2026-12-30","dateModified":"2026-12-30","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/restaurant-table-reservation-google-form-slot-capacity-fa/"},"url":"https://depo1405.github.io/blog/restaurant-table-reservation-google-form-slot-capacity-fa/","image":"https://depo1405.github.io/assets/og.png","keywords":"رزرو میز رستوران با گوگل فرم, ظرفیت ساعت رزرو گوگل فرم, جلوگیری از رزرو بیش از ظرفیت, Apps Script رزرو, فرم رزرو کافه و رستوران","wordCount":903,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/fa/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/fa/#services">خدمات</a><a href="/fa/#how">روند کار</a><a href="/fa/#work">نمونه کار</a><a href="/blog/">وبلاگ</a><a href="/fa/#contact">تماس</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/fa/">خانه</a> / <a href="/blog/">وبلاگ</a></p>
+<h1>رزرو میز رستوران با Google Form: پر شدن ظرفیت هر ساعت به‌صورت خودکار (اسکریپت آماده)</h1>
+<p class="meta"><time datetime="2026-12-30">2026-12-30</time> · 3 دقیقه مطالعه · Mojtaba Maniya</p>
+<p>رستوران کوچکی دارید که جمعه‌شب‌ها بیست صندلی دارد. فرم رزرو را در اینستاگرام گذاشته‌اید و ساعت ۲۰ سی نفر ثبت‌نام کرده‌اند. حالا باید به ده نفر زنگ بزنید و عذرخواهی کنید. مشکل از Google Form است: گزینه‌ها را می‌شود نوشت، ولی خود فرم نمی‌داند هر ساعت چند صندلی دارد. در این مطلب با یک اسکریپت کوتاه این را درست می‌کنیم: کنار هر ساعت تعداد صندلی خالی نوشته می‌شود و ساعتی که پر شد از فرم برداشته می‌شود. هزینه‌ای ندارد و سرور نمی‌خواهد.</p>
+<p>یک نکته صادقانه: این روش برای رستوران‌های کوچک عالی است، ولی اگر دو نفر در یک ثانیه فرم را بفرستند، ممکن است هر دو جا بگیرند. برای همین در آخر یک پیام تأیید دستی هم پیشنهاد می‌دهیم.</p>
+<h2 id="قدم-۱-فرم-را-بسازید">قدم ۱: فرم را بسازید</h2>
+<p>یک Google Form بسازید با این سؤال‌ها، دقیقاً با همین عنوان‌ها (اسکریپت با عنوان کار می‌کند):</p>
+<ul><li><code>Name</code> (پاسخ کوتاه)</li><li><code>Phone</code> (پاسخ کوتاه)</li><li><code>Party size</code> (کشویی یا چندگزینه‌ای: ۱ تا ۸)</li><li><code>Slot</code> (چندگزینه‌ای، اجباری)</li></ul>
+<p>برای <code>Slot</code> فعلاً ساعت‌ها را بنویسید، مثلاً <code>Fri 19:00</code>، <code>Fri 20:30</code>، <code>Sat 19:00</code>. فرم را به یک Google Sheet وصل کنید (برگه Responses → Link to Sheets).</p>
+<h2 id="قدم-۲-ظرفیت-هر-ساعت">قدم ۲: ظرفیت هر ساعت</h2>
+<p>در همان Sheet از منوی Extensions گزینه Apps Script را باز کنید. ظرفیت هر ساعت را در بالای کد می‌نویسید، نه در شیت، تا کسی اشتباهاً پاکش نکند. نام ساعت‌ها باید با گزینه‌های فرم یکی باشد.</p>
+<h2 id="قدم-۳-اسکریپت">قدم ۳: اسکریپت</h2>
+<p>کل محتوای <code>Code.gs</code> را با این کد عوض کنید. <code>FORM_ID</code> را از آدرس ویرایش فرم بردارید (بخش بین <code>/d/</code> و <code>/edit</code>).</p>
+<pre><code class="language-javascript">const FORM_ID = &#x27;PASTE_FORM_ID_HERE&#x27;;
+const SHEET_NAME = &#x27;Form Responses 1&#x27;;
+
+// ظرفیت هر ساعت (تعداد صندلی)
+const CAPACITY = {
+  &#x27;Fri 19:00&#x27;: 20,
+  &#x27;Fri 20:30&#x27;: 20,
+  &#x27;Sat 19:00&#x27;: 24,
+};
+
+function updateSlots() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(SHEET_NAME);
+  const rows = sheet.getDataRange().getValues();
+  const head = rows.shift();
+  const iSlot = head.indexOf(&#x27;Slot&#x27;);
+  const iSize = head.indexOf(&#x27;Party size&#x27;);
+  if (iSlot &lt; 0 || iSize &lt; 0) throw new Error(&#x27;Column Slot or Party size not found&#x27;);
+
+  // صندلی‌های رزروشده در هر ساعت
+  const used = {};
+  rows.forEach(r =&gt; {
+    const slot = String(r[iSlot]).split(&#x27; (&#x27;)[0].trim();
+    const n = Number(r[iSize]) || 0;
+    used[slot] = (used[slot] || 0) + n;
+  });
+
+  const form = FormApp.openById(FORM_ID);
+  const item = form.getItems(FormApp.ItemType.MULTIPLE_CHOICE)
+    .map(i =&gt; i.asMultipleChoiceItem())
+    .find(i =&gt; i.getTitle() === &#x27;Slot&#x27;);
+  if (!item) throw new Error(&#x27;Question &quot;Slot&quot; not found&#x27;);
+
+  const choices = [];
+  Object.keys(CAPACITY).forEach(slot =&gt; {
+    const left = CAPACITY[slot] - (used[slot] || 0);
+    if (left &gt; 0) choices.push(item.createChoice(slot + &#x27; (&#x27; + left + &#x27; seats left)&#x27;));
+  });
+
+  if (choices.length === 0) {
+    form.setAcceptingResponses(false);
+    form.setCustomClosedFormMessage(&#x27;All slots are full. Please message us for the next available time.&#x27;);
+    return;
+  }
+  form.setAcceptingResponses(true);
+  item.setChoices(choices);
+}</code></pre>
+<p>حالا از منوی Triggers (آیکن ساعت) یک تریگر بسازید: تابع <code>updateSlots</code>، منبع From spreadsheet، رویداد On form submit. یک بار هم تابع را دستی Run کنید و دسترسی‌ها را تأیید کنید. بعد از اولین اجرا، کنار هر ساعت «(20 seats left)» می‌بینید و هر رزرو که ثبت شود عدد کم می‌شود.</p>
+<h2 id="چرا-این-روش-کار-می-کند">چرا این روش کار می‌کند</h2>
+<p>اسکریپت هر بار کل شیت را می‌خواند و تعداد نفرات هر ساعت را جمع می‌زند، به‌جای اینکه یک عدد جداگانه نگه دارد. پس اگر ردیفی را دستی پاک کنید (لغو رزرو)، دفعه بعد صندلی آن خودکار برمی‌گردد. اگر نام ساعت در شیت با اسکریپت بخواند، حتی با پسوند «(… seats left)» هم درست شمرده می‌شود، چون با <code>split(&#x27; (&#x27;)</code> پسوند را جدا می‌کنیم.</p>
+<h2 id="خطاهای-رایج">خطاهای رایج</h2>
+<ul><li><strong>عنوان سؤال را عوض کردید:</strong> اسکریپت خطای <code>Question &quot;Slot&quot; not found</code> می‌دهد. عنوان را به حالت اول برگردانید.</li><li><strong>اسم برگه فارسی شده:</strong> اگر زبان حساب گوگل فارسی است، اسم برگه پاسخ‌ها ممکن است «پاسخ‌های فرم ۱» باشد. <code>SHEET_NAME</code> را مطابق آن بنویسید.</li><li><strong>مشتری یک ساعت پر را از قبل باز کرده بود:</strong> گزینه‌ها فقط وقتی تازه می‌شوند که صفحه دوباره باز شود. در سناریوی نادر، بعد از ثبت، خودتان بررسی کنید که ظرفیت منفی نشده باشد.</li><li><strong>نفرات بیشتر از صندلی خالی:</strong> فرم نمی‌داند کسی ۸ نفره روی ساعتی با ۳ صندلی خالی ثبت می‌کند. ساده‌ترین راه: در توضیح سؤال بنویسید «اگر گروه شما از صندلی‌های خالی بیشتر است، پیام بدهید». یا ستونی در شیت بگذارید که اگر <code>Party size</code> از باقی‌مانده بیشتر بود قرمز شود.</li></ul>
+<h2 id="قدم-۴-پیام-تأیید">قدم ۴: پیام تأیید</h2>
+<p>برای اینکه مشتری مطمئن باشد، بعد از ثبت یک پیام کوتاه از واتس‌اپ یا تلگرام بفرستید. قالب پیشنهادی:</p>
+<pre><code>سلام {Name}، رزرو شما برای {Slot} ({Party size} نفر) ثبت شد.
+اگر برنامه‌تان عوض شد لطفاً تا ۳ ساعت قبل خبر بدهید.</code></pre>
+<p>اگر می‌خواهید این پیام و اعلان رزرو جدید خودکار برای شما در تلگرام بیاید، نمونه‌اش در <a href="/blog/google-form-orders-telegram-alert/">مطلب هشدار سفارش با Google Form و تلگرام</a> هست. برای بستن فرم بعد از رسیدن به سقف کل روز، به <a href="/blog/daily-order-limit-google-form-auto-close/">مطلب محدودیت سفارش روزانه</a> نگاه کنید. نمونه ربات تلگرام متن‌باز رزرو و سفارش هم در <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">GitHub</a> هست.</p>
+<h2 id="جمع-بندی">جمع‌بندی</h2>
+<p>با یک فرم، یک شیت و حدود ۴۰ خط کد، رزرو بیش از ظرفیت را تقریباً حذف می‌کنید و دیگر لازم نیست شب جمعه به مشتری‌ها زنگ بزنید. اگر نصب اسکریپت یا تنظیم تریگر برایتان سخت بود، می‌توانم برایتان راه‌اندازی کنم؛ جزئیاتش در کادر پایین همین صفحه آمده است.</p>
+<aside class="cta">
+<h2>می‌خواهید برای کسب‌وکار شما راه‌اندازی شود؟</h2>
+<p>یک دموی رایگان روی منو یا خدمات خودتان می‌سازم. ۵۰٪ بعد از تأیید دمو و ۵۰٪ هنگام تحویل، با USDT. رفع مشکلات سایت از ۵۰ دلار و اتوماسیون از ۱۵۰ دلار.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%AF%D9%85%D9%88%DB%8C%20%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86">درخواست دموی رایگان با ایمیل</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · توسعه‌دهنده فریلنس اتوماسیون</span>
+<span><a href="/blog/">وبلاگ</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
