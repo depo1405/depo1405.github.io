@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Back Up Your Orders Google Sheet Every Night (Free Script) | Mojtaba Maniya</title>
+<meta name="description" content="Your bakery or salon runs on one Google Sheet. Here is a free Apps Script that saves a dated copy to Drive every night and trashes old ones.">
+<meta name="keywords" content="backup google sheet automatically, apps script makeCopy daily backup, protect orders spreadsheet small business, restore deleted google sheet rows, bakery salon booking sheet backup">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-sheet-nightly-backup-orders-bookings/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Back Up Your Orders Google Sheet Every Night (Free Script)">
+<meta property="og:description" content="Your bakery or salon runs on one Google Sheet. Here is a free Apps Script that saves a dated copy to Drive every night and trashes old ones.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-sheet-nightly-backup-orders-bookings/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Back Up Your Orders Google Sheet Every Night (Free Script)","description":"Your bakery or salon runs on one Google Sheet. Here is a free Apps Script that saves a dated copy to Drive every night and trashes old ones.","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-sheet-nightly-backup-orders-bookings/"},"url":"https://depo1405.github.io/blog/google-sheet-nightly-backup-orders-bookings/","image":"https://depo1405.github.io/assets/og.png","keywords":"backup google sheet automatically, apps script makeCopy daily backup, protect orders spreadsheet small business, restore deleted google sheet rows, bakery salon booking sheet backup","wordCount":1050,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Back Up Your Orders Google Sheet Every Night (Free Script)</h1>
+<p class="meta"><time datetime="2026-12-31">31 December 2026</time> · 4 min read · Mojtaba Maniya</p>
+<p>If you take orders or bookings through a Google Form, the sheet behind it is your business. Every customer name, pickup date, deposit and appointment lives in one file. One careless paste over the wrong column, one deleted tab, one staff member who sorts only half the rows, and tomorrow's orders are scrambled. Nobody notices until a customer arrives for a cake that was never written down.</p>
+<p>The good news: a dated copy of that sheet, saved automatically every night, takes about ten minutes to set up and costs nothing. Year-end is a good moment to do it, because it is the busiest season for most food and beauty businesses.</p>
+<h2 id="why-version-history-is-not-enough">Why version history is not enough</h2>
+<p>Google Sheets has version history, and it is useful for undoing a recent mistake. But it lives inside the same file. If the file itself is deleted, or if the mistake is spotted three weeks later among hundreds of edits, digging through history is slow. A separate dated copy is a plain file you can open, compare and copy rows from.</p>
+<h2 id="what-the-script-does">What the script does</h2>
+<ul><li>Copies your spreadsheet into a Drive folder called "Sheet backups".</li><li>Names each copy with the sheet name and the date, so they sort in order.</li><li>Keeps the newest 30 copies and moves older ones to the Drive trash.</li><li>Runs by itself once a night.</li></ul>
+<p>It uses <code>makeCopy(name, destination)</code>, which Google documents on its <a href="https://developers.google.com/apps-script/reference/drive/file" rel="noopener">Apps Script File reference</a>, together with <code>setTrashed(true)</code> for cleaning up. That page also notes that only the owner of a file may trash it, which matters for the cleanup step: run the script from the account that owns the backup folder.</p>
+<h2 id="step-1-create-the-folder">Step 1: Create the folder</h2>
+<p>In Google Drive, create a folder named <code>Sheet backups</code>. Keep it private. A backup of customer phone numbers should not be shared by link.</p>
+<h2 id="step-2-paste-the-script">Step 2: Paste the script</h2>
+<p>Open your orders sheet, go to <strong>Extensions → Apps Script</strong>, delete the sample code and paste this:</p>
+<pre><code class="language-javascript">const BACKUP_FOLDER_NAME = &#x27;Sheet backups&#x27;;
+const KEEP_COPIES = 30;
+
+function backupThisSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const file = DriveApp.getFileById(ss.getId());
+  const folder = getOrCreateFolder_(BACKUP_FOLDER_NAME);
+
+  const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), &#x27;yyyy-MM-dd&#x27;);
+  const prefix = file.getName() + &#x27; - backup &#x27;;
+  const copyName = prefix + stamp;
+
+  // Do not make two copies on the same day if you run it by hand twice.
+  const existing = folder.getFilesByName(copyName);
+  if (!existing.hasNext()) {
+    file.makeCopy(copyName, folder);
+  }
+
+  trimOldCopies_(folder, prefix);
+}
+
+function trimOldCopies_(folder, prefix) {
+  const copies = [];
+  const files = folder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.getName().indexOf(prefix) === 0) copies.push(f);
+  }
+  // Names end with yyyy-MM-dd, so sorting by name sorts by date.
+  copies.sort((a, b) =&gt; (a.getName() &lt; b.getName() ? 1 : -1));
+  copies.slice(KEEP_COPIES).forEach(f =&gt; f.setTrashed(true));
+}
+
+function getOrCreateFolder_(name) {
+  const folders = DriveApp.getFoldersByName(name);
+  return folders.hasNext() ? folders.next() : DriveApp.createFolder(name);
+}
+
+function setupNightlyBackup() {
+  const already = ScriptApp.getProjectTriggers()
+    .some(t =&gt; t.getHandlerFunction() === &#x27;backupThisSheet&#x27;);
+  if (!already) {
+    ScriptApp.newTrigger(&#x27;backupThisSheet&#x27;)
+      .timeBased()
+      .everyDays(1)
+      .atHour(3)
+      .create();
+  }
+  backupThisSheet(); // first backup right now
+}</code></pre>
+<p>Only copies whose name starts with your sheet's name and "- backup " are ever touched, so other files in the folder are safe.</p>
+<h2 id="step-3-run-it-once">Step 3: Run it once</h2>
+<p>In the function dropdown pick <code>setupNightlyBackup</code> and press <strong>Run</strong>. Google will ask you to authorize access to Drive and Sheets. That is expected: the script is copying a file. Because it is your own script in your own account, you may see an "unverified app" screen. Continue only if you pasted the code yourself.</p>
+<p>Open Drive. You should see <code>Sheet backups</code> with the first copy inside. From now on a new one appears each night, at some point in the hour after 3 a.m. in the script's time zone. If the time zone is wrong, set it under <strong>Project Settings</strong> in the Apps Script editor.</p>
+<h2 id="step-4-test-a-restore-before-you-need-one">Step 4: Test a restore before you need one</h2>
+<p>A backup you have never opened is a hope, not a backup. Do this once:</p>
+<ol><li>Open last night's copy.</li><li>Select the rows you need, copy them, and paste into the live sheet.</li><li>Check that formulas and dates came through correctly.</li></ol>
+<p>If your sheet uses formulas that refer to other files, check that those still work in the copy.</p>
+<h2 id="things-that-can-go-wrong">Things that can go wrong</h2>
+<p><strong>The account matters.</strong> The script runs as the person who created the trigger. If that person leaves the business and their account is closed, backups stop. Use the business owner's account, not a helper's.</p>
+<p><strong>Storage.</strong> Native Google Sheets files do not count toward Drive storage, according to the same Google reference page, which says Workspace application files return <code>0</code> bytes. Even so, thirty copies of a big sheet add clutter, so lower <code>KEEP_COPIES</code> if you like.</p>
+<p><strong>Form-connected sheets.</strong> A copy is a snapshot. Do not point your Google Form at the backup. Your form keeps writing to the original, and the copy is only for rescue.</p>
+<p><strong>Customer data.</strong> Copies contain the same personal data as the original. Keep the folder private and delete copies you no longer need.</p>
+<h2 id="a-weekly-habit-that-costs-one-minute">A weekly habit that costs one minute</h2>
+<p>Once a week, open the newest backup and glance at the row count against the live sheet. A big drop means something was deleted. If you also use a <a href="/blog/google-sheet-daily-orders-summary-telegram/">daily orders summary on Telegram</a>, the count in that message gives you a second check each morning. And if you track deposits in the sheet, the <a href="/blog/bank-transfer-payment-tracking-google-sheet-telegram-reminder/">bank transfer tracking sheet</a> is exactly the kind of file you cannot afford to lose.</p>
+<p>For bigger businesses, or when many staff edit at once, a proper database is the long-term answer. For a small bakery, caterer, clinic desk or language school, a nightly dated copy is a solid safety net. If you would like orders to arrive in a chat instead of a spreadsheet, see the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">Telegram order bot sample</a>.</p>
+<p>If you want this backup, the form and the alerts set up on your own sheet, the free demo is the easy way to see it working first, and you pay only after you approve it.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
