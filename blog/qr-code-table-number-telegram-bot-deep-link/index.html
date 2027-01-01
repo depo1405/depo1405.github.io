@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table QR Code That Opens Your Telegram Bot With the Table Number Filled In | Mojtaba Maniya</title>
+<meta name="description" content="One QR code per table or flyer, each opening your Telegram bot with the table or source already known. Free deep-link setup with copy-paste Python code.">
+<meta name="keywords" content="qr code table ordering telegram bot, telegram deep link start parameter, qr code menu restaurant cafe, track which flyer brings orders, telegram bot qr code small business">
+<link rel="canonical" href="https://depo1405.github.io/blog/qr-code-table-number-telegram-bot-deep-link/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Table QR Code That Opens Your Telegram Bot With the Table Number Filled In">
+<meta property="og:description" content="One QR code per table or flyer, each opening your Telegram bot with the table or source already known. Free deep-link setup with copy-paste Python code.">
+<meta property="og:url" content="https://depo1405.github.io/blog/qr-code-table-number-telegram-bot-deep-link/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-01">
+<meta property="article:modified_time" content="2027-01-01">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Table QR Code That Opens Your Telegram Bot With the Table Number Filled In","description":"One QR code per table or flyer, each opening your Telegram bot with the table or source already known. Free deep-link setup with copy-paste Python code.","inLanguage":"en","datePublished":"2027-01-01","dateModified":"2027-01-01","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/qr-code-table-number-telegram-bot-deep-link/"},"url":"https://depo1405.github.io/blog/qr-code-table-number-telegram-bot-deep-link/","image":"https://depo1405.github.io/assets/og.png","keywords":"qr code table ordering telegram bot, telegram deep link start parameter, qr code menu restaurant cafe, track which flyer brings orders, telegram bot qr code small business","wordCount":1028,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Table QR Code That Opens Your Telegram Bot With the Table Number Filled In</h1>
+<p class="meta"><time datetime="2027-01-01">1 January 2027</time> · 4 min read · Mojtaba Maniya</p>
+<p>A printed QR code on a cafe table is only half useful if it opens a generic menu. The customer still has to type "I'm at table 7", and the staff still have to ask. Telegram has a built-in fix: a link that opens your bot and quietly passes a short label, such as the table number, along with it. One QR code per table, and every order arrives already labelled.</p>
+<p>The same trick works for flyers, shop windows, delivery boxes and Instagram posts. You print a different code for each and later see which one actually brings customers.</p>
+<h2 id="how-the-link-works">How the link works</h2>
+<p>Every Telegram bot has a link of the form <code>https://t.me/&lt;bot_username&gt;</code>. According to <a href="https://core.telegram.org/bots/features#deep-linking" rel="noopener">Telegram's bot features documentation</a>, you can add a <code>start</code> parameter to it, and the bot receives that value when the user presses Start. The allowed characters are A-Z, a-z, 0-9, underscore and hyphen, and the value can be up to 64 characters long.</p>
+<p>So for a bot called <code>MyCafeBot</code>:</p>
+<ul><li><code>https://t.me/MyCafeBot?start=table_7</code> opens the bot for table 7.</li><li><code>https://t.me/MyCafeBot?start=flyer_jan</code> marks customers who came from the January flyer.</li><li><code>https://t.me/MyCafeBot?start=window</code> marks the shop window sticker.</li></ul>
+<p>The bot receives the message <code>/start table_7</code>. That is all you need to read.</p>
+<h2 id="step-1-create-the-bot">Step 1: Create the bot</h2>
+<p>Open @BotFather in Telegram, send <code>/newbot</code>, choose a name and a username ending in <code>bot</code>. Keep the token private. If you want a finished starting point for orders, our open-source sample is here: <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot on GitHub</a>.</p>
+<h2 id="step-2-read-the-parameter-in-code">Step 2: Read the parameter in code</h2>
+<p>This minimal example uses the python-telegram-bot library (version 20 or newer). It stores where the customer came from and greets them accordingly. Install with <code>pip install python-telegram-bot</code>.</p>
+<pre><code class="language-python">import os
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
+
+def describe_source(arg: str) -&gt; str:
+    if arg.startswith(&quot;table_&quot;):
+        return &quot;Table &quot; + arg.split(&quot;_&quot;, 1)[1]
+    if arg.startswith(&quot;flyer_&quot;):
+        return &quot;Flyer &quot; + arg.split(&quot;_&quot;, 1)[1]
+    return arg or &quot;direct&quot;
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    arg = context.args[0] if context.args else &quot;&quot;
+    source = describe_source(arg)
+    context.user_data[&quot;source&quot;] = source
+    await update.message.reply_text(
+        f&quot;Welcome! I have you down as: {source}.\n&quot;
+        &quot;Send your order in one message and we will confirm it.&quot;
+    )
+
+async def order(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    source = context.user_data.get(&quot;source&quot;, &quot;direct&quot;)
+    owner_chat = int(os.environ[&quot;OWNER_CHAT_ID&quot;])
+    text = f&quot;New order from {source}:\n{update.message.text}&quot;
+    await context.bot.send_message(owner_chat, text)
+    await update.message.reply_text(&quot;Thank you, we got it.&quot;)
+
+def main():
+    app = Application.builder().token(os.environ[&quot;BOT_TOKEN&quot;]).build()
+    app.add_handler(CommandHandler(&quot;start&quot;, start))
+    from telegram.ext import MessageHandler, filters
+    app.add_handler(MessageHandler(filters.TEXT &amp; ~filters.COMMAND, order))
+    app.run_polling()
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+<p>Set <code>BOT_TOKEN</code> and <code>OWNER_CHAT_ID</code> (your own chat id, or a staff group's) as environment variables. The owner receives every order with its source at the top, for example "New order from Table 7".</p>
+<p>One detail: the parameter only arrives when someone presses Start for the first time in that chat. A regular customer who already has the bot open will not pass it again. For them, the bot can simply ask "Which table?" with buttons, or you can include the table in the text of a fresh link. Keep this in mind for loyal customers.</p>
+<h2 id="step-3-make-the-qr-codes">Step 3: Make the QR codes</h2>
+<p>You do not need a paid QR service. Python can generate free, static codes that never expire:</p>
+<pre><code class="language-python"># pip install qrcode[pil]
+import qrcode
+
+BOT = &quot;MyCafeBot&quot;
+labels = [f&quot;table_{n}&quot; for n in range(1, 13)] + [&quot;flyer_jan&quot;, &quot;window&quot;]
+
+for label in labels:
+    url = f&quot;https://t.me/{BOT}?start={label}&quot;
+    qrcode.make(url).save(f&quot;qr_{label}.png&quot;)
+    print(url)</code></pre>
+<p>This produces one PNG per label. Print them at a decent size, at least 3 cm wide, with a quiet white margin around each. Add a short line under the code such as "Scan to order on Telegram". Test every printed code with two different phones before laminating.</p>
+<p>Avoid online generators that wrap your link in their own redirect. If that service closes or starts charging, every printed code stops working.</p>
+<h2 id="step-4-see-which-source-works">Step 4: See which source works</h2>
+<p>Have the bot append a row to a Google Sheet (or a CSV file) with date, source and order text. After two weeks, count rows per source. If table 3 orders twice as much as table 9, move table 9's card to a better spot. If the window sticker brings nothing, stop reprinting it. The numbers are yours, from your own orders, so there is nothing to guess.</p>
+<p>If you prefer not to write code, a related no-code option is a Google Form with a pre-filled field; see our post on <a href="/blog/duplicate-orders-google-form-sheet-flag-telegram/">duplicate order detection</a>, which uses the same sheet idea.</p>
+<h2 id="customers-without-telegram">Customers without Telegram</h2>
+<p>In many markets WhatsApp is used more than Telegram. The same principle works there: a <code>wa.me</code> link can open a chat with ready text such as "Order from table 7". We explain that in <a href="/blog/whatsapp-click-to-chat-link-small-business/">our WhatsApp click-to-chat guide</a>. You can print both codes side by side and let the customer choose.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li><strong>Spaces or symbols in the parameter.</strong> Stick to letters, digits, underscore and hyphen, otherwise the link breaks.</li><li><strong>Guessable private data.</strong> Never put a customer name or phone number in the link; anyone can read it.</li><li><strong>Changing the bot username.</strong> Printed codes point to the username. Do not rename it after printing.</li><li><strong>Forgetting a fallback.</strong> Keep a phone number on the table card in case a customer cannot scan.</li></ul>
+<h2 id="wrap-up">Wrap-up</h2>
+<p>A per-table or per-flyer deep link turns a static poster into an order that knows where it came from, with about thirty lines of code and zero monthly fees. If you would rather have it built, tested and running for your own business, the demo is free.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>

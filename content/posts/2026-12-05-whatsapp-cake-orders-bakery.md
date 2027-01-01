@@ -1,5 +1,5 @@
 ---
-title: How to Take Cake Orders on WhatsApp Without Missing Messages
+title: "Take Cake Orders on WhatsApp Without Missing Any (Bakery Guide)"
 description: Stop losing cake orders in WhatsApp chats: an order brief, quick replies, labels, a read-back message and a Google Sheet that reminds you the day before.
 slug: whatsapp-cake-orders-bakery
 date: 2026-12-05
@@ -159,3 +159,4 @@ Do these six things this week and you will stop finding half-answered cake order
 - Make the order link in your bio: [WhatsApp click-to-chat link with a pre-filled message](/blog/whatsapp-click-to-chat-link-small-business/).
 - Stop overselling a busy day: [auto-close your form at a daily limit](/blog/daily-order-limit-google-form-auto-close/).
 - Catch double submissions: [flag duplicate orders by phone number](/blog/duplicate-orders-google-form-sheet-flag-telegram/).
+- Know which flyer or table brings orders: [QR codes that open your Telegram bot with a label](/blog/qr-code-table-number-telegram-bot-deep-link/).
