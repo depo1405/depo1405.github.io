@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Sheet Formula: Turn Messy Phone Numbers Into Working WhatsApp Links (UAE, Saudi, Turkey) | Mojtaba Maniya</title>
+<meta name="description" content="Customers type phone numbers as 050 123 4567, 00971... or +90 (5xx). This copy-paste Google Sheets formula cleans them and builds a working wa.me link for each order.">
+<meta name="keywords" content="google sheets whatsapp link formula, wa.me link from phone number, clean phone numbers google sheets, whatsapp order follow up link, uae saudi turkey phone format whatsapp">
+<link rel="canonical" href="https://depo1405.github.io/blog/google-sheet-phone-number-whatsapp-link-formula/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mojtaba Maniya">
+<meta property="og:title" content="Google Sheet Formula: Turn Messy Phone Numbers Into Working WhatsApp Links (UAE, Saudi, Turkey)">
+<meta property="og:description" content="Customers type phone numbers as 050 123 4567, 00971... or +90 (5xx). This copy-paste Google Sheets formula cleans them and builds a working wa.me link for each order.">
+<meta property="og:url" content="https://depo1405.github.io/blog/google-sheet-phone-number-whatsapp-link-formula/">
+<meta property="og:image" content="https://depo1405.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-02">
+<meta property="article:modified_time" content="2027-01-02">
+<meta property="article:author" content="Mojtaba Maniya">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b7a6b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Google Sheet Formula: Turn Messy Phone Numbers Into Working WhatsApp Links (UAE, Saudi, Turkey)","description":"Customers type phone numbers as 050 123 4567, 00971... or +90 (5xx). This copy-paste Google Sheets formula cleans them and builds a working wa.me link for each order.","inLanguage":"en","datePublished":"2027-01-02","dateModified":"2027-01-02","mainEntityOfPage":{"@type":"WebPage","@id":"https://depo1405.github.io/blog/google-sheet-phone-number-whatsapp-link-formula/"},"url":"https://depo1405.github.io/blog/google-sheet-phone-number-whatsapp-link-formula/","image":"https://depo1405.github.io/assets/og.png","keywords":"google sheets whatsapp link formula, wa.me link from phone number, clean phone numbers google sheets, whatsapp order follow up link, uae saudi turkey phone format whatsapp","wordCount":984,"author":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"publisher":{"@type":"Person","name":"Mojtaba Maniya","url":"https://depo1405.github.io/"},"isPartOf":{"@type":"Blog","@id":"https://depo1405.github.io/blog/#blog"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/">Mojtaba <span>Maniya</span></a>
+<nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/#how">How it works</a><a href="/#work">Work</a><a href="/blog/">Blog</a><a href="/#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<article class="article">
+<p class="crumbs"><a href="/">Home</a> / <a href="/blog/">Blog</a></p>
+<h1>Google Sheet Formula: Turn Messy Phone Numbers Into Working WhatsApp Links (UAE, Saudi, Turkey)</h1>
+<p class="meta"><time datetime="2027-01-02">2 January 2027</time> · 4 min read · Mojtaba Maniya</p>
+<p>You collect orders or bookings with a Google Form, and the answers land in a Google Sheet. Then you try to reply on WhatsApp and the link does not open. The reason is almost always the phone number: one customer typed <code>050 123 4567</code>, another <code>+971 50 123 4567</code>, another <code>00971501234567</code>, another <code>(0532) 123 45 67</code>. WhatsApp wants one strict format, and a sheet full of mixed formats means copy, paste, delete zeros, retry, for every single order.</p>
+<p>This post gives you one formula that turns any of those into a tap-to-chat link, plus the two traps that break it.</p>
+<h2 id="what-whatsapp-expects">What WhatsApp expects</h2>
+<p>WhatsApp's <a href="https://faq.whatsapp.com/5913398998672934" rel="noopener">click-to-chat documentation</a> says the link is <code>https://wa.me/&lt;number&gt;</code>, where the number is the full phone number in international format, and you must omit zeroes, brackets and dashes. Their own example of what not to use is <code>https://wa.me/+001-(XXX)XXXXXXX</code>.</p>
+<p>So the target is: country code + number, digits only. For a UAE mobile that is <code>971501234567</code>, not <code>0501234567</code> and not <code>+971 50 123 4567</code>.</p>
+<p>If you have never used these links, our <a href="/blog/whatsapp-click-to-chat-link-small-business/">click-to-chat guide</a> covers the basics first.</p>
+<h2 id="trap-1-the-sheet-eats-the-leading-zero">Trap 1: the sheet eats the leading zero</h2>
+<p>If a column is formatted as a number, Sheets turns <code>0501234567</code> into <code>501234567</code>. Set the phone column to plain text before the form responses arrive: select the column, then Format, Number, Plain text. In a Google Form linked to a sheet, also use a "Short answer" question for the phone field (not a number-validated one) so the answer stays text.</p>
+<p>Without the leading zero your formula cannot tell a local number from an international one, so fix this first.</p>
+<h2 id="trap-2-people-mix-local-and-international-formats">Trap 2: people mix local and international formats</h2>
+<p>You need a rule for each case:</p>
+<ol><li>Remove everything that is not a digit (spaces, plus, dashes, brackets).</li><li>If it starts with <code>00</code>, drop those two zeros (<code>00971...</code> becomes <code>971...</code>).</li><li>Else if it starts with one <code>0</code>, it is a local number: drop the zero and put your default country code in front.</li><li>Otherwise assume the customer already typed the country code.</li></ol>
+<h2 id="the-formula">The formula</h2>
+<p>Put your default country code in cell <code>F1</code> (for example <code>971</code> for the UAE, <code>966</code> for Saudi Arabia, <code>90</code> for Turkey). Put the raw phone in column <code>C</code>, starting at row 2. In <code>D2</code>:</p>
+<pre><code>=ARRAYFORMULA(IF(C2:C=&quot;&quot;,&quot;&quot;,
+  &quot;https://wa.me/&quot; &amp;
+  IF(LEFT(REGEXREPLACE(C2:C&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;),2)=&quot;00&quot;,
+     MID(REGEXREPLACE(C2:C&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;),3,20),
+  IF(LEFT(REGEXREPLACE(C2:C&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;),1)=&quot;0&quot;,
+     $F$1 &amp; MID(REGEXREPLACE(C2:C&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;),2,20),
+     REGEXREPLACE(C2:C&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;)))
+))</code></pre>
+<p>One formula in <code>D2</code> fills the whole column, including rows added later by the form. If the column is not empty below row 2, Sheets shows an error, so keep <code>D3:D</code> clear.</p>
+<p>Quick test cases with default <code>971</code>:</p>
+<table><thead><tr><th>Customer typed</th><th>Link becomes</th></tr></thead><tbody><tr><td><code>050 123 4567</code></td><td><code>https://wa.me/971501234567</code></td></tr><tr><td><code>+971 50 123 4567</code></td><td><code>https://wa.me/971501234567</code></td></tr><tr><td><code>00971501234567</code></td><td><code>https://wa.me/971501234567</code></td></tr></tbody></table>
+<p>With default <code>90</code>, <code>0532 123 45 67</code> becomes <code>https://wa.me/905321234567</code>.</p>
+<h2 id="add-a-pre-filled-message-to-the-link">Add a pre-filled message to the link</h2>
+<p>Put the message in another cell, for example <code>F2</code>, such as <code>Hello, this is Rose Bakery about your order</code>. Then append it, URL-encoded, with <code>ENCODEURL</code>:</p>
+<pre><code>=&quot;https://wa.me/971501234567?text=&quot; &amp; ENCODEURL($F$2)</code></pre>
+<p>In the full version, wrap the formula above and add <code>&amp; &quot;?text=&quot; &amp; ENCODEURL($F$2)</code> at the end of the link part. WhatsApp's documentation shows the same <code>?text=</code> pattern with an URL-encoded message.</p>
+<p>To include the customer's name or order number, build the message per row: <code>ENCODEURL(&quot;Hi &quot; &amp; B2 &amp; &quot;, your order #&quot; &amp; A2 &amp; &quot; is confirmed&quot;)</code>.</p>
+<h2 id="make-the-link-clickable-with-a-label">Make the link clickable with a label</h2>
+<p>A raw URL works, but a short label is nicer on a phone. In <code>E2</code> use:</p>
+<pre><code>=ARRAYFORMULA(IF(D2:D=&quot;&quot;,&quot;&quot;,HYPERLINK(D2:D,&quot;Chat&quot;)))</code></pre>
+<p>Now every row has a "Chat" cell. Tap it, WhatsApp opens with the customer, and you answer in two seconds.</p>
+<h2 id="customers-who-serve-several-countries">Customers who serve several countries</h2>
+<p>If you deliver to the UAE, Saudi Arabia and Turkey, add a "Country" question with a dropdown in the form and a small lookup table on a second tab (<code>Codes</code>): <code>UAE | 971</code>, <code>Saudi Arabia | 966</code>, <code>Turkey | 90</code>. Replace <code>$F$1</code> with <code>VLOOKUP(B2,Codes!A:B,2,FALSE)</code> per row. This is safer than guessing, because a local Saudi number and a local UAE number can look similar.</p>
+<h2 id="catch-the-numbers-that-still-fail">Catch the numbers that still fail</h2>
+<p>Even a good formula cannot fix a number with a missing digit. Add a check column:</p>
+<pre><code>=ARRAYFORMULA(IF(C2:C=&quot;&quot;,&quot;&quot;,IF(LEN(REGEXREPLACE(D2:D,&quot;[^0-9]&quot;,&quot;&quot;))-LEN(REGEXREPLACE($F$1&amp;&quot;&quot;,&quot;[^0-9]&quot;,&quot;&quot;))&lt;8,&quot;CHECK NUMBER&quot;,&quot;ok&quot;)))</code></pre>
+<p>Format the column with conditional formatting so "CHECK NUMBER" turns red. It is a rough length test, not a validation of whether the number exists, so treat it as a hint and do not use it to reject orders.</p>
+<h2 id="privacy-note">Privacy note</h2>
+<p>Phone numbers are personal data. Keep the sheet private (share only with the people who reply to customers), and delete old rows you no longer need. The formula only rearranges what the customer typed; it never sends anything.</p>
+<h2 id="when-to-automate-further">When to automate further</h2>
+<p>If you open this sheet many times a day, the next step is to have the new row sent to you automatically, with the chat link inside the alert. We covered that in <a href="/blog/google-form-orders-telegram-alert/">Google Form orders with a Telegram alert</a>, and the open-source <a href="https://github.com/depo1405/telegram-order-bot" rel="noopener">telegram-order-bot</a> shows a full order flow. Adding the <code>D</code> column link to that alert takes a few lines.</p>
+<p>Want this wired into your own form and sheet, with alerts and the right country codes? Send a short message and I will build a free demo on your real data first.</p>
+<aside class="cta">
+<h2>Want this set up for your business?</h2>
+<p>I build a free demo on your own menu or services. You pay 50% after you approve it and 50% on delivery, in USDT. Website fixes from $50, automations from $150.</p>
+<p><a class="btn btn-primary" href="mailto:mojtabamaniya2@gmail.com?subject=Free%20demo%20request">Email me for a free demo</a></p>
+</aside>
+</article>
+</main>
+<footer class="site-footer"><div class="wrap">
+<span>© Mojtaba Maniya · Freelance automation developer</span>
+<span><a href="/blog/">Blog</a> · <a href="https://github.com/depo1405" rel="noopener">GitHub</a> · <a href="mailto:mojtabamaniya2@gmail.com">mojtabamaniya2@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
